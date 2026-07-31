@@ -1,5 +1,5 @@
 {
-  "generado": "2026-07-31T22:39:15.499Z",
+  "generado": "2026-07-31T22:45:46.239Z",
   "ofertas": [
     {
       "id": "computrabajo:5C82BD01032C4F2861373E686DCF3405",
@@ -24,7 +24,7 @@
       "seniority": "",
       "slug": "asistente-de-mercadeo-5c82bd01",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:E0331E4FD9B4EFBF61373E686DCF3405",
@@ -33,7 +33,7 @@
       "titulo": "Administrador de Restaurante",
       "empresa": "G&A Consulting",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 31 minutos",
+      "publicada": "Hace 38 minutos",
       "requisitos": [
         "atención al cliente",
         "recursos humanos",
@@ -46,7 +46,7 @@
       "seniority": "",
       "slug": "administrador-de-restaurante-e0331e4f",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:9DD0A3475F345CB861373E686DCF3405",
@@ -55,7 +55,7 @@
       "titulo": "Asistente Administrativa (Cubrir licencia)",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 31 minutos",
+      "publicada": "Hace 38 minutos",
       "requisitos": [
         "Microsoft Office",
         "facturación"
@@ -66,7 +66,7 @@
       "seniority": "",
       "slug": "asistente-administrativa-cubrir-licencia-9dd0a347",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:A0D8F1C376D9779F61373E686DCF3405",
@@ -90,7 +90,7 @@
       "seniority": "",
       "slug": "asistente-administrativa-a0d8f1c3",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:9678D3837213C9CE61373E686DCF3405",
@@ -113,7 +113,7 @@
       "seniority": "",
       "slug": "ejecutivo-a-de-venta-asesor-comercial-9678d383",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:A540F3ACFD34E40361373E686DCF3405",
@@ -133,7 +133,7 @@
       "seniority": "",
       "slug": "sastre-a540f3ac",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:5F90121C14A414CC61373E686DCF3405",
@@ -155,7 +155,7 @@
       "seniority": "",
       "slug": "vendedor-climatizacion-y-refrigeracion-5f90121c",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:F544C35643DA4DC661373E686DCF3405",
@@ -172,7 +172,7 @@
       "seniority": "",
       "slug": "planchador-a-f544c356",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:B4AFEE63F3F2D4FB61373E686DCF3405",
@@ -181,7 +181,7 @@
       "titulo": "Cajero recepcionista",
       "empresa": "Autodiag Group Inc",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 horas",
+      "publicada": "Hace 4 horas",
       "requisitos": [
         "atención al cliente",
         "servicio al cliente",
@@ -198,7 +198,7 @@
       "seniority": "",
       "slug": "cajero-recepcionista-b4afee63",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:750ABAD2DD07328261373E686DCF3405",
@@ -222,7 +222,7 @@
       "seniority": "",
       "slug": "supervisor-de-mantenimiento-hotel-conocimiento-en-refrigerac-750abad2",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:1531CC2F50CCDAEB61373E686DCF3405",
@@ -243,7 +243,7 @@
       "seniority": "",
       "slug": "supervisor-de-recepcion-hotel-de-200-habitaciones-1531cc2f",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:C277E1EE991C0EA561373E686DCF3405",
@@ -263,7 +263,7 @@
       "seniority": "",
       "slug": "supervisor-a-de-bodega-turnos-rotativos-c277e1ee",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:E420B3B41A43540A61373E686DCF3405",
@@ -283,7 +283,7 @@
       "seniority": "",
       "slug": "ayudante-bodega-chofer-e420b3b4",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:333E01E07C58930561373E686DCF3405",
@@ -305,7 +305,7 @@
       "seniority": "Junior",
       "slug": "contador-jr-panama-city-333e01e0",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:919B512B5B3BD48F61373E686DCF3405",
@@ -324,7 +324,7 @@
       "seniority": "",
       "slug": "captador-de-socios-para-unicef-919b512b",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:6A79683B43A0E5A061373E686DCF3405",
@@ -343,7 +343,7 @@
       "seniority": "",
       "slug": "captador-de-socios-para-unicef-aplica-solo-si-vives-en-la-ci-6a79683b",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:72AC83F5C953B71961373E686DCF3405",
@@ -365,7 +365,7 @@
       "seniority": "",
       "slug": "encargado-de-ventas-automotriz-flotas-movilidad-72ac83f5",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:CF71224B381FEE1A61373E686DCF3405",
@@ -384,7 +384,7 @@
       "seniority": "",
       "slug": "responsable-de-producto-gerencia-de-marca-y-gestion-de-produ-cf71224b",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:C69B33CD430ED64361373E686DCF3405",
@@ -404,7 +404,7 @@
       "seniority": "",
       "slug": "asesor-de-ventas-c69b33cd",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:A7B69BAF856474F761373E686DCF3405",
@@ -423,7 +423,7 @@
       "seniority": "",
       "slug": "ingeniero-electrico-supervisor-de-cuadrilla-e-informes-a7b69baf",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:A0EF65793502C56061373E686DCF3405",
@@ -449,7 +449,7 @@
       "seniority": "",
       "slug": "vendedor-puerta-a-puerta-panama-para-licencia-de-maternidad-a0ef6579",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:5C7924FD071E490061373E686DCF3405",
@@ -471,7 +471,7 @@
       "seniority": "",
       "slug": "tecnico-en-refrigeracion-aires-acondicionados-5c7924fd",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:7944C8ECE17E112461373E686DCF3405",
@@ -491,7 +491,7 @@
       "seniority": "",
       "slug": "tecnico-electricista-idoneo-7944c8ec",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:4B3048A2EF8EAC3B61373E686DCF3405",
@@ -510,7 +510,7 @@
       "seniority": "",
       "slug": "ejecutivo-de-ventas-calle-ventas-sector-construccion-4b3048a2",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:B0A5C3A61185352F61373E686DCF3405",
@@ -530,7 +530,7 @@
       "seniority": "",
       "slug": "tecnico-electrico-idoneo-b0a5c3a6",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:CD77F2451E74A9A961373E686DCF3405",
@@ -549,7 +549,7 @@
       "seniority": "",
       "slug": "ayudante-general-con-carnet-blanco-y-verde-vigente-cd77f245",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:84579B32EF7BE65E61373E686DCF3405",
@@ -571,7 +571,7 @@
       "seniority": "Junior",
       "slug": "contador-jr-panama-city-84579b32",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:6A8B7C24A497BE2F61373E686DCF3405",
@@ -580,7 +580,7 @@
       "titulo": "Asistente Administrativa - Costa del Este",
       "empresa": "Importante empresa del sector Inmobiliario",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 12 horas",
+      "publicada": "Hace 13 horas",
       "requisitos": [
         "atención al cliente",
         "servicio al cliente",
@@ -592,7 +592,7 @@
       "seniority": "",
       "slug": "asistente-administrativa-costa-del-este-6a8b7c24",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:3791E59DE158A95961373E686DCF3405",
@@ -601,7 +601,7 @@
       "titulo": "Operador Industrial - Las Mañanitas",
       "empresa": "Papelera Internacional S.A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 12 horas",
+      "publicada": "Hace 13 horas",
       "requisitos": [
         "mantenimiento"
       ],
@@ -611,7 +611,7 @@
       "seniority": "",
       "slug": "operador-industrial-las-mananitas-3791e59d",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:6B0CCE75FDA2BC3261373E686DCF3405",
@@ -620,7 +620,7 @@
       "titulo": "Almacenista de Almacen de Materias Primas",
       "empresa": "Laboratorios Rigar, S. A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 12 horas",
+      "publicada": "Hace 13 horas",
       "requisitos": [
         "trabajo en equipo"
       ],
@@ -630,7 +630,7 @@
       "seniority": "",
       "slug": "almacenista-de-almacen-de-materias-primas-6b0cce75",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:144AF9D020B38B7261373E686DCF3405",
@@ -639,7 +639,7 @@
       "titulo": "Asistente de Marketing",
       "empresa": "Telas el Contendor",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 12 horas",
+      "publicada": "Hace 13 horas",
       "requisitos": [
         "atención al cliente",
         "redes sociales",
@@ -651,7 +651,7 @@
       "seniority": "",
       "slug": "asistente-de-marketing-144af9d0",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:EF98940E57829ED261373E686DCF3405",
@@ -660,7 +660,7 @@
       "titulo": "Lider contable - Contador",
       "empresa": "HR Konsulting",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 12 horas",
+      "publicada": "Hace 13 horas",
       "requisitos": [
         "cuentas por cobrar",
         "cuentas por pagar",
@@ -674,7 +674,7 @@
       "seniority": "",
       "slug": "lider-contable-contador-ef98940e",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:51FB9B5D1E6B37ED61373E686DCF3405",
@@ -695,7 +695,7 @@
       "seniority": "",
       "slug": "salonero-a-jornada-completa-51fb9b5d",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:DC029EFFEF5B71CD61373E686DCF3405",
@@ -715,7 +715,7 @@
       "seniority": "",
       "slug": "agente-promotor-ventas-tecnologia-dc029eff",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:1D0F4CEFCB56C8D561373E686DCF3405",
@@ -737,7 +737,7 @@
       "seniority": "",
       "slug": "auxiliar-de-mantenimiento-costa-del-este-1d0f4cef",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:F6F6C4DBF4AD1C9561373E686DCF3405",
@@ -756,7 +756,7 @@
       "seniority": "",
       "slug": "operador-de-produccion-las-mananitas-f6f6c4db",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:DE4D20059BED660461373E686DCF3405",
@@ -779,7 +779,7 @@
       "seniority": "",
       "slug": "asesor-de-servicio-automotriz-de4d2005",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:49E4C3A6CADF1BA761373E686DCF3405",
@@ -796,7 +796,7 @@
       "seniority": "",
       "slug": "cocinero-1-y-2-49e4c3a6",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:9C7FFDFB7CECC77F61373E686DCF3405",
@@ -816,7 +816,7 @@
       "seniority": "Junior",
       "slug": "analista-junior-portugues-sin-experiencia-9c7ffdfb",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:6DCD399C97F4547E61373E686DCF3405",
@@ -837,7 +837,7 @@
       "seniority": "",
       "slug": "visitador-a-medico-panama-y-provincias-centrales-6dcd399c",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:4C6426AE10203E7661373E686DCF3405",
@@ -857,7 +857,7 @@
       "seniority": "",
       "slug": "asesor-de-servicio-al-cliente-y-marketing-digital-4c6426ae",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:D91C236CF536D37361373E686DCF3405",
@@ -877,7 +877,7 @@
       "seniority": "",
       "slug": "vendedor-de-calle-d91c236c",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:D5F5CF03FD770F9B61373E686DCF3405",
@@ -898,7 +898,7 @@
       "seniority": "",
       "slug": "analista-de-aseguramiento-de-calidad-qa-tester-con-experienc-d5f5cf03",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:6DDE894E491CB2C561373E686DCF3405",
@@ -918,7 +918,7 @@
       "seniority": "",
       "slug": "ejecutivo-de-ventas-prestamo-personal-6dde894e",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:233C28B8B621ECAB61373E686DCF3405",
@@ -941,7 +941,7 @@
       "seniority": "",
       "slug": "analista-de-pricing-y-procurement-233c28b8",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:DD6A4F3D13FF3FB561373E686DCF3405",
@@ -957,8 +957,8 @@
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "ingeniero-civil-dd6a4f3d",
-      "missingCount": 1,
-      "actualizada": "2026-07-31T22:34:55.925Z"
+      "missingCount": 0,
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:AF3D781891AB0EA961373E686DCF3405",
@@ -978,7 +978,7 @@
       "seniority": "",
       "slug": "asesor-de-ventas-con-experiencia-af3d7818",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:B58FAD4BF34427C461373E686DCF3405",
@@ -999,35 +999,7 @@
       "seniority": "",
       "slug": "ciudad-de-panama-supervisor-de-heladeria-b58fad4b",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
-    },
-    {
-      "id": "computrabajo:EAFCCDC2E3CEC95661373E686DCF3405",
-      "portal": "computrabajo",
-      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-recepcionista-administrativo-para-costa-del-este-en-panama-EAFCCDC2E3CEC95661373E686DCF3405",
-      "titulo": "Recepcionista administrativo - para Costa del Este",
-      "empresa": "Eulen Panamá de Servicios, S.A.",
-      "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 13 horas",
-      "requisitos": [
-        "Microsoft Office",
-        "recursos humanos",
-        "mantenimiento",
-        "facturación",
-        "inventario",
-        "transporte",
-        "logística",
-        "Outlook",
-        "Excel",
-        "Word"
-      ],
-      "resumen": "Administrar de manera integral las operaciones de la oficina, asegurando el correcto funcionamiento de la recepción, archivo, cafetería, parqueos y servicios de mantenimiento. Gestionar los procesos administrativos, incluyendo la elaboración y control de formularios, órdenes de compra (PO's), facturación, documentación y registros administrativos. Administrar y controlar el archivo físico y documental de la organización, garantizando la correcta organización, custodia y actualización de expedientes e inventarios documentales. Coordinar y dar seguimiento a proveedores de servicios generales, mantenimiento y suministros, verificando el cumplimiento de los servicios contratados y el procesamiento de facturas. Planificar, coordinar y apoyar la organización de eventos internos, visitas corporativas, actividades de Recursos Humanos y celebraciones institucionales. Coordinar la logística de viajes, hospedajes, transporte, visitas de personal internacional y agendas de reuniones, asegurando una adecuada planificación y ejecución. Utilizar herramientas de Microsoft Office (Excel, Word, Outlook y Teams) para la elaboración de informes, control de información, comunicación y gestión documental. Gestionar y mantener actualizados los sistemas corporativos relacionados con órdenes de compra (PO's), plataformas internas, registros administrativos y controles operativos. Administrar el inventario de suministros de oficina, botiquín, tarjetas de acceso, materiales y demás recursos asignados, ",
-      "salario": "1,150.00 $ (Mensual)",
-      "contrato": "Contrato por tiempo indefinido",
-      "seniority": "",
-      "slug": "recepcionista-administrativo-para-costa-del-este-eafccdc2",
-      "missingCount": 1,
-      "actualizada": "2026-07-31T22:34:55.925Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:A59907E495F350C461373E686DCF3405",
@@ -1047,7 +1019,7 @@
       "seniority": "",
       "slug": "practica-profesional-a59907e4",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:B3CC90B73A8EAE4361373E686DCF3405",
@@ -1072,7 +1044,7 @@
       "seniority": "",
       "slug": "analista-de-tarifas-procurement-agencia-de-carga-b3cc90b7",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:1A0FE90A142AC5B761373E686DCF3405",
@@ -1093,28 +1065,7 @@
       "seniority": "",
       "slug": "vendedor-campo-1a0fe90a",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
-    },
-    {
-      "id": "computrabajo:6AB230CEB1D217D961373E686DCF3405",
-      "portal": "computrabajo",
-      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-agente-de-ventas-bilingue-software-en-panama-6AB230CEB1D217D961373E686DCF3405",
-      "titulo": "Agente de Ventas Bilingüe (Software)",
-      "empresa": "PANAJOBS",
-      "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 13 horas",
-      "requisitos": [
-        "bilingüe",
-        "ventas",
-        "inglés"
-      ],
-      "resumen": "Objetivo del puesto Generar oportunidades de negocio mediante la prospección, calificación y seguimiento de clientes potenciales, promoviendo las soluciones de software de TPS Cloud Axis y contribuyendo al cumplimiento de los objetivos de ventas. Funciones principales Identificar y contactar prospectos calificados en el sector contable, incluyendo firmas de contadores en EE.UU. y Canadá. Realizar llamadas en frío y enviar correos electrónicos de prospección para presentar TPS Calificar prospectos para determinar sus necesidades y alinearlas con las soluciones de TPS Cloud Axis. Utilizar herramientas para registrar actividades de ventas, realizar seguimientos y gestionar pipelines Requisitos Licenciatura en Administración de Empresas, Ingeniería en Sistemas, Ingeniería Industrial, Negocios Internacionales o carreras afines. Dominio avanzado de Inglés escrito y hablado (indispensable) Manejo de Hubspot Sales básico Experiencia previa en puestos de soporte y ventas Experiencia en llamadas en frío Comunicación efectiva Autonomía y Responsabilidad Habilidades básicas de herramientas de ventas Beneficios Salario base: $1100 - $1200 Trabajo remoto Requerimientos Educación mínima: Educación Técnico/Profesional1 año de experienciaIdiomas: Inglés Conocimientos: Comunicación, Prospección de clientes, Ventas telefónicas ",
-      "salario": "1,100.00 $ (Mensual)",
-      "contrato": "Contrato por tiempo indefinido",
-      "seniority": "",
-      "slug": "agente-de-ventas-bilingue-software-6ab230ce",
-      "missingCount": 1,
-      "actualizada": "2026-07-31T22:34:55.925Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:655F7C8583EA392261373E686DCF3405",
@@ -1135,7 +1086,7 @@
       "seniority": "",
       "slug": "gerente-de-producto-tecnologia-655f7c85",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:A97EA5415656C6AE61373E686DCF3405",
@@ -1155,7 +1106,7 @@
       "seniority": "",
       "slug": "contador-experiencia-en-firmas-contables-a97ea541",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:3F5A63C3912C26E361373E686DCF3405",
@@ -1175,7 +1126,7 @@
       "seniority": "",
       "slug": "soporte-tecnico-3f5a63c3",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:CE7F681B4726FC2361373E686DCF3405",
@@ -1197,7 +1148,7 @@
       "seniority": "",
       "slug": "ayudante-de-almacen-y-reparto-ce7f681b",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:4F63570E6C19FD4361373E686DCF3405",
@@ -1218,7 +1169,7 @@
       "seniority": "",
       "slug": "cajera-4f63570e",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:2BEB578F806D5F2461373E686DCF3405",
@@ -1238,7 +1189,7 @@
       "seniority": "",
       "slug": "ing-agronomo-con-experiencia-2beb578f",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:BF176EB8EEB4393661373E686DCF3405",
@@ -1257,7 +1208,7 @@
       "seniority": "",
       "slug": "brand-manager-sector-retail-bf176eb8",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:9A511E8D89F93F0861373E686DCF3405",
@@ -1278,7 +1229,7 @@
       "seniority": "",
       "slug": "asistente-personal-de-gerencia-9a511e8d",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:4096FC677193AAD861373E686DCF3405",
@@ -1295,7 +1246,7 @@
       "seniority": "",
       "slug": "ayudante-general-las-mananitas-4096fc67",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:924EFBA18BAF9E3561373E686DCF3405",
@@ -1321,7 +1272,7 @@
       "seniority": "",
       "slug": "auxiliar-de-base-despacho-y-back-office-ofsc-924efba1",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:2FF3E04F92BD066A61373E686DCF3405",
@@ -1341,7 +1292,7 @@
       "seniority": "",
       "slug": "estibador-estibador-2ff3e04f",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:751173C28F510EFC61373E686DCF3405",
@@ -1358,7 +1309,7 @@
       "seniority": "",
       "slug": "responsable-hse-sst-coordinador-hseq-751173c2",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:2AAA594E40B3983F61373E686DCF3405",
@@ -1379,7 +1330,7 @@
       "seniority": "",
       "slug": "conserje-conserje-valet-parking-2aaa594e",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:419E9043F8A7401761373E686DCF3405",
@@ -1400,7 +1351,7 @@
       "seniority": "",
       "slug": "director-de-proyecto-419e9043",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:579A9551D2E148B561373E686DCF3405",
@@ -1422,7 +1373,7 @@
       "seniority": "",
       "slug": "coordinador-operativo-de-zona-579a9551",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:778D517286C4984161373E686DCF3405",
@@ -1441,7 +1392,7 @@
       "seniority": "",
       "slug": "analista-de-seguridad-turnos-rotativos-778d5172",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:6B208D4BEB375F1961373E686DCF3405",
@@ -1458,7 +1409,7 @@
       "seniority": "",
       "slug": "buscamos-medico-a-veterinario-a-6b208d4b",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:A9A92EAE5A39DAA661373E686DCF3405",
@@ -1482,7 +1433,7 @@
       "seniority": "",
       "slug": "recepcionista-asistente-a9a92eae",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:83FBD26F5214C23661373E686DCF3405",
@@ -1502,7 +1453,7 @@
       "seniority": "",
       "slug": "conductor-ayudante-de-bodega-83fbd26f",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:4507929E8BCF53FB61373E686DCF3405",
@@ -1523,7 +1474,7 @@
       "seniority": "",
       "slug": "ingeniero-a-biomedico-a-4507929e",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:3F3A334F2AA9E13961373E686DCF3405",
@@ -1544,7 +1495,7 @@
       "seniority": "",
       "slug": "salonero-con-experiencia-3f3a334f",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:55739637D94D9E7661373E686DCF3405",
@@ -1568,7 +1519,7 @@
       "seniority": "Junior",
       "slug": "programador-junior-python-java-55739637",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:8A960C8B7D303FB561373E686DCF3405",
@@ -1586,8 +1537,8 @@
       "contrato": "Contrato por tiempo determinado",
       "seniority": "",
       "slug": "jefe-de-riesgos-de-credito-para-ciudad-de-panama-8a960c8b",
-      "missingCount": 1,
-      "actualizada": "2026-07-31T22:34:55.925Z"
+      "missingCount": 0,
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:CDEE7557A94D08F761373E686DCF3405",
@@ -1606,8 +1557,8 @@
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "supervisor-de-lectura-cdee7557",
-      "missingCount": 1,
-      "actualizada": "2026-07-31T22:34:55.925Z"
+      "missingCount": 0,
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:19C2F9090B3CA54F61373E686DCF3405",
@@ -1626,8 +1577,8 @@
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "lector-de-medidores-y-repartidor-operario-de-campo-19c2f909",
-      "missingCount": 1,
-      "actualizada": "2026-07-31T22:34:55.925Z"
+      "missingCount": 0,
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:8FCF4BB8B9E595FB61373E686DCF3405",
@@ -1647,7 +1598,7 @@
       "seniority": "",
       "slug": "tecnico-electricista-8fcf4bb8",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:F10D9516E2D656F561373E686DCF3405",
@@ -1667,7 +1618,7 @@
       "seniority": "",
       "slug": "vendedor-rutero-dtt-con-experiencia-comprobada-f10d9516",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:AAF82652530DB52761373E686DCF3405",
@@ -1686,7 +1637,7 @@
       "seniority": "",
       "slug": "supervisor-a-limpieza-aaf82652",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:7F5A573EA0BD1F8A61373E686DCF3405",
@@ -1711,7 +1662,7 @@
       "seniority": "",
       "slug": "dama-vendedora-de-ruta-7f5a573e",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:4B514EEE9D90EB2C61373E686DCF3405",
@@ -1733,7 +1684,7 @@
       "seniority": "",
       "slug": "asistente-administracion-administracion-ph-4b514eee",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:CE14DBE63989DF9F61373E686DCF3405",
@@ -1757,7 +1708,7 @@
       "seniority": "",
       "slug": "tecnico-de-mantenimiento-ce14dbe6",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:A5D9BDC2B700488961373E686DCF3405",
@@ -1780,7 +1731,7 @@
       "seniority": "",
       "slug": "encargada-de-tienda-multiplaza-san-francisco-a5d9bdc2",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:DB32A7506A1394A561373E686DCF3405",
@@ -1799,7 +1750,7 @@
       "seniority": "",
       "slug": "disenador-grafico-db32a750",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:25D3FB303DD9CFC461373E686DCF3405",
@@ -1816,7 +1767,7 @@
       "seniority": "",
       "slug": "asistente-legal-25d3fb30",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:7ED4EBD9D73EE9ED61373E686DCF3405",
@@ -1838,7 +1789,7 @@
       "seniority": "",
       "slug": "jefe-de-mantenimiento-las-mananitas-7ed4ebd9",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:6590088A02657FC061373E686DCF3405",
@@ -1855,7 +1806,7 @@
       "seniority": "",
       "slug": "agente-de-seguridad-6590088a",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:1D7990242AF1E8F861373E686DCF3405",
@@ -1874,7 +1825,7 @@
       "seniority": "",
       "slug": "salonero-a-ayudande-de-salonero-1d799024",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:E32AA483EB2EBBD361373E686DCF3405",
@@ -1893,7 +1844,7 @@
       "seniority": "",
       "slug": "agente-de-seguridad-femenina-turnos-rotativos-e32aa483",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:70B62CE9EAD16FA861373E686DCF3405",
@@ -1915,7 +1866,7 @@
       "seniority": "",
       "slug": "asistente-contable-cuentas-por-pagar-70b62ce9",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:F4DD95E4F96ED96661373E686DCF3405",
@@ -1940,7 +1891,7 @@
       "seniority": "",
       "slug": "ejecutivo-de-ventas-calle-con-auto-panama-centro-f4dd95e4",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:790267687421440561373E686DCF3405",
@@ -1961,7 +1912,7 @@
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "customer-service-agent-79026768",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-07-31T22:39:15.497Z"
     },
     {
@@ -1982,7 +1933,7 @@
       "seniority": "",
       "slug": "gerente-call-center-c16de8ec",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:FF25E55334ABAD6161373E686DCF3405",
@@ -2006,7 +1957,7 @@
       "contrato": "Contrato por tiempo determinado",
       "seniority": "",
       "slug": "asistente-de-nominas-temporal-las-mananitas-ff25e553",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-07-31T22:39:15.497Z"
     },
     {
@@ -2028,7 +1979,7 @@
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "bartender-de-restaurante-multiplaza-pacifc-c592e885",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-07-31T22:39:15.497Z"
     },
     {
@@ -2056,7 +2007,7 @@
       "seniority": "",
       "slug": "asistente-administrativa-san-francisco-5bcfddfd",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
     },
     {
       "id": "computrabajo:D64E667AB792D81F61373E686DCF3405",
@@ -2076,7 +2027,30 @@
       "seniority": "",
       "slug": "supervisor-de-outsourcing-contable-d64e667a",
       "missingCount": 0,
-      "actualizada": "2026-07-31T22:39:15.497Z"
+      "actualizada": "2026-07-31T22:45:46.237Z"
+    },
+    {
+      "id": "computrabajo:0B10C36132C6A4FF61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-coordinador-mercadeo-en-panama-0B10C36132C6A4FF61373E686DCF3405",
+      "titulo": "Coordinador Mercadeo",
+      "empresa": "YOI & INTIMA SECRET",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 13 horas",
+      "requisitos": [
+        "trabajo en equipo",
+        "redes sociales",
+        "presupuesto",
+        "ventas",
+        "CRM"
+      ],
+      "resumen": "Objetivo del Cargo: Coordinadora de mercadeo Planificar, ejecutar y supervisar las estrategias de marketing y comunicación que impulsen el posicionamiento de la marca, el tráfico en tienda y el crecimiento de ventas, asegurando coherencia con los lineamientos de la empresa y maximizando la inversión publicitaria. Funciones Principales Desarrollar y ejecutar planes de marketing alineados a campañas comerciales y de temporada. Planear, coordinar y supervisar la producción de materiales POP, activaciones BTL y estrategias digitales. Gestionar campañas de fidelización y CRM. Coordinar con agencias externas (publicidad, medios, digital) y con proveedores de impresión / producción. Analizar resultados de campañas, ROI de acciones de mercadeo y proponer mejoras. Asegurar la correcta implementación de lineamientos de marca en tiendas físicas y digitales. Elaborar reportes de métricas de marketing y presentar hallazgos. Cumplir u optimizar con el presupuesto de gasto establecido por la Gerencia. Definir alianzas macro e interempresariales y proponer estrategias de posición de marca. Realizar estudios de mercado respectivos, solicitados de la marca para la compañía. Competencias Clave Creatividad y orientación a resultados. Capacidad analítica y manejo de datos. Liderazgo y trabajo en equipo. Conocimiento en herramientas digitales, CRM y redes sociales. Organización y gestión de proyectos. Requerimientos Educación mínima: Educación Técnico/Profesional3 años de experienciaConocimientos:",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "coordinador-mercadeo-0b10c361",
+      "missingCount": 0,
+      "actualizada": "2026-07-31T22:45:46.237Z"
     }
   ]
 }
