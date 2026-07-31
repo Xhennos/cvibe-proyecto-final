@@ -4,35 +4,56 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-# ATS CV Optimizer — Memoria del proyecto
+# ATS CV Optimizer — Agent Guide
 
-## Índice de contexto (leer primero)
+## Project memory (read this first)
 
-La memoria persistente del proyecto vive en el vault de Obsidian del usuario:
+The project's persistent memory lives in the user's Obsidian vault:
 
 `C:\Users\Xhennos\OneDrive\Documentos\Obsidian Vault\Proyectos\ATS-CV-Optimizer\00-Index.md`
 
-Notas enlazadas desde ese índice (este es el archivo de Windows; si la ruta cambia, pedir al usuario la ubicación actual del vault):
+If that path changes, ask the user for the current vault location. Start every working session by reading `00-Index.md` (and `01-Contexto.md`) before touching code.
 
-- `01-Contexto.md` — visión, estado, decisiones clave, comandos, mapa de archivos
-- `02-Decisiones.md` — registro ADR (por qué de cada decisión)
-- `03-API.md` — contratos de `POST /api/optimize` y `POST /api/fetch-job`
-- `04-Pendientes.md` — backlog vivo (regenerar API key, tests, SEO Fase 2, commit)
-- `05-Sesiones/` — diario de sesiones cronológico
+Memory structure:
+- `00-Index.md` — entry hub: status, meta-context (budget $0, model strategy), memory rules
+- `01-Contexto.md` — vision, state, key decisions, commands, file map
+- `02-Decisiones.md` — ADR log (why each decision was made)
+- `03-API.md` — exact API contracts (request/response, errors, rate limits)
+- `04-Pendientes.md` — live backlog (checkbox-driven)
+- `05-Sesiones/<date>.md` — session diary (template in `Templates/Sesion.md`)
 
-## Reglas de memoria para agentes
+Source docs are also in-repo: `docs/agent.md` (AI agent spec: prompts, JSON schema, rules, edge cases) and `docs/Proyecto_CV_AI_Roadmap_V2_SEO.md` (4-phase roadmap).
 
-1. Al iniciar una sesión de trabajo sobre este repo, leer `00-Index.md` (y `01-Contexto.md`) antes de escribir código.
-2. Al terminar la sesión, actualizar `05-Sesiones/<fecha>.md` con la plantilla `Templates/Sesion.md` y ajustar `04-Pendientes.md`.
-3. Toda decisión relevante se registra en `02-Decisiones.md` (plantilla `Templates/Decision.md`).
-4. Cambios en endpoints se reflejan en `03-API.md` el mismo día.
+## Memory maintenance rules
 
-## Docs fuente (dentro del repo)
+1. **Start of session**: read `00-Index.md` + `01-Contexto.md`.
+2. **End of session**: write/update `05-Sesiones/<date>.md` (use `Templates/Sesion.md`) and update `04-Pendientes.md`.
+3. **Every significant decision** → add an ADR entry in `02-Decisiones.md` (template `Templates/Decision.md`).
+4. **API changes** → update `03-API.md` the same day.
 
-- `docs/agent.md` — spec del agente de IA (prompts, schema JSON, reglas, edge cases)
-- `docs/Proyecto_CV_AI_Roadmap_V2_SEO.md` — roadmap maestro de 4 fases
+## Verification gate (run before committing)
 
-## Seguridad
+```bash
+npm run check   # lint + unit tests + production build
+```
 
-- La API key de Gemini vive SOLO en `.env.local` (gitignored). Nunca loguear ni hardcodear.
-- Logs sin PII: solo `[optimize] score=X changelog=Y` y `[fetch-job] chars=N`.
+- `npm run test` — vitest unit tests (pure logic: JSON validation/normalization, rate limiter, SSRF blocklist)
+- `npm run test:e2e` — full regression: builds if needed, boots the server, exercises both endpoints (requires `GEMINI_API_KEY` in `.env.local`; costs $0 on the free tier)
+
+Never commit if `npm run check` fails.
+
+## Code conventions
+
+- **No code comments** unless explicitly requested — the code should be self-explanatory.
+- TypeScript strict; follow existing patterns in `src/lib` and `src/components`.
+- Client-side only libraries (e.g. `@react-pdf/renderer`) are loaded via dynamic import inside event handlers, never with `next/dynamic` + `ssr:false` (breaks Turbopack builds — see ADR-008).
+- Keep the API contract stable; update `docs`/Obsidian `03-API.md` on any change.
+- Zero-budget constraint: prefer free tiers, no paid services in Phase 1 (no auth/payments/monitoring — see ADR-005).
+- UI follows Swiss/International Typographic Style: 12-column grid, Inter, black/white + `#E30613` accent, square corners.
+
+## Security
+
+- `GEMINI_API_KEY` lives only in `.env.local` (gitignored). Never log it, never hardcode it, never commit it.
+- Logs without PII: only `[optimize] score=X changelog=Y` and `[fetch-job] chars=N`.
+- `fetch-job` must keep the SSRF blocklist (internal/loopback hosts) — see `03-API.md` and its tests.
+- Do not introduce new dependencies without checking cost/necessity first (budget $0).
