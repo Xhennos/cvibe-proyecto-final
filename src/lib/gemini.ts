@@ -85,7 +85,7 @@ function tryParse(text: string): AtsResponse | null {
   }
 }
 
-function validate(v: unknown): v is AtsResponse {
+export function validate(v: unknown): v is AtsResponse {
   if (!v || typeof v !== "object") return false;
   const o = v as Record<string, unknown>;
   return (
@@ -97,7 +97,7 @@ function validate(v: unknown): v is AtsResponse {
   );
 }
 
-function normalize(v: AtsResponse): AtsResponse {
+export function normalize(v: AtsResponse): AtsResponse {
   const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
   const str = (x: unknown) => (typeof x === "string" ? x : String(x ?? ""));
   return {

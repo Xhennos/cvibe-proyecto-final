@@ -1,10 +1,9 @@
 import { NextRequest } from "next/server";
 import { parse } from "node-html-parser";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { isUrlAllowed } from "@/lib/security";
 
-// Anti-SSRF: bloquear hosts internos/loopback (MVP: por hostname literal)
-const BLOCKED =
-  /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|169\.254\.|0\.0\.0\.0|\[?::1\]?)/i;
+// Anti-SSRF: bloqueo de hosts internos en src/lib/security.ts (testeado)
 
 const MAX_HTML = 500_000;
 const MAX_TEXT = 12_000;
@@ -30,10 +29,8 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     url = typeof body.url === "string" ? body.url.trim() : "";
-    const parsed = new URL(url);
-    if (!["http:", "https:"].includes(parsed.protocol)) throw new Error();
-    if (BLOCKED.test(parsed.hostname)) {
-      return Response.json({ error: "URL no permitida" }, { status: 400 });
+    if (!isUrlAllowed(url)) {
+      return Response.json({ error: "URL inválida (debe ser http/https pública)" }, { status: 400 });
     }
   } catch {
     return Response.json({ error: "URL inválida (debe ser http/https)" }, { status: 400 });
