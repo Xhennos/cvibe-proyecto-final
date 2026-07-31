@@ -22,6 +22,6 @@ for (const t of TARGETS) {
     const allowed = await robotsAllowed(t.base, t.paths);
     console.log(`robots: ${allowed ? "ALLOWED" : "BLOCKED"}`);
   } catch (err) {
-    console.log(`FAILED: ${err.message}`);
+    console.log(`FAILED: ${err.message} (cause: ${err.cause?.code || err.cause?.message || "desconocido"})`);
   }
 }
