@@ -1,0 +1,109 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { OFERTAS, getOferta } from "@/lib/ofertas";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return OFERTAS.map((o) => ({ slug: o.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const oferta = getOferta(slug);
+  if (!oferta) return {};
+  return {
+    title: `CV para ${oferta.titulo} en ${oferta.empresa}`,
+    description: `Optimiza tu CV para la vacante de ${oferta.titulo} en ${oferta.empresa} (${oferta.ubicacion}). Requisitos: ${oferta.requisitos.join(", ")}.`,
+  };
+}
+
+export default async function OfertaPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const oferta = getOferta(slug);
+  if (!oferta) notFound();
+
+  return (
+    <main className="mx-auto w-full max-w-6xl px-6 pb-24">
+      <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+        <Link href="/" className="hover:text-[#e30613]">
+          ATS CV Optimizer
+        </Link>
+        <span className="text-neutral-500">Ofertas de ejemplo</span>
+      </div>
+
+      <header className="grid grid-cols-12 gap-6 py-16">
+        <div className="col-span-12 md:col-span-8">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+            {oferta.empresa} · {oferta.ubicacion} · {oferta.seniority}
+          </p>
+          <h1 className="mt-4 text-4xl font-bold leading-[0.95] tracking-tighter md:text-6xl">
+            {oferta.titulo}
+          </h1>
+        </div>
+        <p className="col-span-12 text-sm leading-relaxed text-neutral-600 md:col-span-3 md:col-start-10 md:self-end">
+          {oferta.resumen}
+        </p>
+      </header>
+
+      <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-10">
+        <div className="col-span-12 md:col-span-7">
+          <h2 className="text-[11px] font-semibold uppercase tracking-widest">
+            Requisitos clave
+          </h2>
+          <ul className="mt-4 grid grid-cols-12 gap-px border border-black bg-black">
+            {oferta.requisitos.map((r) => (
+              <li key={r} className="col-span-6 bg-white px-4 py-3 text-sm font-medium md:col-span-4">
+                {r}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <aside className="col-span-12 flex flex-col justify-between border border-black p-6 md:col-span-5">
+          <div>
+            <h2 className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+              Tu CV compite contra un ATS
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+              Si tu currículum no incluye las palabras clave exactas de esta vacante, un
+              Applicant Tracking System lo descarta antes de que un humano lo lea. Optimiza tu
+              CV con IA: sin inventar experiencia.
+            </p>
+          </div>
+          <Link
+            href={`/?oferta=${oferta.slug}`}
+            className="mt-8 inline-block self-start bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613]"
+          >
+            Optimiza tu CV para esta vacante →
+          </Link>
+        </aside>
+      </section>
+
+      <section className="mt-16 border-t border-black pt-10">
+        <h2 className="text-[11px] font-semibold uppercase tracking-widest">
+          Más vacantes de ejemplo
+        </h2>
+        <div className="mt-4 grid grid-cols-12 gap-px border border-black bg-black">
+          {OFERTAS.filter((o) => o.slug !== slug).map((o) => (
+            <Link
+              key={o.slug}
+              href={`/ofertas/${o.slug}`}
+              className="col-span-12 bg-white px-4 py-3 text-sm font-semibold hover:bg-neutral-50 md:col-span-6"
+            >
+              {o.titulo} — {o.empresa}
+            </Link>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
