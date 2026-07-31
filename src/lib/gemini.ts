@@ -1,0 +1,131 @@
+import { AtsResponse } from "./types";
+import { SYSTEM_PROMPT, buildUserPrompt, REPAIR_PROMPT } from "./prompt";
+
+const API_KEY = process.env.GEMINI_API_KEY;
+
+// Cadena de fallback: si un modelo está saturado (UNAVAILABLE/429), se prueba el siguiente
+const MODELS = [
+  ...new Set([
+    process.env.GEMINI_MODEL || "gemini-3.5-flash",
+    "gemini-3.6-flash",
+    "gemini-3.1-flash-lite",
+    "gemini-2.0-flash",
+  ]),
+];
+
+class GeminiTransientError extends Error {}
+
+interface GeminiCandidate {
+  content?: { parts?: { text?: string }[] };
+}
+
+async function callGeminiModel(
+  model: string,
+  systemPrompt: string,
+  userPrompt: string
+): Promise<string> {
+  if (!API_KEY) throw new Error("GEMINI_API_KEY no configurada");
+
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const res = await fetch(`${endpoint}?key=${API_KEY}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      system_instruction: { parts: [{ text: systemPrompt }] },
+      contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+      generationConfig: {
+        temperature: 0.1,
+        maxOutputTokens: 8192,
+        responseMimeType: "application/json",
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    const detail = await res.text();
+    // 429 (rate limit) y 503 (alta demanda) son transitorios → fallback al siguiente modelo
+    if (res.status === 429 || res.status === 503) {
+      throw new GeminiTransientError(`${model}: HTTP ${res.status}`);
+    }
+    throw new Error(`Gemini API error ${res.status}: ${detail.slice(0, 300)}`);
+  }
+
+  const data = await res.json();
+  const candidates: GeminiCandidate[] = data.candidates ?? [];
+  const text = candidates[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+  if (!text) throw new GeminiTransientError(`${model}: respuesta vacía`);
+  return text;
+}
+
+async function callGemini(systemPrompt: string, userPrompt: string): Promise<string> {
+  let lastError: Error | null = null;
+  for (const model of MODELS) {
+    try {
+      return await callGeminiModel(model, systemPrompt, userPrompt);
+    } catch (err) {
+      if (err instanceof GeminiTransientError) {
+        console.warn(`[gemini] ${err.message} → probando siguiente modelo`);
+        lastError = err;
+        continue;
+      }
+      throw err; // errores no transitorios (400, 403…) no hacen fallback
+    }
+  }
+  throw lastError ?? new Error("Todos los modelos de IA fallaron");
+}
+
+function tryParse(text: string): AtsResponse | null {
+  // Limpieza defensiva: quitar fences de markdown si el modelo los incluyó
+  const cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  try {
+    const parsed = JSON.parse(cleaned);
+    return validate(parsed) ? normalize(parsed) : null;
+  } catch {
+    return null;
+  }
+}
+
+function validate(v: unknown): v is AtsResponse {
+  if (!v || typeof v !== "object") return false;
+  const o = v as Record<string, unknown>;
+  return (
+    typeof o.ats_affinity_score === "number" &&
+    Array.isArray(o.technical_skill_gaps) &&
+    Array.isArray(o.changelog) &&
+    !!o.tailored_cv &&
+    typeof o.tailored_cv === "object"
+  );
+}
+
+function normalize(v: AtsResponse): AtsResponse {
+  const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
+  const str = (x: unknown) => (typeof x === "string" ? x : String(x ?? ""));
+  return {
+    ats_affinity_score: clamp(v.ats_affinity_score),
+    technical_skill_gaps: (v.technical_skill_gaps ?? []).map(str),
+    changelog: (v.changelog ?? []).slice(0, 5).map((c) => ({
+      original_phrase: str(c?.original_phrase),
+      optimized_phrase: str(c?.optimized_phrase),
+      reason: str(c?.reason),
+    })),
+    tailored_cv: {
+      professional_summary: str(v.tailored_cv?.professional_summary),
+      optimized_experience: (v.tailored_cv?.optimized_experience ?? []).map((e) => ({
+        company: str(e?.company),
+        role: str(e?.role),
+        bullet_points: Array.isArray(e?.bullet_points) ? e.bullet_points.map(str) : [],
+      })),
+    },
+  };
+}
+
+export async function optimizeCv(cvText: string, jobText: string): Promise<AtsResponse> {
+  const first = tryParse(await callGemini(SYSTEM_PROMPT, buildUserPrompt(cvText, jobText)));
+  if (first) return first;
+
+  // Retry único con prompt de reparación (agent.md §11)
+  const repaired = tryParse(await callGemini(SYSTEM_PROMPT, REPAIR_PROMPT("La respuesta anterior fue inválida. Repite el análisis y devuelve solo JSON válido.")));
+  if (repaired) return repaired;
+
+  throw new Error("La IA no devolvió un JSON válido tras reintento");
+}

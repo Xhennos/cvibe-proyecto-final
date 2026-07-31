@@ -1,0 +1,68 @@
+"use client";
+
+import { useState } from "react";
+
+interface Props {
+  value: string;
+  onChange: (v: string) => void;
+}
+
+export default function JobInput({ value, onChange }: Props) {
+  const [url, setUrl] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleFetch() {
+    if (!url.trim() || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/fetch-job", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Error al obtener la vacante");
+      onChange(data.text);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error de conexión");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
+      <span className="text-[11px] font-semibold uppercase tracking-widest">
+        02 — Vacante
+      </span>
+      <div className="flex gap-2">
+        <input
+          type="url"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && handleFetch()}
+          placeholder="https://… URL de la oferta"
+          className="min-w-0 flex-1 border border-black bg-white px-3 py-2 text-sm placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-black"
+        />
+        <button
+          type="button"
+          onClick={handleFetch}
+          disabled={busy || !url.trim()}
+          className="shrink-0 border border-black px-3 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-40"
+        >
+          {busy ? "…" : "Obtener ↓"}
+        </button>
+      </div>
+      <textarea
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="Pega aquí la oferta de empleo o extrae el texto desde su URL…"
+        rows={11}
+        className="border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-black resize-y"
+      />
+      {error && <p className="text-xs font-medium text-[#e30613]">{error}</p>}
+    </div>
+  );
+}

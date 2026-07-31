@@ -1,0 +1,40 @@
+import { ChangelogEntry } from "@/lib/types";
+
+export default function ChangelogTable({ entries }: { entries: ChangelogEntry[] }) {
+  if (entries.length === 0) return null;
+
+  return (
+    <section className="grid grid-cols-12 gap-6 border-t border-black pt-10">
+      <div className="col-span-12 md:col-span-3">
+        <p className="text-[11px] font-semibold uppercase tracking-widest">
+          05 — Changelog
+        </p>
+      </div>
+      <div className="col-span-12 md:col-span-9 divide-y divide-neutral-200 border-y border-black">
+        {entries.map((e, i) => (
+          <article key={i} className="grid grid-cols-12 gap-6 py-6">
+            <div className="col-span-12 md:col-span-5">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">
+                Antes
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-500 line-through decoration-[#e30613]">
+                {e.original_phrase}
+              </p>
+            </div>
+            <div className="col-span-12 md:col-span-7">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-[#e30613]">
+                Después
+              </p>
+              <p className="mt-1 text-sm font-medium leading-relaxed">
+                {e.optimized_phrase}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-neutral-500">
+                {e.reason}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

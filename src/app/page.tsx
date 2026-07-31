@@ -1,65 +1,91 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { AtsResponse } from "@/lib/types";
+import AtsScore from "@/components/AtsScore";
+import ChangelogTable from "@/components/ChangelogTable";
+import SkillGaps from "@/components/SkillGaps";
+import CvPreview from "@/components/CvPreview";
+import PdfButton from "@/components/PdfButton";
+import CvInput from "@/components/CvInput";
+import JobInput from "@/components/JobInput";
 
 export default function Home() {
+  const [cvText, setCvText] = useState("");
+  const [jobText, setJobText] = useState("");
+  const [result, setResult] = useState<AtsResponse | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleOptimize() {
+    setLoading(true);
+    setError(null);
+    setResult(null);
+    try {
+      const res = await fetch("/api/optimize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_cv_text: cvText, job_description_text: jobText }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Error desconocido");
+      setResult(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error de conexión");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const canSubmit = cvText.trim().length > 0 && jobText.trim().length > 0 && !loading;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto w-full max-w-6xl px-6 pb-24">
+      {/* Barra superior */}
+      <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+        <span>ATS CV Optimizer</span>
+        <span>Fase 1 — MVP</span>
+      </div>
+
+      {/* Hero asimétrico */}
+      <header className="grid grid-cols-12 gap-6 py-16 md:py-24">
+        <h1 className="col-span-12 md:col-span-8 text-5xl md:text-7xl font-bold leading-[0.95] tracking-tighter">
+          Optimiza tu CV para el filtro ATS.
+        </h1>
+        <p className="col-span-12 md:col-span-3 md:col-start-10 self-end text-sm leading-relaxed text-neutral-600">
+          La IA adapta tu currículum con las palabras clave exactas de la vacante
+          y te muestra cada cambio. Sin inventar experiencia.
+        </p>
+      </header>
+
+      {/* Formulario */}
+      <div className="grid grid-cols-12 gap-6 border-t-2 border-black pt-10">
+        <CvInput value={cvText} onChange={setCvText} />
+        <JobInput value={jobText} onChange={setJobText} />
+      </div>
+
+      <div className="flex items-center gap-6 pt-8">
+        <button
+          onClick={handleOptimize}
+          disabled={!canSubmit}
+          className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] disabled:cursor-not-allowed disabled:opacity-30"
+        >
+          {loading ? "Procesando…" : "Optimizar CV →"}
+        </button>
+        {error && <p className="text-sm font-medium text-[#e30613]">{error}</p>}
+      </div>
+
+      {result && (
+        <div className="mt-24 space-y-20">
+          <AtsScore score={result.ats_affinity_score} />
+          <SkillGaps gaps={result.technical_skill_gaps} />
+          <ChangelogTable entries={result.changelog} />
+          <CvPreview cv={result.tailored_cv} />
+          <div className="border-t-2 border-black pt-10">
+            <PdfButton cv={result.tailored_cv} />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      )}
+    </main>
   );
 }
