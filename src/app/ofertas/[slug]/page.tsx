@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { OFERTAS, getOferta } from "@/lib/ofertas";
+import { getAllOfertas, getOfertaBySlug } from "@/lib/data";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return OFERTAS.map((o) => ({ slug: o.slug }));
+  return getAllOfertas().map((o) => ({ slug: o.slug }));
 }
 
 export async function generateMetadata({
@@ -15,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const oferta = getOferta(slug);
+  const oferta = getOfertaBySlug(slug);
   if (!oferta) return {};
   return {
     title: `CV para ${oferta.titulo} en ${oferta.empresa}`,
@@ -29,8 +29,10 @@ export default async function OfertaPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const oferta = getOferta(slug);
+  const oferta = getOfertaBySlug(slug);
   if (!oferta) notFound();
+
+  const restantes = getAllOfertas().filter((o) => o.slug !== slug).slice(0, 8);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
@@ -49,6 +51,22 @@ export default async function OfertaPage({
           <h1 className="mt-4 text-4xl font-bold leading-[0.95] tracking-tighter md:text-6xl">
             {oferta.titulo}
           </h1>
+          <p className="mt-4 text-sm text-neutral-600">
+            {[oferta.salario, oferta.contrato, oferta.publicada].filter(Boolean).join(" · ")}
+            {oferta.url && (
+              <>
+                {" · "}
+                <a
+                  href={oferta.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#e30613] underline"
+                >
+                  Ver oferta original
+                </a>
+              </>
+            )}
+          </p>
         </div>
         <p className="col-span-12 text-sm leading-relaxed text-neutral-600 md:col-span-3 md:col-start-10 md:self-end">
           {oferta.resumen}
@@ -90,10 +108,10 @@ export default async function OfertaPage({
 
       <section className="mt-16 border-t border-black pt-10">
         <h2 className="text-[11px] font-semibold uppercase tracking-widest">
-          Más vacantes de ejemplo
+          Más vacantes en Panamá
         </h2>
         <div className="mt-4 grid grid-cols-12 gap-px border border-black bg-black">
-          {OFERTAS.filter((o) => o.slug !== slug).map((o) => (
+          {restantes.map((o) => (
             <Link
               key={o.slug}
               href={`/ofertas/${o.slug}`}

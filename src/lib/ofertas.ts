@@ -6,6 +6,11 @@ export type Oferta = {
   seniority: string;
   resumen: string;
   requisitos: string[];
+  url?: string;
+  portal?: string;
+  salario?: string;
+  contrato?: string;
+  publicada?: string;
 };
 
 export const OFERTAS: Oferta[] = [
