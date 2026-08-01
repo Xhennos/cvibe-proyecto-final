@@ -7,8 +7,10 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const PRODUCTION_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL ?? "ats-cv-optimizer.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ats-cv-optimizer.vercel.app"),
+  metadataBase: new URL(`https://${PRODUCTION_URL}`),
   title: {
     default: "ATS CV Optimizer — Optimiza tu CV para pasar filtros ATS",
     template: "%s · ATS CV Optimizer",
