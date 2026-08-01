@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { getAllOfertas } from "@/lib/data";
+import { getSiteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://ats-cv-optimizer.vercel.app";
+  const base = getSiteUrl();
   const ofertas = getAllOfertas().map((o) => ({
     url: `${base}/ofertas/${o.slug}`,
     lastModified: new Date(),
