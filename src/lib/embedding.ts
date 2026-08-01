@@ -1,4 +1,5 @@
-const MODEL = "text-embedding-004";
+const MODEL = "gemini-embedding-2";
+const DIMS = 768;
 const API = "https://generativelanguage.googleapis.com/v1beta/models";
 
 export async function embedText(text: string): Promise<number[]> {
@@ -9,6 +10,7 @@ export async function embedText(text: string): Promise<number[]> {
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
       model: MODEL,
+      outputDimensionality: DIMS,
       content: { parts: [{ text }] },
     }),
     signal: AbortSignal.timeout(30000),

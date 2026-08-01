@@ -3,8 +3,10 @@ import { checkRateLimit } from "@/lib/rateLimit";
 import { embedText } from "@/lib/embedding";
 import { getPool } from "@/lib/db";
 import { MATCH_LIMIT, MatchRow, OfertaRow } from "@/lib/matchTypes";
+import { computeAffinity, countOverlappingSkills } from "@/lib/match";
 
 const MAX_CV = 15000;
+const VECTOR_CANDIDATES = 60;
 
 export async function POST(request: NextRequest) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -30,20 +32,23 @@ export async function POST(request: NextRequest) {
     const embedding = await embedText(cvText);
     const db = getPool();
     const result = await db.query(
-      `SELECT id, slug, titulo, empresa, ubicacion, resumen, requisitos, url, salario, contrato, publicada,
-               round((1 - (embedding <=> $1)) * 100)::int AS affinity
+      `SELECT id, slug, titulo, empresa, ubicacion, resumen, requisitos, skills, url, salario, contrato, publicada,
+               (1 - (embedding <=> $1)) AS cos
          FROM ofertas
         WHERE embedding IS NOT NULL
         ORDER BY embedding <=> $1
         LIMIT $2`,
-      [`[${embedding.join(",")}]`, MATCH_LIMIT]
+      [`[${embedding.join(",")}]`, VECTOR_CANDIDATES]
     );
     const rows = result.rows as unknown as MatchRow[];
-    const ofertas: OfertaRow[] = rows.map((r) => ({
-      ...r,
-      requisitos: Array.isArray(r.requisitos) ? r.requisitos : [],
-      affinity: r.affinity ?? 0,
-    }));
+    const ofertas: OfertaRow[] = rows
+      .map((r) => ({
+        ...r,
+        requisitos: Array.isArray(r.requisitos) ? r.requisitos : [],
+        affinity: computeAffinity(r.cos ?? 0, countOverlappingSkills(Array.isArray(r.skills) ? r.skills : [], cvText)),
+      }))
+      .sort((a, b) => (b.affinity ?? 0) - (a.affinity ?? 0))
+      .slice(0, MATCH_LIMIT);
     console.log(`[match] top=${ofertas.length} best=${ofertas[0]?.affinity ?? 0}`);
     return Response.json({ ofertas });
   } catch (err) {

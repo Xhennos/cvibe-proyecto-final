@@ -14,11 +14,27 @@ const fakeRows = [
     ubicacion: "Panamá",
     resumen: "API con Node",
     requisitos: ["Node.js", "SQL"],
+    skills: ["Node.js", "SQL"],
     url: "https://example.com",
     salario: "USD 2,500",
     contrato: "Tiempo completo",
     publicada: "2026-07-01",
-    affinity: 82,
+    cos: 0.9,
+  },
+  {
+    id: "2",
+    slug: "cajero-recepcionista",
+    titulo: "Cajero Recepcionista",
+    empresa: "Otra",
+    ubicacion: "Panamá",
+    resumen: "Atención al cliente",
+    requisitos: ["Bilingüe"],
+    skills: ["Bilingüe"],
+    url: "https://example.com",
+    salario: "",
+    contrato: "Tiempo completo",
+    publicada: "2026-07-01",
+    cos: 0.7,
   },
 ];
 
@@ -61,18 +77,19 @@ describe("POST /api/match", () => {
     expect(res.status).toBe(400);
   });
 
-  it("devuelve 200 con ofertas ordenadas por afinidad", async () => {
+  it("devuelve 200 con ofertas reordenadas por afinidad híbrida", async () => {
     const res = await POST(
       makeRequest({ user_cv_text: "Ingeniero de software con 3 años de experiencia en Node.js y SQL" })
     );
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body.ofertas).toHaveLength(1);
+    expect(body.ofertas).toHaveLength(2);
     expect(body.ofertas[0].slug).toBe("dev-backend");
-    expect(body.ofertas[0].affinity).toBe(82);
+    expect(body.ofertas[0].affinity).toBe(81);
+    expect(body.ofertas[1].slug).toBe("cajero-recepcionista");
     expect(embedText).toHaveBeenCalledTimes(1);
     expect(getPool).toHaveBeenCalledTimes(1);
-    expect(fakeDb.query.mock.calls[0][1][1]).toBe(10);
+    expect(fakeDb.query.mock.calls[0][1][1]).toBe(60);
   });
 
   it("quita emojis y colapsa espacios del CV antes de enviarlo", async () => {

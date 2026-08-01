@@ -21,11 +21,12 @@ export type MatchRow = {
   ubicacion: string;
   resumen: string;
   requisitos: unknown;
+  skills: unknown;
   url: string;
   salario: string;
   contrato: string;
   publicada: string;
-  affinity: number;
+  cos: number;
 };
 
 export const MATCH_LIMIT = 10;

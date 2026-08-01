@@ -11,7 +11,7 @@
     "test:watch": "vitest",
     "test:e2e": "node scripts/e2e.mjs",
     "scrape": "node scripts/scrape.mjs",
-    "embed": "node scripts/embed.mjs",
+    "embed": "node --env-file-if-exists=.env.local scripts/embed.mjs",
     "check": "npm run lint && npm run test && npm run build"
   },
   "dependencies": {

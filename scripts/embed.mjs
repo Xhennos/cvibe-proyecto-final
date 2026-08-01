@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
+import { extractSkills } from "./scrape/normalize.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -15,6 +16,7 @@ CREATE TABLE IF NOT EXISTS ofertas (
   ubicacion TEXT NOT NULL DEFAULT '',
   resumen TEXT NOT NULL DEFAULT '',
   requisitos TEXT[] NOT NULL DEFAULT '{}',
+  skills TEXT[] NOT NULL DEFAULT '{}',
   url TEXT NOT NULL DEFAULT '',
   salario TEXT NOT NULL DEFAULT '',
   contrato TEXT NOT NULL DEFAULT '',
@@ -23,7 +25,40 @@ CREATE TABLE IF NOT EXISTS ofertas (
   embedding vector(768)
 );
 CREATE INDEX IF NOT EXISTS ofertas_embedding_idx ON ofertas USING hnsw (embedding vector_cosine_ops);
+ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS skills TEXT[] NOT NULL DEFAULT '{}';
 `;
+
+async function embedBatch(texts) {
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:batchEmbedContents`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+        body: JSON.stringify({
+          requests: texts.map((text) => ({
+            model: "models/gemini-embedding-2",
+            outputDimensionality: 768,
+            content: { parts: [{ text }] },
+          })),
+        }),
+        signal: AbortSignal.timeout(60000),
+      }
+    );
+    if (res.ok) {
+      const data = await res.json();
+      return data.embeddings.map((e) => e.values);
+    }
+    if (res.status === 429 || res.status >= 500) {
+      const wait = Math.min(2000 * 2 ** attempt, 30000);
+      console.log(`[embed] HTTP ${res.status}, reintento en ${wait / 1000}s (intento ${attempt})`);
+      await new Promise((r) => setTimeout(r, wait));
+      continue;
+    }
+    throw new Error(`embedding HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  }
+  throw new Error("embedding: límite de reintentos agotado");
+}
 
 async function main() {
   const key = process.env.GEMINI_API_KEY;
@@ -44,40 +79,42 @@ async function main() {
   await client.connect();
   await client.query(SCHEMA);
 
-  for (const o of ofertas) {
-    const text = `${o.titulo}. ${o.empresa}. ${o.ubicacion}. ${o.resumen} Requisitos: ${(o.requisitos || []).join(", ")}`.slice(0, 2000);
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ model: "text-embedding-004", content: { parts: [{ text }] } }),
-        signal: AbortSignal.timeout(30000),
-      }
+  const CHUNK = 50;
+  for (let i = 0; i < ofertas.length; i += CHUNK) {
+    const chunk = ofertas.slice(i, i + CHUNK);
+    const texts = chunk.map(
+      (o) => `${o.titulo}. ${o.empresa}. ${o.ubicacion}. ${o.resumen} Requisitos: ${(o.requisitos || []).join(", ")}`.slice(0, 2000)
     );
-    if (!res.ok) throw new Error(`embedding HTTP ${res.status} para ${o.id}`);
-    const data = await res.json();
-    const values = data.embedding?.values;
-    if (!values) throw new Error(`embedding vacío para ${o.id}`);
+    const vectors = await embedBatch(texts);
 
-    await client.query(
-      `INSERT INTO ofertas (id, slug, titulo, empresa, ubicacion, resumen, requisitos, url, salario, contrato, publicada, embedding)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
-       ON CONFLICT (id) DO UPDATE SET
-         slug=EXCLUDED.slug, titulo=EXCLUDED.titulo, empresa=EXCLUDED.empresa,
-         ubicacion=EXCLUDED.ubicacion, resumen=EXCLUDED.resumen, requisitos=EXCLUDED.requisitos,
-         url=EXCLUDED.url, salario=EXCLUDED.salario, contrato=EXCLUDED.contrato,
-         publicada=EXCLUDED.publicada, actualizada=now(), embedding=EXCLUDED.embedding`,
-      [
-        o.id, o.slug, o.titulo, o.empresa, o.ubicacion, o.resumen,
-        o.requisitos || [], o.url, o.salario || "", o.contrato || "", o.publicada || "",
-        `[${values.join(",")}]`,
-      ]
-    );
+    for (let k = 0; k < chunk.length; k++) {
+      const o = chunk[k];
+      const values = vectors[k];
+      if (!values) throw new Error(`embedding vacío para ${o.id}`);
+      const skills = extractSkills(`${o.titulo} ${o.resumen} ${(o.requisitos || []).join(" ")}`);
+
+      await client.query(
+        `INSERT INTO ofertas (id, slug, titulo, empresa, ubicacion, resumen, requisitos, skills, url, salario, contrato, publicada, embedding)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)
+         ON CONFLICT (id) DO UPDATE SET
+           slug=EXCLUDED.slug, titulo=EXCLUDED.titulo, empresa=EXCLUDED.empresa,
+           ubicacion=EXCLUDED.ubicacion, resumen=EXCLUDED.resumen, requisitos=EXCLUDED.requisitos,
+           skills=EXCLUDED.skills,
+           url=EXCLUDED.url, salario=EXCLUDED.salario, contrato=EXCLUDED.contrato,
+           publicada=EXCLUDED.publicada, actualizada=now(), embedding=EXCLUDED.embedding`,
+        [
+          o.id, o.slug, o.titulo, o.empresa, o.ubicacion, o.resumen,
+          o.requisitos || [], skills, o.url, o.salario || "", o.contrato || "", o.publicada || "",
+          `[${values.join(",")}]`,
+        ]
+      );
+    }
+    console.log(`[embed] procesadas ${i + chunk.length}/${ofertas.length}`);
   }
 
   const count = await client.query("SELECT count(*)::int AS n FROM ofertas");
-  console.log(`[embed] upserted ${ofertas.length} ofertas (total en DB: ${count.rows[0].n})`);
+  const withVec = await client.query("SELECT count(*)::int AS n FROM ofertas WHERE embedding IS NOT NULL");
+  console.log(`[embed] total en DB: ${count.rows[0].n} (con embedding: ${withVec.rows[0].n})`);
   await client.end();
 }
 
