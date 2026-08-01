@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { optimizeCv } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { OptimizeRequest } from "@/lib/types";
+import { checkUsage, cookieHeader, getUsageState, incrementToken } from "@/lib/usage";
 
 const MAX_LEN = 15_000;
 
@@ -24,6 +25,22 @@ function getIp(req: NextRequest): string {
 }
 
 export async function POST(request: NextRequest) {
+  // Freemium: 10 optimizaciones gratis por navegador (cookie firmada HMAC)
+  const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
+  const usageCheck = checkUsage(usage);
+  if (!usageCheck.allowed) {
+    return Response.json(
+      {
+        error: "Has agotado tus 10 optimizaciones gratuitas.",
+        remaining: 0,
+      },
+      {
+        status: 402,
+        headers: { "Set-Cookie": cookieHeader(usage.token) },
+      }
+    );
+  }
+
   // Rate limit: 10 req/IP/hora (agent.md §11)
   const { allowed, retryAfterSec } = checkRateLimit(getIp(request));
   if (!allowed) {
@@ -52,9 +69,11 @@ export async function POST(request: NextRequest) {
 
   try {
     const result = await optimizeCv(cvText, jobText);
-    // Logging sin PII: solo score y cantidad de cambios (agent.md §11)
-    console.log(`[optimize] score=${result.ats_affinity_score} changelog=${result.changelog.length}`);
-    return Response.json(result);
+    const nextToken = incrementToken(usage);
+    console.log(`[optimize] score=${result.ats_affinity_score} changelog=${result.changelog.length} remaining=${usageCheck.remaining - 1}`);
+    const response = Response.json({ ...result, remaining: usageCheck.remaining - 1 });
+    response.headers.set("Set-Cookie", cookieHeader(nextToken));
+    return response;
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error("[optimize] error:", msg);

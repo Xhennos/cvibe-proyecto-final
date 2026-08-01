@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AtsResponse } from "@/lib/types";
+import { FREE_LIMIT } from "@/lib/usage";
 import AtsScore from "@/components/AtsScore";
 import ChangelogTable from "@/components/ChangelogTable";
 import SkillGaps from "@/components/SkillGaps";
@@ -20,7 +21,15 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
   const [result, setResult] = useState<AtsResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [remaining, setRemaining] = useState<number | null>(null);
   const kanban = useKanban();
+
+  useEffect(() => {
+    fetch("/api/usage")
+      .then((r) => r.json())
+      .then((d) => { if (typeof d.remaining === "number") setRemaining(d.remaining); })
+      .catch(() => {});
+  }, []);
 
   async function handleOptimize() {
     setLoading(true);
@@ -35,6 +44,7 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Error desconocido");
       setResult(data);
+      if (typeof data.remaining === "number") setRemaining(data.remaining);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error de conexión");
     } finally {
@@ -82,6 +92,13 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
         >
           {loading ? "Procesando…" : "Optimizar CV →"}
         </button>
+        {remaining !== null && (
+          <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
+            {remaining > 0
+              ? `${remaining} de ${FREE_LIMIT} gratis restantes`
+              : "Límite gratuito agotado"}
+          </span>
+        )}
         {error && <p className="text-sm font-medium text-[#e30613]">{error}</p>}
       </div>
 
