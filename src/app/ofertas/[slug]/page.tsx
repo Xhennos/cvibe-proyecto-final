@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllOfertas, getOfertaBySlug } from "@/lib/data";
+import SaveOfferButton from "@/components/SaveOfferButton";
 
 export const dynamicParams = false;
 
@@ -103,6 +104,11 @@ export default async function OfertaPage({
           >
             Optimiza tu CV para esta vacante →
           </Link>
+          <SaveOfferButton
+            titulo={oferta.titulo}
+            empresa={oferta.empresa}
+            slug={oferta.slug}
+          />
         </aside>
       </section>
 
