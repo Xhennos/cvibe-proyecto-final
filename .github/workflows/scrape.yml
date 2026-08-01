@@ -19,6 +19,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node scripts/scrape.mjs
+      - name: Embed offers
+        run: node scripts/embed.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
       - name: Commit refreshed data
         run: |
           git config user.name "ats-bot"

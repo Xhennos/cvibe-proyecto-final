@@ -1,5 +1,6 @@
 import HomeClient from "@/components/HomeClient";
-import { getOferta, formatOferta } from "@/lib/ofertas";
+import { getOfertaBySlug } from "@/lib/data";
+import { formatOferta } from "@/lib/ofertas";
 
 export default async function Home({
   searchParams,
@@ -7,6 +8,6 @@ export default async function Home({
   searchParams: Promise<{ oferta?: string }>;
 }) {
   const { oferta } = await searchParams;
-  const ofertaData = oferta ? getOferta(oferta) : undefined;
+  const ofertaData = oferta ? getOfertaBySlug(oferta) : undefined;
   return <HomeClient initialJobText={ofertaData ? formatOferta(ofertaData) : ""} />;
 }

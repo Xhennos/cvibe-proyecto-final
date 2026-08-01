@@ -9,6 +9,7 @@ import CvPreview from "@/components/CvPreview";
 import PdfButton from "@/components/PdfButton";
 import CvInput from "@/components/CvInput";
 import JobInput from "@/components/JobInput";
+import MatchJobs from "@/components/MatchJobs";
 
 export default function HomeClient({ initialJobText }: { initialJobText: string }) {
   const [cvText, setCvText] = useState("");
@@ -86,6 +87,8 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
           </div>
         </div>
       )}
+
+      <MatchJobs initialCvText={cvText} />
 
       {/* SEO: cómo funciona */}
       <section className="mt-24 border-t-2 border-black pt-12">
