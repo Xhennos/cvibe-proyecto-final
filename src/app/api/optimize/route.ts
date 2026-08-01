@@ -3,6 +3,7 @@ import { optimizeCv } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { OptimizeRequest } from "@/lib/types";
 import { checkUsage, cookieHeader, getUsageState, incrementToken } from "@/lib/usage";
+import { consumeCredit, getCredits } from "@/lib/creditsDb";
 
 const MAX_LEN = 15_000;
 
@@ -25,14 +26,28 @@ function getIp(req: NextRequest): string {
 }
 
 export async function POST(request: NextRequest) {
-  // Freemium: 10 optimizaciones gratis por navegador (cookie firmada HMAC)
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
   const usageCheck = checkUsage(usage);
-  if (!usageCheck.allowed) {
+
+  const usingFree = usageCheck.allowed;
+  let usingPaid = false;
+
+  if (!usingFree) {
+    const paidCredits = await getCredits(usage.uid);
+    if (paidCredits > 0) {
+      const consumed = await consumeCredit(usage.uid);
+      if (consumed) {
+        usingPaid = true;
+      }
+    }
+  }
+
+  if (!usingFree && !usingPaid) {
     return Response.json(
       {
-        error: "Has agotado tus 10 optimizaciones gratuitas.",
+        error: "Has agotado tus optimizaciones gratuitas.",
         remaining: 0,
+        purchasable: Boolean(process.env.STRIPE_SECRET_KEY),
       },
       {
         status: 402,
@@ -69,10 +84,21 @@ export async function POST(request: NextRequest) {
 
   try {
     const result = await optimizeCv(cvText, jobText);
-    const nextToken = incrementToken(usage);
-    console.log(`[optimize] score=${result.ats_affinity_score} changelog=${result.changelog.length} remaining=${usageCheck.remaining - 1}`);
-    const response = Response.json({ ...result, remaining: usageCheck.remaining - 1 });
-    response.headers.set("Set-Cookie", cookieHeader(nextToken));
+    let nextRemaining = usageCheck.remaining - 1;
+    const headers: Record<string, string> = {};
+
+    if (usingFree) {
+      const nextToken = incrementToken(usage);
+      headers["Set-Cookie"] = cookieHeader(nextToken);
+    } else {
+      const paidCredits = await getCredits(usage.uid);
+      nextRemaining = paidCredits;
+      headers["Set-Cookie"] = cookieHeader(usage.token);
+    }
+
+    console.log(`[optimize] score=${result.ats_affinity_score} changelog=${result.changelog.length} remaining=${nextRemaining} paid=${usingPaid}`);
+    const response = Response.json({ ...result, remaining: nextRemaining });
+    for (const [k, v] of Object.entries(headers)) response.headers.set(k, v);
     return response;
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);

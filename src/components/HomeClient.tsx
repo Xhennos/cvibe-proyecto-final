@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AtsResponse } from "@/lib/types";
 import { FREE_LIMIT } from "@/lib/usage";
+import { CREDITS_PER_PURCHASE } from "@/lib/credits";
 import AtsScore from "@/components/AtsScore";
 import ChangelogTable from "@/components/ChangelogTable";
 import SkillGaps from "@/components/SkillGaps";
@@ -15,26 +16,53 @@ import Link from "next/link";
 import KanbanBoard from "@/components/KanbanBoard";
 import { useKanban } from "@/hooks/useKanban";
 
-export default function HomeClient({ initialJobText }: { initialJobText: string }) {
+export default function HomeClient({
+  initialJobText,
+  purchased,
+  canceled,
+}: {
+  initialJobText: string;
+  purchased?: boolean;
+  canceled?: boolean;
+}) {
   const [cvText, setCvText] = useState("");
   const [jobText, setJobText] = useState(initialJobText);
   const [result, setResult] = useState<AtsResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [remaining, setRemaining] = useState<number | null>(null);
+  const [paidCredits, setPaidCredits] = useState<number>(0);
+  const [purchasable, setPurchasable] = useState(false);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [flash, setFlash] = useState<string | null>(
+    purchased
+      ? `Compra exitosa: ${CREDITS_PER_PURCHASE} créditos añadidos.`
+      : canceled
+        ? "Pago cancelado."
+        : null
+  );
   const kanban = useKanban();
 
   useEffect(() => {
+    refreshUsage();
+  }, []);
+
+  function refreshUsage() {
     fetch("/api/usage")
       .then((r) => r.json())
-      .then((d) => { if (typeof d.remaining === "number") setRemaining(d.remaining); })
+      .then((d) => {
+        if (typeof d.remaining === "number") setRemaining(d.remaining);
+        if (typeof d.paidCredits === "number") setPaidCredits(d.paidCredits);
+        if (typeof d.purchasable === "boolean") setPurchasable(d.purchasable);
+      })
       .catch(() => {});
-  }, []);
+  }
 
   async function handleOptimize() {
     setLoading(true);
     setError(null);
     setResult(null);
+    const flashTimer = flash ? window.setTimeout(() => setFlash(null), 10000) : 0;
     try {
       const res = await fetch("/api/optimize", {
         method: "POST",
@@ -45,10 +73,27 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
       if (!res.ok) throw new Error(data.error || "Error desconocido");
       setResult(data);
       if (typeof data.remaining === "number") setRemaining(data.remaining);
+      refreshUsage();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error de conexión");
     } finally {
       setLoading(false);
+      clearTimeout(flashTimer);
+    }
+  }
+
+  async function handlePurchase() {
+    setCheckoutLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/checkout", { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Error");
+      if (data.url) window.location.href = data.url;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error de conexión");
+    } finally {
+      setCheckoutLoading(false);
     }
   }
 
@@ -95,8 +140,24 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
         {remaining !== null && (
           <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
             {remaining > 0
-              ? `${remaining} de ${FREE_LIMIT} gratis restantes`
-              : "Límite gratuito agotado"}
+              ? paidCredits > 0
+                ? `${remaining} optimizaciones restantes`
+                : `${remaining} de ${FREE_LIMIT} gratis restantes`
+              : "Sin optimizaciones restantes"}
+          </span>
+        )}
+        {remaining === 0 && purchasable && (
+          <button
+            onClick={handlePurchase}
+            disabled={checkoutLoading}
+            className="border-2 border-[#e30613] px-6 py-3 text-sm font-semibold uppercase tracking-widest text-[#e30613] transition-colors hover:bg-[#e30613] hover:text-white disabled:opacity-30"
+          >
+            {checkoutLoading ? "Redirigiendo…" : `Comprar ${CREDITS_PER_PURCHASE} créditos — $5`}
+          </button>
+        )}
+        {flash && (
+          <span className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+            {flash}
           </span>
         )}
         {error && <p className="text-sm font-medium text-[#e30613]">{error}</p>}

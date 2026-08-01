@@ -5,9 +5,15 @@ import { formatOferta } from "@/lib/ofertas";
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ oferta?: string }>;
+  searchParams: Promise<{ oferta?: string; purchased?: string; canceled?: string }>;
 }) {
-  const { oferta } = await searchParams;
+  const { oferta, purchased, canceled } = await searchParams;
   const ofertaData = oferta ? getOfertaBySlug(oferta) : undefined;
-  return <HomeClient initialJobText={ofertaData ? formatOferta(ofertaData) : ""} />;
+  return (
+    <HomeClient
+      initialJobText={ofertaData ? formatOferta(ofertaData) : ""}
+      purchased={purchased === "1"}
+      canceled={canceled === "1"}
+    />
+  );
 }
