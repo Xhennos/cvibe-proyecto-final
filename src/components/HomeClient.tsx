@@ -10,6 +10,7 @@ import PdfButton from "@/components/PdfButton";
 import CvInput from "@/components/CvInput";
 import JobInput from "@/components/JobInput";
 import MatchJobs from "@/components/MatchJobs";
+import Link from "next/link";
 import KanbanBoard from "@/components/KanbanBoard";
 import { useKanban } from "@/hooks/useKanban";
 
@@ -48,7 +49,12 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
       {/* Barra superior */}
       <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
         <span>ATS CV Optimizer</span>
-        <span>Fase 1 — MVP</span>
+        <div className="flex gap-6">
+          <Link href="/tablero" className="hover:text-[#e30613]">
+            Mi embudo
+          </Link>
+          <span className="text-neutral-500">Fase 1 — MVP</span>
+        </div>
       </div>
 
       {/* Hero asimétrico */}
@@ -98,6 +104,7 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
         hydrated={kanban.hydrated}
         onAdd={kanban.addItem}
         onSlide={kanban.slide}
+        onMoveTo={kanban.moveTo}
         onRemove={kanban.remove}
         onUpdateNotas={kanban.updateNotas}
         onSetAtsScore={kanban.setAtsScore}

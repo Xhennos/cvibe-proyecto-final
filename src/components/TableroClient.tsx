@@ -1,0 +1,48 @@
+"use client";
+
+import { useKanban } from "@/hooks/useKanban";
+import KanbanBoard from "@/components/KanbanBoard";
+import Link from "next/link";
+
+export default function TableroClient() {
+  const kanban = useKanban();
+
+  return (
+    <main className="mx-auto w-full max-w-7xl px-6 pb-24">
+      <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+        <Link href="/" className="hover:text-[#e30613]">
+          ATS CV Optimizer
+        </Link>
+        <span>Mi embudo</span>
+      </div>
+
+      <header className="grid grid-cols-12 gap-6 py-16">
+        <div className="col-span-12 md:col-span-8">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+            Tablero
+          </p>
+          <h1 className="mt-4 text-4xl font-bold leading-[0.95] tracking-tighter md:text-6xl">
+            Tu embudo de contratación
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600">
+            Arrastra las ofertas entre columnas para moverlas por el embudo, o usa
+            las flechas. Todo se guarda en este navegador — sin cuentas, sin
+            servidores.
+          </p>
+        </div>
+      </header>
+
+      <KanbanBoard
+        items={kanban.items}
+        hydrated={kanban.hydrated}
+        onAdd={kanban.addItem}
+        onSlide={kanban.slide}
+        onMoveTo={kanban.moveTo}
+        onRemove={kanban.remove}
+        onUpdateNotas={kanban.updateNotas}
+        onSetAtsScore={kanban.setAtsScore}
+        onReset={kanban.reset}
+      />
+    </main>
+  );
+}

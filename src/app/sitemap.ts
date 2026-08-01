@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   return [
     { url: base, lastModified: new Date(), changeFrequency: "weekly", priority: 1 },
+    { url: `${base}/tablero`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
     ...ofertas,
   ];
 }

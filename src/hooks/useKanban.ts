@@ -4,7 +4,9 @@ import { useCallback, useSyncExternalStore } from "react";
 import {
   KANBAN_KEY,
   type KanbanItem,
+  type KanbanStatus,
   type TrackInput,
+  isKanbanStatus,
   loadItems,
   makeItem,
   nextStatus,
@@ -17,6 +19,7 @@ export type KanbanSnapshot = {
   hydrated: boolean;
   addItem: (input: TrackInput) => KanbanItem | null;
   slide: (id: string, dir: "next" | "prev") => void;
+  moveTo: (id: string, status: KanbanStatus) => void;
   remove: (id: string) => void;
   updateNotas: (id: string, notas: string) => void;
   setAtsScore: (id: string, score: number) => void;
@@ -121,6 +124,20 @@ export function useKanban(): KanbanSnapshot {
     );
   }, []);
 
+  const moveTo = useCallback(
+    (id: string, status: KanbanStatus) => {
+      if (!isKanbanStatus(status)) return;
+      mutate((prev) =>
+        prev.map((it) =>
+          it.id === id && it.status !== status
+            ? { ...it, status, updatedAt: new Date().toISOString() }
+            : it
+        )
+      );
+    },
+    []
+  );
+
   const remove = useCallback((id: string) => {
     mutate((prev) => prev.filter((it) => it.id !== id));
   }, []);
@@ -153,5 +170,15 @@ export function useKanban(): KanbanSnapshot {
 
   const reset = useCallback(() => mutate(() => []), []);
 
-  return { items, hydrated, addItem, slide, remove, updateNotas, setAtsScore, reset };
+  return {
+    items,
+    hydrated,
+    addItem,
+    slide,
+    moveTo,
+    remove,
+    updateNotas,
+    setAtsScore,
+    reset,
+  };
 }

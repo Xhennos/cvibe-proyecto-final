@@ -14,12 +14,14 @@ import {
 } from "@/lib/kanban";
 
 type SlideHandler = (id: string, dir: "next" | "prev") => void;
+type MoveToHandler = (id: string, status: KanbanStatus) => void;
 
 type BoardProps = {
   items: KanbanItem[];
   hydrated: boolean;
   onAdd: (input: TrackInput) => KanbanItem | null;
   onSlide: SlideHandler;
+  onMoveTo: MoveToHandler;
   onRemove: (id: string) => void;
   onUpdateNotas: (id: string, notas: string) => void;
   onSetAtsScore: (id: string, score: number) => void;
@@ -33,6 +35,7 @@ export default function KanbanBoard({
   hydrated,
   onAdd,
   onSlide,
+  onMoveTo,
   onRemove,
   onUpdateNotas,
   onSetAtsScore,
@@ -44,6 +47,8 @@ export default function KanbanBoard({
   const [affinity, setAffinity] = useState("");
   const [notas, setNotas] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [dragOverStatus, setDragOverStatus] = useState<KanbanStatus | null>(null);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -199,6 +204,23 @@ export default function KanbanBoard({
               onRemove={onRemove}
               onUpdateNotas={onUpdateNotas}
               onSetAtsScore={onSetAtsScore}
+              dragId={dragId}
+              dragOver={dragOverStatus === status}
+              onDragStartCard={setDragId}
+              onDragEndCard={() => {
+                setDragId(null);
+                setDragOverStatus(null);
+              }}
+              onDragOverCol={(e) => {
+                e.preventDefault();
+                setDragOverStatus(status);
+              }}
+              onDragLeaveCol={() => setDragOverStatus(null)}
+              onDropCol={(id) => {
+                onMoveTo(id, status);
+                setDragId(null);
+                setDragOverStatus(null);
+              }}
             />
           ))}
         </div>
@@ -247,6 +269,13 @@ type ColumnProps = {
   onRemove: (id: string) => void;
   onUpdateNotas: (id: string, notas: string) => void;
   onSetAtsScore: (id: string, score: number) => void;
+  dragId: string | null;
+  dragOver: boolean;
+  onDragStartCard: (id: string) => void;
+  onDragEndCard: () => void;
+  onDragOverCol: (e: React.DragEvent) => void;
+  onDragLeaveCol: () => void;
+  onDropCol: (id: string) => void;
 };
 
 function Column({
@@ -256,9 +285,27 @@ function Column({
   onRemove,
   onUpdateNotas,
   onSetAtsScore,
+  dragId,
+  dragOver,
+  onDragStartCard,
+  onDragEndCard,
+  onDragOverCol,
+  onDragLeaveCol,
+  onDropCol,
 }: ColumnProps) {
   return (
-    <div className="bg-white p-4">
+    <div
+      onDragOver={onDragOverCol}
+      onDragLeave={onDragLeaveCol}
+      onDrop={(e) => {
+        e.preventDefault();
+        const id = e.dataTransfer.getData("text/plain");
+        if (id) onDropCol(id);
+      }}
+      className={`bg-white p-4 transition-colors ${
+        dragOver ? "outline outline-2 outline-[#e30613]" : ""
+      }`}
+    >
       <header className="flex items-baseline justify-between border-b border-black pb-2">
         <h3 className="text-[11px] font-semibold uppercase tracking-widest">
           {STATUS_LABELS[status]}
@@ -277,6 +324,12 @@ function Column({
               onRemove={onRemove}
               onUpdateNotas={onUpdateNotas}
               onSetAtsScore={onSetAtsScore}
+              draggable={true}
+              onDragStartCard={() => {
+                onDragStartCard(it.id);
+              }}
+              onDragEndCard={onDragEndCard}
+              isDragging={dragId === it.id}
             />
           ))}
         </ul>
@@ -291,12 +344,20 @@ function Card({
   onRemove,
   onUpdateNotas,
   onSetAtsScore,
+  draggable,
+  onDragStartCard,
+  onDragEndCard,
+  isDragging,
 }: {
   item: KanbanItem;
   onSlide: SlideHandler;
   onRemove: (id: string) => void;
   onUpdateNotas: (id: string, notas: string) => void;
   onSetAtsScore: (id: string, score: number) => void;
+  draggable: boolean;
+  onDragStartCard: () => void;
+  onDragEndCard: () => void;
+  isDragging: boolean;
 }) {
   const [editingNotas, setEditingNotas] = useState(item.notas ?? "");
   const [scoreDraft, setScoreDraft] = useState(item.atsScore?.toString() ?? "");
@@ -312,7 +373,18 @@ function Card({
   }
 
   return (
-    <li className={`border border-black p-3 ${highlight ? "bg-[#e30613] text-white" : "bg-white"}`}>
+    <li
+      draggable={draggable}
+      onDragStart={(e) => {
+        e.dataTransfer.setData("text/plain", item.id);
+        e.dataTransfer.effectAllowed = "move";
+        onDragStartCard();
+      }}
+      onDragEnd={onDragEndCard}
+      className={`border border-black p-3 ${
+        highlight ? "bg-[#e30613] text-white" : "bg-white"
+      } ${isDragging ? "opacity-30" : ""} cursor-grab active:cursor-grabbing`}
+    >
       <div className="flex items-baseline justify-between gap-2">
         <h4 className="text-sm font-bold tracking-tight">{item.titulo}</h4>
         {item.affinity !== undefined && (
