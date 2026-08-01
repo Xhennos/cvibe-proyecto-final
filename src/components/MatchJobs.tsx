@@ -3,12 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { OfertaRow } from "@/lib/matchTypes";
+import type { KanbanItem, TrackInput } from "@/lib/kanban";
 
-export default function MatchJobs({ initialCvText }: { initialCvText: string }) {
+type TrackHandler = (input: TrackInput) => KanbanItem | null;
+
+type Props = {
+  initialCvText: string;
+  onTrack?: TrackHandler;
+};
+
+export default function MatchJobs({ initialCvText, onTrack }: Props) {
   const [cv, setCv] = useState(initialCvText);
   const [results, setResults] = useState<OfertaRow[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [tracked, setTracked] = useState<Set<string>>(new Set());
 
   async function handleMatch() {
     setLoading(true);
@@ -23,11 +32,24 @@ export default function MatchJobs({ initialCvText }: { initialCvText: string }) 
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Error desconocido");
       setResults(data.ofertas);
+      setTracked(new Set());
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error de conexión");
     } finally {
       setLoading(false);
     }
+  }
+
+  function handleTrack(o: OfertaRow) {
+    if (!onTrack) return;
+    if (tracked.has(o.id)) return;
+    const created = onTrack({
+      titulo: o.titulo,
+      empresa: o.empresa,
+      slug: o.slug,
+      affinity: o.affinity,
+    });
+    if (created) setTracked((prev) => new Set(prev).add(o.id));
   }
 
   return (
@@ -86,12 +108,24 @@ export default function MatchJobs({ initialCvText }: { initialCvText: string }) 
                   </span>
                 ))}
               </div>
-              <Link
-                href={`/ofertas/${o.slug}`}
-                className="mt-4 inline-block text-sm font-semibold uppercase tracking-widest text-[#e30613] hover:underline"
-              >
-                Ver vacante →
-              </Link>
+              <div className="mt-4 flex items-center gap-4">
+                <Link
+                  href={`/ofertas/${o.slug}`}
+                  className="inline-block text-sm font-semibold uppercase tracking-widest text-[#e30613] hover:underline"
+                >
+                  Ver vacante →
+                </Link>
+                {onTrack && (
+                  <button
+                    type="button"
+                    onClick={() => handleTrack(o)}
+                    disabled={tracked.has(o.id)}
+                    className="border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black"
+                  >
+                    {tracked.has(o.id) ? "En embudo" : "Seguir"}
+                  </button>
+                )}
+              </div>
             </div>
           ))}
         </div>

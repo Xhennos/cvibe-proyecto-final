@@ -10,6 +10,8 @@ import PdfButton from "@/components/PdfButton";
 import CvInput from "@/components/CvInput";
 import JobInput from "@/components/JobInput";
 import MatchJobs from "@/components/MatchJobs";
+import KanbanBoard from "@/components/KanbanBoard";
+import { useKanban } from "@/hooks/useKanban";
 
 export default function HomeClient({ initialJobText }: { initialJobText: string }) {
   const [cvText, setCvText] = useState("");
@@ -17,6 +19,7 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
   const [result, setResult] = useState<AtsResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const kanban = useKanban();
 
   async function handleOptimize() {
     setLoading(true);
@@ -88,7 +91,18 @@ export default function HomeClient({ initialJobText }: { initialJobText: string 
         </div>
       )}
 
-      <MatchJobs initialCvText={cvText} />
+      <MatchJobs initialCvText={cvText} onTrack={kanban.addItem} />
+
+      <KanbanBoard
+        items={kanban.items}
+        hydrated={kanban.hydrated}
+        onAdd={kanban.addItem}
+        onSlide={kanban.slide}
+        onRemove={kanban.remove}
+        onUpdateNotas={kanban.updateNotas}
+        onSetAtsScore={kanban.setAtsScore}
+        onReset={kanban.reset}
+      />
 
       {/* SEO: cómo funciona */}
       <section className="mt-24 border-t-2 border-black pt-12">
