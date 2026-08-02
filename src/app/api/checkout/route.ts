@@ -23,7 +23,6 @@ export async function POST(request: NextRequest) {
   let session: Stripe.Checkout.Session;
   try {
     session = await client.checkout.sessions.create({
-      payment_method_types: ["card"],
       mode: "payment",
       line_items: [
         {
