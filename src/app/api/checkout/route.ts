@@ -6,7 +6,7 @@ import { getSiteUrl } from "@/lib/site";
 
 export async function POST(request: NextRequest) {
   const key = process.env.STRIPE_SECRET_KEY;
-  if (!key) {
+  if (!key || !key.startsWith("sk_")) {
     return Response.json(
       { error: "Pagos no configurados. Contacta al administrador." },
       { status: 503 }
@@ -15,6 +15,7 @@ export async function POST(request: NextRequest) {
 
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
   const siteUrl = getSiteUrl();
+  console.log("[checkout] siteUrl:", siteUrl, "uid:", usage.uid);
 
   const stripe = (await import("stripe")).default;
   const client = new stripe(key);
@@ -31,7 +32,7 @@ export async function POST(request: NextRequest) {
             unit_amount: PRICE_CENTS,
             product_data: {
               name: `Paquete de ${CREDITS_PER_PURCHASE} optimizaciones de CV`,
-              description: `${CREDITS_PER_PURCHASE} créditos para optimizar tu CV con IA.`,
+              description: `${CREDITS_PER_PURCHASE} creditos para optimizar tu CV con IA.`,
             },
           },
           quantity: 1,
@@ -41,10 +42,11 @@ export async function POST(request: NextRequest) {
       success_url: `${siteUrl}/?purchased=1`,
       cancel_url: `${siteUrl}/?canceled=1`,
     });
+    console.log("[checkout] session created:", session.id, "url:", session.url);
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error("[checkout] error:", msg);
-    return Response.json({ error: "No se pudo iniciar el pago." }, { status: 502 });
+    return Response.json({ error: "No se pudo iniciar el pago.", detail: msg }, { status: 502 });
   }
 
   const response = Response.json({ url: session.url });
