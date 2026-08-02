@@ -24,6 +24,7 @@ export async function POST(request: NextRequest) {
   try {
     session = await client.checkout.sessions.create({
       mode: "payment",
+      managed_payments: { enabled: false },
       line_items: [
         {
           price_data: {
@@ -32,7 +33,6 @@ export async function POST(request: NextRequest) {
             product_data: {
               name: `Paquete de ${CREDITS_PER_PURCHASE} optimizaciones de CV`,
               description: `${CREDITS_PER_PURCHASE} creditos para optimizar tu CV con IA.`,
-              tax_code: "txcd_20030000",
             },
           },
           quantity: 1,
