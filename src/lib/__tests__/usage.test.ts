@@ -72,8 +72,8 @@ describe("getUsageState", () => {
 describe("checkUsage", () => {
   it("permite cuando count < FREE_LIMIT", () => {
     expect(checkUsage({ uid: "x", count: 0, token: "", isNew: false }).allowed).toBe(true);
-    expect(checkUsage({ uid: "x", count: 9, token: "", isNew: false }).allowed).toBe(true);
-    expect(checkUsage({ uid: "x", count: 9, token: "", isNew: false }).remaining).toBe(1);
+    expect(checkUsage({ uid: "x", count: 4, token: "", isNew: false }).allowed).toBe(true);
+    expect(checkUsage({ uid: "x", count: 4, token: "", isNew: false }).remaining).toBe(1);
   });
 
   it("bloquea cuando count >= FREE_LIMIT", () => {

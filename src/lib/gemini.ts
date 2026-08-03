@@ -57,7 +57,7 @@ async function callGeminiModel(
   return text;
 }
 
-async function callGemini(systemPrompt: string, userPrompt: string): Promise<string> {
+export async function callGemini(systemPrompt: string, userPrompt: string): Promise<string> {
   let lastError: Error | null = null;
   for (const model of MODELS) {
     try {

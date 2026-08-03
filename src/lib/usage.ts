@@ -1,6 +1,6 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 
-export const FREE_LIMIT = 10;
+export const FREE_LIMIT = 5;
 export const USAGE_COOKIE = "atscv_usage";
 
 type UsageToken = {

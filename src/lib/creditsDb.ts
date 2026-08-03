@@ -4,11 +4,21 @@ const CREDITS_TABLE = `
 CREATE TABLE IF NOT EXISTS user_credits (
   uid TEXT PRIMARY KEY,
   credits INTEGER NOT NULL DEFAULT 0,
+  premium_unlocked BOOLEAN NOT NULL DEFAULT false,
+  subscription_status TEXT NOT NULL DEFAULT 'none',
+  subscription_end_date TIMESTAMPTZ,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS premium_unlocked BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS subscription_status TEXT NOT NULL DEFAULT 'none';
+ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS subscription_end_date TIMESTAMPTZ;
 `;
 
 let tableReady = false;
+
+export function _resetForTesting() {
+  tableReady = false;
+}
 
 async function ensureTable(): Promise<boolean> {
   if (tableReady) return true;
@@ -55,6 +65,79 @@ export async function consumeCredit(uid: string): Promise<boolean> {
       return true;
     }
     return false;
+  } catch {
+    return false;
+  }
+}
+
+export async function setPremium(uid: string, unlocked: boolean): Promise<void> {
+  if (!(await ensureTable())) return;
+  await getPool().query(
+    "INSERT INTO user_credits (uid, premium_unlocked, updated_at) VALUES ($1, $2, now()) ON CONFLICT (uid) DO UPDATE SET premium_unlocked = $2, updated_at = now()",
+    [uid, unlocked]
+  );
+  console.log(`[credits] premium ${unlocked ? "unlocked" : "locked"} for ${uid}`);
+}
+
+export async function hasPremium(uid: string): Promise<boolean> {
+  try {
+    if (!(await ensureTable())) return false;
+    const res = await getPool().query(
+      "SELECT premium_unlocked FROM user_credits WHERE uid = $1",
+      [uid]
+    );
+    return res.rows.length > 0 ? Boolean(res.rows[0].premium_unlocked) : false;
+  } catch {
+    return false;
+  }
+}
+
+export async function setSubscription(
+  uid: string,
+  status: string,
+  endDate: Date | null
+): Promise<void> {
+  if (!(await ensureTable())) return;
+  await getPool().query(
+    "INSERT INTO user_credits (uid, subscription_status, subscription_end_date, updated_at) VALUES ($1, $2, $3, now()) ON CONFLICT (uid) DO UPDATE SET subscription_status = $2, subscription_end_date = $3, updated_at = now()",
+    [uid, status, endDate]
+  );
+  console.log(`[credits] subscription ${status} for ${uid} until ${endDate?.toISOString() ?? "none"}`);
+}
+
+export async function isSubscribed(uid: string): Promise<boolean> {
+  try {
+    if (!(await ensureTable())) return false;
+    const res = await getPool().query(
+      "SELECT subscription_status, subscription_end_date FROM user_credits WHERE uid = $1",
+      [uid]
+    );
+    if (res.rows.length === 0) return false;
+    const row = res.rows[0];
+    if (row.subscription_status !== "active") return false;
+    if (row.subscription_end_date && new Date(row.subscription_end_date) < new Date()) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function hasPurchased(uid: string): Promise<boolean> {
+  try {
+    if (!(await ensureTable())) return false;
+    const res = await getPool().query(
+      "SELECT credits, premium_unlocked, subscription_status FROM user_credits WHERE uid = $1",
+      [uid]
+    );
+    if (res.rows.length === 0) return false;
+    const row = res.rows[0];
+    return (
+      Number(row.credits) > 0 ||
+      Boolean(row.premium_unlocked) ||
+      row.subscription_status === "active"
+    );
   } catch {
     return false;
   }

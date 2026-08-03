@@ -3,14 +3,14 @@ import { optimizeCv } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { OptimizeRequest } from "@/lib/types";
 import { checkUsage, cookieHeader, getUsageState, incrementToken } from "@/lib/usage";
-import { consumeCredit, getCredits } from "@/lib/creditsDb";
+import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed } from "@/lib/creditsDb";
 
 const MAX_LEN = 15_000;
 
 function normalizeText(t: unknown): string {
   if (typeof t !== "string") return "";
   return t
-    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "") // emojis
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
     .replace(/[ \t]+/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim()
@@ -29,20 +29,19 @@ export async function POST(request: NextRequest) {
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
   const usageCheck = checkUsage(usage);
 
-  const usingFree = usageCheck.allowed;
+  const subscribed = await isSubscribed(usage.uid);
+  const usingFree = usageCheck.allowed && !subscribed;
   let usingPaid = false;
 
-  if (!usingFree) {
+  if (!usingFree && !subscribed) {
     const paidCredits = await getCredits(usage.uid);
     if (paidCredits > 0) {
       const consumed = await consumeCredit(usage.uid);
-      if (consumed) {
-        usingPaid = true;
-      }
+      if (consumed) usingPaid = true;
     }
   }
 
-  if (!usingFree && !usingPaid) {
+  if (!usingFree && !usingPaid && !subscribed) {
     return Response.json(
       {
         error: "Has agotado tus optimizaciones gratuitas.",
@@ -56,7 +55,6 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Rate limit: 10 req/IP/hora (agent.md §11)
   const { allowed, retryAfterSec } = checkRateLimit(getIp(request));
   if (!allowed) {
     return Response.json(
@@ -84,20 +82,34 @@ export async function POST(request: NextRequest) {
 
   try {
     const result = await optimizeCv(cvText, jobText);
-    let nextRemaining = usageCheck.remaining - 1;
+    let nextRemaining: number;
     const headers: Record<string, string> = {};
 
-    if (usingFree) {
+    if (subscribed) {
+      nextRemaining = -1;
+      headers["Set-Cookie"] = cookieHeader(usage.token);
+    } else if (usingFree) {
       const nextToken = incrementToken(usage);
       headers["Set-Cookie"] = cookieHeader(nextToken);
+      nextRemaining = usageCheck.remaining - 1;
     } else {
       const paidCredits = await getCredits(usage.uid);
       nextRemaining = paidCredits;
       headers["Set-Cookie"] = cookieHeader(usage.token);
     }
 
-    console.log(`[optimize] score=${result.ats_affinity_score} changelog=${result.changelog.length} remaining=${nextRemaining} paid=${usingPaid}`);
-    const response = Response.json({ ...result, remaining: nextRemaining });
+    const purchased = await hasPurchased(usage.uid);
+    const premium = await hasPremium(usage.uid);
+    const pdfAllowed = purchased || subscribed;
+    const coverLetterAvailable = premium || subscribed;
+
+    console.log(`[optimize] score=${result.ats_affinity_score} changelog=${result.changelog.length} remaining=${nextRemaining} paid=${usingPaid} sub=${subscribed} pdf=${pdfAllowed} cl=${coverLetterAvailable}`);
+    const response = Response.json({
+      ...result,
+      remaining: nextRemaining,
+      pdf_allowed: pdfAllowed,
+      cover_letter_available: coverLetterAvailable,
+    });
     for (const [k, v] of Object.entries(headers)) response.headers.set(k, v);
     return response;
   } catch (err) {

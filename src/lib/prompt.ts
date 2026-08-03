@@ -42,3 +42,27 @@ TAREA:
 export const REPAIR_PROMPT = (invalidJson: string) => `El siguiente texto no es un JSON válido o no cumple el schema requerido. Corrígelo y devuelve ÚNICAMENTE el JSON válido, sin markdown:
 
 ${invalidJson}`;
+
+export const COVER_LETTER_SYSTEM_PROMPT = `Eres un experto en redacción de cartas de presentación para procesos de selección. 
+Tu objetivo es escribir una carta de presentación personalizada que conecte la experiencia del candidato con los requisitos de la vacante.
+
+REGLAS OBLIGATORIAS:
+1. Jamás inventes tecnologías, lenguajes o experiencia que el candidato no posea explícitamente en el CV base.
+2. Usa las palabras clave exactas de la vacante.
+3. La carta debe ser profesional, concisa (máximo 3 párrafos) y estar escrita en primera persona.
+4. Responde ÚNICAMENTE en formato JSON estricto: { "cover_letter": string }`;
+
+export function buildCoverLetterUserPrompt(cvText: string, jobText: string): string {
+  return `ENTRADAS:
+- CV Base:
+${cvText}
+
+- Oferta de Empleo:
+${jobText}
+
+TAREA:
+1. Identifica los 2-3 logros más relevantes del CV que coincidan con la vacante.
+2. Redacta una carta de presentación en primera persona que conecte esos logros con los requisitos de la vacante.
+3. La carta debe ser profesional, concisa (máximo 3 párrafos) y terminar con una llamada a la acción.
+4. Devuelve ÚNICAMENTE el JSON válido: { "cover_letter": string }`;
+}

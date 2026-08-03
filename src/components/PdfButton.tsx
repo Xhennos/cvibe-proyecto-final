@@ -3,13 +3,34 @@
 import { useState } from "react";
 import { TailoredCv } from "@/lib/types";
 
-export default function PdfButton({ cv }: { cv: TailoredCv }) {
+export default function PdfButton({
+  cv,
+  locked,
+}: {
+  cv: TailoredCv;
+  locked?: boolean;
+}) {
   const [generating, setGenerating] = useState(false);
+
+  if (locked) {
+    return (
+      <div className="flex flex-col gap-3">
+        <button
+          disabled
+          className="cursor-not-allowed border-2 border-neutral-300 px-8 py-3 text-sm font-semibold uppercase tracking-widest text-neutral-400"
+        >
+          Descargar PDF ↓ (bloqueado)
+        </button>
+        <p className="text-sm text-neutral-600">
+          El PDF se desbloquea al comprar cualquier paquete.
+        </p>
+      </div>
+    );
+  }
 
   async function handleDownload() {
     setGenerating(true);
     try {
-      // Carga diferida: @react-pdf/renderer solo en el navegador, al hacer clic
       const [{ pdf }, { default: CvPdf }] = await Promise.all([
         import("@react-pdf/renderer"),
         import("./CvPdf"),

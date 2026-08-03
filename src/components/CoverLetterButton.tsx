@@ -1,0 +1,75 @@
+"use client";
+
+import { useState } from "react";
+
+export default function CoverLetterButton({
+  cvText,
+  jobText,
+  unlocked,
+}: {
+  cvText: string;
+  jobText: string;
+  unlocked: boolean;
+}) {
+  const [letter, setLetter] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (!unlocked) return null;
+
+  async function handleGenerate() {
+    setLoading(true);
+    setError(null);
+    setLetter(null);
+    try {
+      const res = await fetch("/api/cover-letter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_cv_text: cvText,
+          job_description_text: jobText,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Error desconocido");
+      setLetter(data.cover_letter);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Error de conexión");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function handleCopy() {
+    if (!letter) return;
+    navigator.clipboard.writeText(letter);
+  }
+
+  return (
+    <div className="space-y-4">
+      <button
+        onClick={handleGenerate}
+        disabled={loading}
+        className="border-2 border-black px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-40"
+      >
+        {loading ? "Generando…" : "Generar carta de presentación →"}
+      </button>
+      {error && <p className="text-sm font-medium text-[#e30613]">{error}</p>}
+      {letter && (
+        <div className="space-y-3">
+          <div className="border-2 border-black p-6">
+            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-neutral-700">
+              {letter}
+            </pre>
+          </div>
+          <button
+            onClick={handleCopy}
+            className="border border-black px-4 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white"
+          >
+            Copiar texto
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

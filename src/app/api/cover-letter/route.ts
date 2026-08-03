@@ -1,0 +1,75 @@
+import { NextRequest } from "next/server";
+import { callGemini } from "@/lib/gemini";
+import { COVER_LETTER_SYSTEM_PROMPT, buildCoverLetterUserPrompt } from "@/lib/prompt";
+import { getUsageState, cookieHeader } from "@/lib/usage";
+import { hasPremium, isSubscribed } from "@/lib/creditsDb";
+
+const MAX_LEN = 15_000;
+
+function normalizeText(t: unknown): string {
+  if (typeof t !== "string") return "";
+  return t
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+    .slice(0, MAX_LEN);
+}
+
+export async function POST(request: NextRequest) {
+  const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
+  const subscribed = await isSubscribed(usage.uid);
+  const premium = await hasPremium(usage.uid);
+
+  if (!subscribed && !premium) {
+    return Response.json(
+      { error: "Necesitas el paquete Premium o la suscripción para generar cartas de presentación." },
+      { status: 403, headers: { "Set-Cookie": cookieHeader(usage.token) } }
+    );
+  }
+
+  let body: { user_cv_text?: unknown; job_description_text?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "Body JSON inválido" }, { status: 400 });
+  }
+
+  const cvText = normalizeText(body.user_cv_text);
+  const jobText = normalizeText(body.job_description_text);
+
+  if (!cvText || !jobText) {
+    return Response.json(
+      { error: "Se requieren user_cv_text y job_description_text no vacíos" },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const raw = await callGemini(
+      COVER_LETTER_SYSTEM_PROMPT,
+      buildCoverLetterUserPrompt(cvText, jobText)
+    );
+    const cleaned = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+    const parsed = JSON.parse(cleaned);
+    if (typeof parsed.cover_letter !== "string" || !parsed.cover_letter.trim()) {
+      throw new Error("Respuesta inválida de la IA");
+    }
+    console.log(`[cover-letter] chars=${parsed.cover_letter.length}`);
+    const response = Response.json({ cover_letter: parsed.cover_letter });
+    response.headers.set("Set-Cookie", cookieHeader(usage.token));
+    return response;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error("[cover-letter] error:", msg);
+    const saturated = /UNAVAILABLE|429|503|saturad/i.test(msg);
+    return Response.json(
+      {
+        error: saturated
+          ? "La IA está saturada temporalmente. Reintenta en unos segundos."
+          : "Error al generar la carta. Intenta de nuevo.",
+      },
+      { status: saturated ? 503 : 502 }
+    );
+  }
+}

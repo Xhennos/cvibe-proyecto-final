@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { addCredits } from "@/lib/creditsDb";
+import { addCredits, setPremium, setSubscription } from "@/lib/creditsDb";
 
 export async function POST(request: NextRequest) {
   const sig = request.headers.get("stripe-signature");
@@ -31,12 +31,34 @@ export async function POST(request: NextRequest) {
       return Response.json({ error: "Missing uid" }, { status: 400 });
     }
     try {
-      await addCredits(uid, 20);
-      console.log("[webhook] credits added:", { uid, sessionId: session.id });
+      if (session.mode === "subscription") {
+        await setSubscription(uid, "active", new Date(Date.now() + 30 * 86400000));
+        await setPremium(uid, true);
+        console.log("[webhook] subscription activated:", { uid, sessionId: session.id });
+      } else {
+        await addCredits(uid, 20);
+        const productName = session.metadata?.product || "basic";
+        if (productName === "premium") {
+          await setPremium(uid, true);
+        }
+        console.log("[webhook] credits added:", { uid, sessionId: session.id, product: productName });
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      console.error("[webhook] addCredits failed:", msg);
-      return Response.json({ error: "Failed to add credits" }, { status: 500 });
+      console.error("[webhook] failed:", msg);
+      return Response.json({ error: "Failed to process" }, { status: 500 });
+    }
+  }
+
+  if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
+    const sub = event.data.object as Stripe.Subscription;
+    const uid = sub.metadata?.uid;
+    if (uid) {
+      const status = event.type === "customer.subscription.deleted" ? "canceled" : sub.status;
+      const periodEnd = sub.items?.data?.[0]?.current_period_end;
+      const endDate = periodEnd ? new Date(periodEnd * 1000) : null;
+      await setSubscription(uid, status, endDate);
+      console.log("[webhook] subscription updated:", { uid, status });
     }
   }
 
