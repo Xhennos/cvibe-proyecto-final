@@ -155,30 +155,16 @@ describe("isSubscribed", () => {
 describe("hasPurchased", () => {
   beforeEach(() => { queryMock.mockReset(); _resetForTesting(); });
 
-  it("returns true when user has credits", async () => {
+  it("returns true when has_purchased is true", async () => {
     queryMock.mockResolvedValue({
-      rows: [{ credits: 5, premium_unlocked: false, subscription_status: "none" }],
+      rows: [{ has_purchased: true }],
     });
     expect(await hasPurchased("uid-x")).toBe(true);
   });
 
-  it("returns true when user has premium unlocked", async () => {
+  it("returns false when has_purchased is false", async () => {
     queryMock.mockResolvedValue({
-      rows: [{ credits: 0, premium_unlocked: true, subscription_status: "none" }],
-    });
-    expect(await hasPurchased("uid-x")).toBe(true);
-  });
-
-  it("returns true when user has active subscription", async () => {
-    queryMock.mockResolvedValue({
-      rows: [{ credits: 0, premium_unlocked: false, subscription_status: "active" }],
-    });
-    expect(await hasPurchased("uid-x")).toBe(true);
-  });
-
-  it("returns false when user has never purchased", async () => {
-    queryMock.mockResolvedValue({
-      rows: [{ credits: 0, premium_unlocked: false, subscription_status: "none" }],
+      rows: [{ has_purchased: false }],
     });
     expect(await hasPurchased("uid-x")).toBe(false);
   });

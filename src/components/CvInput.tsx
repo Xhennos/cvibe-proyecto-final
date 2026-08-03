@@ -17,7 +17,8 @@ export default function CvInput({ value, onChange }: Props) {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
-    if (file.type !== "application/pdf") {
+    const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+    if (!isPdf) {
       setError("Solo archivos PDF");
       return;
     }

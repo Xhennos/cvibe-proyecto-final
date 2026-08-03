@@ -22,7 +22,10 @@ export default function PdfButton({
           Descargar PDF ↓ (bloqueado)
         </button>
         <p className="text-sm text-neutral-600">
-          El PDF se desbloquea al comprar cualquier paquete.
+          El PDF se desbloquea al comprar cualquier plan.{" "}
+          <a href="#planes" className="font-semibold text-[#e30613] underline">
+            Ver planes →
+          </a>
         </p>
       </div>
     );

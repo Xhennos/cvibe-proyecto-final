@@ -34,10 +34,12 @@ type UsageData = {
 export default function HomeClient({
   initialJobText,
   purchased,
+  product,
   canceled,
 }: {
   initialJobText: string;
   purchased?: boolean;
+  product?: string;
   canceled?: boolean;
 }) {
   const [cvText, setCvText] = useState("");
@@ -49,7 +51,11 @@ export default function HomeClient({
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [flash, setFlash] = useState<string | null>(
     purchased
-      ? `Compra exitosa: ${CREDITS_PER_PURCHASE} créditos añadidos.`
+      ? product === "subscription"
+        ? "Suscripción activada. Optimizaciones ilimitadas."
+        : product === "premium"
+          ? "Premium activado. Créditos + carta de presentación desbloqueados."
+          : `Compra exitosa: ${CREDITS_PER_PURCHASE} créditos añadidos.`
       : canceled
         ? "Pago cancelado."
         : null
@@ -120,9 +126,9 @@ export default function HomeClient({
 
   const canSubmit = cvText.trim().length > 0 && jobText.trim().length > 0 && !loading;
   const isExhausted = usage !== null && usage.remaining === 0;
-  const showPricing = isExhausted && usage?.purchasable;
   const pdfLocked = result ? !result.pdf_allowed : false;
   const coverLetterUnlocked = result ? result.cover_letter_available : false;
+  const showPricing = (isExhausted || pdfLocked) && usage?.purchasable;
 
   function formatPrice(cents: number): string {
     return `$${(cents / 100).toFixed(0)}`;
@@ -217,7 +223,7 @@ export default function HomeClient({
       )}
 
       {showPricing && (
-        <section className="mt-16 border-t-2 border-black pt-12">
+        <section id="planes" className="mt-16 border-t-2 border-black pt-12 scroll-mt-4">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
             Planes
           </p>

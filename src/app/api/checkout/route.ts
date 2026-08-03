@@ -43,8 +43,9 @@ export async function POST(request: NextRequest) {
   try {
     const commonParams = {
       client_reference_id: usage.uid,
-      success_url: `${siteUrl}/?purchased=1`,
+      success_url: `${siteUrl}/?purchased=1&product=${product}`,
       cancel_url: `${siteUrl}/?canceled=1`,
+      metadata: { product },
     };
 
     if (product === "subscription") {

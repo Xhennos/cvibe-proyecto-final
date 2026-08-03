@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
 
     const purchased = await hasPurchased(usage.uid);
     const premium = await hasPremium(usage.uid);
-    const pdfAllowed = purchased || subscribed;
+    const pdfAllowed = nextRemaining > 0 || purchased || subscribed;
     const coverLetterAvailable = premium || subscribed;
 
     console.log(`[optimize] score=${result.ats_affinity_score} changelog=${result.changelog.length} remaining=${nextRemaining} paid=${usingPaid} sub=${subscribed} pdf=${pdfAllowed} cl=${coverLetterAvailable}`);

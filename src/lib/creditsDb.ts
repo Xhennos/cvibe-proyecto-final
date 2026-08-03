@@ -7,11 +7,13 @@ CREATE TABLE IF NOT EXISTS user_credits (
   premium_unlocked BOOLEAN NOT NULL DEFAULT false,
   subscription_status TEXT NOT NULL DEFAULT 'none',
   subscription_end_date TIMESTAMPTZ,
+  has_purchased BOOLEAN NOT NULL DEFAULT false,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS premium_unlocked BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS subscription_status TEXT NOT NULL DEFAULT 'none';
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS subscription_end_date TIMESTAMPTZ;
+ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS has_purchased BOOLEAN NOT NULL DEFAULT false;
 `;
 
 let tableReady = false;
@@ -47,7 +49,7 @@ export async function getCredits(uid: string): Promise<number> {
 export async function addCredits(uid: string, amount: number): Promise<void> {
   if (!(await ensureTable())) throw new Error("DB no disponible");
   await getPool().query(
-    "INSERT INTO user_credits (uid, credits, updated_at) VALUES ($1, $2, now()) ON CONFLICT (uid) DO UPDATE SET credits = user_credits.credits + $2, updated_at = now()",
+    "INSERT INTO user_credits (uid, credits, has_purchased, updated_at) VALUES ($1, $2, true, now()) ON CONFLICT (uid) DO UPDATE SET credits = user_credits.credits + $2, has_purchased = true, updated_at = now()",
     [uid, amount]
   );
   console.log(`[credits] added ${amount} to ${uid}`);
@@ -73,7 +75,7 @@ export async function consumeCredit(uid: string): Promise<boolean> {
 export async function setPremium(uid: string, unlocked: boolean): Promise<void> {
   if (!(await ensureTable())) return;
   await getPool().query(
-    "INSERT INTO user_credits (uid, premium_unlocked, updated_at) VALUES ($1, $2, now()) ON CONFLICT (uid) DO UPDATE SET premium_unlocked = $2, updated_at = now()",
+    "INSERT INTO user_credits (uid, premium_unlocked, has_purchased, updated_at) VALUES ($1, $2, true, now()) ON CONFLICT (uid) DO UPDATE SET premium_unlocked = $2, has_purchased = true, updated_at = now()",
     [uid, unlocked]
   );
   console.log(`[credits] premium ${unlocked ? "unlocked" : "locked"} for ${uid}`);
@@ -99,7 +101,7 @@ export async function setSubscription(
 ): Promise<void> {
   if (!(await ensureTable())) return;
   await getPool().query(
-    "INSERT INTO user_credits (uid, subscription_status, subscription_end_date, updated_at) VALUES ($1, $2, $3, now()) ON CONFLICT (uid) DO UPDATE SET subscription_status = $2, subscription_end_date = $3, updated_at = now()",
+    "INSERT INTO user_credits (uid, subscription_status, subscription_end_date, has_purchased, updated_at) VALUES ($1, $2, $3, true, now()) ON CONFLICT (uid) DO UPDATE SET subscription_status = $2, subscription_end_date = $3, has_purchased = CASE WHEN $2 = 'active' THEN true ELSE user_credits.has_purchased END, updated_at = now()",
     [uid, status, endDate]
   );
   console.log(`[credits] subscription ${status} for ${uid} until ${endDate?.toISOString() ?? "none"}`);
@@ -128,16 +130,10 @@ export async function hasPurchased(uid: string): Promise<boolean> {
   try {
     if (!(await ensureTable())) return false;
     const res = await getPool().query(
-      "SELECT credits, premium_unlocked, subscription_status FROM user_credits WHERE uid = $1",
+      "SELECT has_purchased FROM user_credits WHERE uid = $1",
       [uid]
     );
-    if (res.rows.length === 0) return false;
-    const row = res.rows[0];
-    return (
-      Number(row.credits) > 0 ||
-      Boolean(row.premium_unlocked) ||
-      row.subscription_status === "active"
-    );
+    return res.rows.length > 0 ? Boolean(res.rows[0].has_purchased) : false;
   } catch {
     return false;
   }
