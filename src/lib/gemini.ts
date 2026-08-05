@@ -34,7 +34,7 @@ async function callGeminiModel(
       system_instruction: { parts: [{ text: systemPrompt }] },
       contents: [{ role: "user", parts: [{ text: userPrompt }] }],
       generationConfig: {
-        temperature: 0.1,
+        temperature: 0,
         maxOutputTokens: 8192,
         responseMimeType: "application/json",
       },

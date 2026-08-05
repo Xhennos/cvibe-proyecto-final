@@ -1,14 +1,14 @@
 const WINDOW_MS = 60 * 60 * 1000; // 1 hora
-const MAX_REQUESTS = 10;
+const DEFAULT_MAX_REQUESTS = 10;
 
 interface Entry {
   count: number;
   resetAt: number;
+  max: number;
 }
 
 const store = new Map<string, Entry>();
 
-// Limpieza periódica para evitar crecimiento infinito del Map en memoria
 let lastCleanup = Date.now();
 function cleanup() {
   const now = Date.now();
@@ -19,17 +19,20 @@ function cleanup() {
   }
 }
 
-export function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec?: number } {
+export function checkRateLimit(
+  key: string,
+  maxRequests: number = DEFAULT_MAX_REQUESTS
+): { allowed: boolean; retryAfterSec?: number } {
   cleanup();
   const now = Date.now();
-  const entry = store.get(ip);
+  const entry = store.get(key);
 
   if (!entry || entry.resetAt <= now) {
-    store.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    store.set(key, { count: 1, resetAt: now + WINDOW_MS, max: maxRequests });
     return { allowed: true };
   }
 
-  if (entry.count >= MAX_REQUESTS) {
+  if (entry.count >= entry.max) {
     return { allowed: false, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
   }
 

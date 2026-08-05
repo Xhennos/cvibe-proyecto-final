@@ -55,12 +55,20 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { allowed, retryAfterSec } = checkRateLimit(getIp(request));
-  if (!allowed) {
-    return Response.json(
-      { error: "Límite de solicitudes alcanzado. Intenta más tarde." },
-      { status: 429, headers: { "Retry-After": String(retryAfterSec ?? 3600) } }
-    );
+  const rlKey = usingFree
+    ? getIp(request)
+    : subscribed
+      ? `sub:${usage.uid}`
+      : null;
+  if (rlKey) {
+    const rlMax = subscribed ? 60 : 10;
+    const { allowed, retryAfterSec } = checkRateLimit(rlKey, rlMax);
+    if (!allowed) {
+      return Response.json(
+        { error: "Límite de solicitudes alcanzado. Intenta más tarde." },
+        { status: 429, headers: { "Retry-After": String(retryAfterSec ?? 3600) } }
+      );
+    }
   }
 
   let body: OptimizeRequest;

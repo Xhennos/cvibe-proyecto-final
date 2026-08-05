@@ -125,10 +125,9 @@ export default function HomeClient({
   }
 
   const canSubmit = cvText.trim().length > 0 && jobText.trim().length > 0 && !loading;
-  const isExhausted = usage !== null && usage.remaining === 0;
   const pdfLocked = result ? !result.pdf_allowed : false;
   const coverLetterUnlocked = result ? result.cover_letter_available : false;
-  const showPricing = (isExhausted || pdfLocked) && usage?.purchasable;
+  const showPricing = usage?.purchasable && !usage.subscribed;
 
   function formatPrice(cents: number): string {
     return `$${(cents / 100).toFixed(0)}`;
@@ -231,7 +230,7 @@ export default function HomeClient({
             Elige tu plan
           </h2>
           <div className="mt-8 grid grid-cols-12 gap-px border border-black bg-black">
-            <div className="col-span-12 bg-white p-6 md:col-span-4">
+            <div className="flex flex-col bg-white p-6 md:col-span-4">
               <h3 className="text-lg font-bold tracking-tight">Básico</h3>
               <p className="mt-1 text-sm text-neutral-600">
                 {CREDITS_PER_PURCHASE} optimizaciones + PDF desbloqueado permanente
@@ -242,16 +241,16 @@ export default function HomeClient({
               <button
                 onClick={() => handlePurchase("basic")}
                 disabled={checkoutLoading}
-                className="mt-6 w-full bg-black py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] disabled:opacity-30"
+                className="mt-auto w-full bg-black py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] disabled:opacity-30"
               >
                 {checkoutLoading ? "Redirigiendo…" : "Comprar"}
               </button>
             </div>
-            <div className="col-span-12 bg-white p-6 md:col-span-4">
-              <span className="text-[10px] font-semibold uppercase tracking-widest text-[#e30613]">
+            <div className="relative flex flex-col bg-white p-6 md:col-span-4">
+              <span className="absolute left-6 top-2 text-[10px] font-semibold uppercase tracking-widest text-[#e30613]">
                 Recomendado
               </span>
-              <h3 className="text-lg font-bold tracking-tight">Premium</h3>
+              <h3 className="mt-4 text-lg font-bold tracking-tight">Premium</h3>
               <p className="mt-1 text-sm text-neutral-600">
                 {CREDITS_PER_PURCHASE} optimizaciones + PDF + carta de presentación
               </p>
@@ -261,12 +260,12 @@ export default function HomeClient({
               <button
                 onClick={() => handlePurchase("premium")}
                 disabled={checkoutLoading}
-                className="mt-6 w-full bg-[#e30613] py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-black disabled:opacity-30"
+                className="mt-auto w-full bg-[#e30613] py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-black disabled:opacity-30"
               >
                 {checkoutLoading ? "Redirigiendo…" : "Comprar"}
               </button>
             </div>
-            <div className="col-span-12 bg-white p-6 md:col-span-4">
+            <div className="flex flex-col bg-white p-6 md:col-span-4">
               <h3 className="text-lg font-bold tracking-tight">Suscripción</h3>
               <p className="mt-1 text-sm text-neutral-600">
                 Optimizaciones ilimitadas + PDF + carta de presentación
@@ -278,7 +277,7 @@ export default function HomeClient({
               <button
                 onClick={() => handlePurchase("subscription")}
                 disabled={checkoutLoading}
-                className="mt-6 w-full border-2 border-black py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30"
+                className="mt-auto w-full border-2 border-black py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30"
               >
                 {checkoutLoading ? "Redirigiendo…" : "Suscribirme"}
               </button>
