@@ -1,12 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { installPdfCompat } from "../pdfCompat";
 
-const originalWrapper = {
-  withResolvers: Promise.withResolvers,
-  fromBase64: Uint8Array.fromBase64,
-  toBase64: Uint8Array.prototype.toBase64,
-};
-
 function stripModernApis(): void {
   delete (Promise as { withResolvers?: typeof Promise["withResolvers"] }).withResolvers;
   delete (Uint8Array as { fromBase64?: typeof Uint8Array.fromBase64 }).fromBase64;
