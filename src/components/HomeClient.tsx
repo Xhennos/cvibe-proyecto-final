@@ -223,12 +223,23 @@ export default function HomeClient({
           )}
         </div>
         {usage && (
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
-            {remainingText()}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            {usage.pdf_unlocked && (
+              <span className="bg-[#e30613] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
+                {usage.subscribed
+                  ? "PRO · suscripción activa"
+                  : usage.cover_letter_unlocked
+                    ? "Premium activo · PDF + carta"
+                    : "Plan activo · PDF desbloqueado"}
+              </span>
+            )}
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
+              {remainingText()}
+            </span>
+          </div>
         )}
         {flash && (
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+          <span role="status" aria-live="polite" className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
             {flash}
           </span>
         )}

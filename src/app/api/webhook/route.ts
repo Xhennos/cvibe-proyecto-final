@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { addCredits, setPremium, setSubscription } from "@/lib/creditsDb";
+import { addCredits, setBuyerEmail, setPremium, setSubscription } from "@/lib/creditsDb";
 
 export async function POST(request: NextRequest) {
   const sig = request.headers.get("stripe-signature");
@@ -29,6 +29,15 @@ export async function POST(request: NextRequest) {
     if (!uid) {
       console.error("[webhook] no client_reference_id in session", session.id);
       return Response.json({ error: "Missing uid" }, { status: 400 });
+    }
+    const email = session.customer_details?.email;
+    if (email) {
+      try {
+        await setBuyerEmail(uid, email);
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.error("[webhook] failed to store buyer email:", msg);
+      }
     }
     try {
       if (session.mode === "subscription") {

@@ -8,12 +8,14 @@ CREATE TABLE IF NOT EXISTS user_credits (
   subscription_status TEXT NOT NULL DEFAULT 'none',
   subscription_end_date TIMESTAMPTZ,
   has_purchased BOOLEAN NOT NULL DEFAULT false,
+  buyer_email TEXT,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS premium_unlocked BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS subscription_status TEXT NOT NULL DEFAULT 'none';
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS subscription_end_date TIMESTAMPTZ;
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS has_purchased BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS buyer_email TEXT;
 `;
 
 let tableReady = false;
@@ -31,6 +33,14 @@ async function ensureTable(): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+export async function setBuyerEmail(uid: string, email: string): Promise<void> {
+  if (!(await ensureTable())) return;
+  await getPool().query(
+    "UPDATE user_credits SET buyer_email = $2, updated_at = now() WHERE uid = $1",
+    [uid, email]
+  );
 }
 
 export async function getCredits(uid: string): Promise<number> {
