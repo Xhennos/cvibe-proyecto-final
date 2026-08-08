@@ -85,6 +85,15 @@ describe("mergeOfertas", () => {
     expect(mergeOfertas(prev, [])[0].missingCount).toBe(1);
   });
 
+  it("keeps offers seen in the listing even if not enriched", () => {
+    const prev = [{ ...base, missingCount: 1, resumen: "R" }];
+    const seen = [{ id: base.id, portal: "computrabajo", url: base.url, titulo: "A", empresa: "E", ubicacion: "U", requisitos: [], resumen: "" }];
+    const merged = mergeOfertas(prev, [], seen);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].missingCount).toBe(0);
+    expect(merged[0].resumen).toBe("R");
+  });
+
   it("adds new offers and timestamps them", () => {
     const merged = mergeOfertas([], [{ ...base }]);
     expect(merged).toHaveLength(1);

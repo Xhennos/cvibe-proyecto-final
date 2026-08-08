@@ -204,18 +204,29 @@ export function deriveSeniority(text) {
   return "";
 }
 
-export function mergeOfertas(prev, fresh) {
+export function mergeOfertas(prev, fresh, seen = []) {
   const byId = new Map();
   for (const o of prev) byId.set(o.id, { ...o });
 
-  const freshIds = new Set();
+  const freshIds = new Set(fresh.map((f) => f.id));
+  const seenById = new Map(seen.map((s) => [s.id, s]));
   const now = new Date().toISOString();
   for (const f of fresh) {
-    freshIds.add(f.id);
     byId.set(f.id, { ...f, missingCount: 0, actualizada: now });
   }
   for (const [id, o] of byId) {
-    if (!freshIds.has(id)) {
+    if (freshIds.has(id)) continue;
+    if (seenById.has(id)) {
+      const s = seenById.get(id);
+      byId.set(id, {
+        ...o,
+        ...s,
+        resumen: o.resumen || s.resumen || "",
+        requisitos: o.requisitos ?? [],
+        slug: o.slug || "",
+        missingCount: 0,
+      });
+    } else {
       byId.set(id, { ...o, missingCount: (o.missingCount ?? 0) + 1 });
     }
   }

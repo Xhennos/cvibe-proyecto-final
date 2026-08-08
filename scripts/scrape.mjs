@@ -8,7 +8,7 @@ import { validateOfertas } from "./scrape/schema.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_FILE = path.join(ROOT, "data", "ofertas.json");
-const MAX_DETAILS = 100;
+const MAX_DETAILS = 150;
 const MIN_ITEMS_PER_PAGE = 5;
 
 async function loadPrev() {
@@ -52,6 +52,7 @@ async function enrichWithDetails(portal, items) {
 async function main() {
   const prev = await loadPrev();
   const fresh = [];
+  const seen = [];
   for (const portal of PORTALS) {
     try {
       const allowed = await robotsAllowed(portal.baseUrl, portal.crawlPaths);
@@ -61,6 +62,7 @@ async function main() {
       }
       const listed = await scrapePortal(portal);
       console.log(`[${portal.name}] listed ${listed.length} offers`);
+      seen.push(...listed);
       const details = await enrichWithDetails(portal, listed);
       console.log(`[${portal.name}] fetched details for ${details.length}`);
       fresh.push(...details);
@@ -69,7 +71,7 @@ async function main() {
     }
   }
 
-  const merged = mergeOfertas(prev, fresh);
+  const merged = mergeOfertas(prev, fresh, seen);
   const errors = validateOfertas(merged);
   if (errors.length > 0) {
     console.error(`[scrape] schema errors (${errors.length}), not writing:`);
@@ -81,9 +83,9 @@ async function main() {
   const payload = { generado: new Date().toISOString(), ofertas: merged };
   await writeFile(DATA_FILE, JSON.stringify(payload, null, 2) + "\n", "utf8");
 
-  const newIds = new Set(fresh.map((f) => f.id));
+  const seenIds = new Set(seen.map((s) => s.id));
   const created = fresh.filter((f) => !prev.some((p) => p.id === f.id)).length;
-  const expired = prev.filter((p) => !newIds.has(p.id) && (p.missingCount ?? 0) + 1 >= 2).length;
+  const expired = prev.filter((p) => !seenIds.has(p.id) && (p.missingCount ?? 0) + 1 >= 2).length;
   console.log(`[scrape] wrote ${merged.length} ofertas (${created} new, ${expired} expired)`);
 }
 

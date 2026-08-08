@@ -78,7 +78,7 @@ export const computrabajo = {
   baseUrl: "https://www.computrabajo.com.pa",
   crawlPaths: ["/empleos-en-panama", "/ofertas-de-trabajo/"],
   listingUrl: (page) => `https://www.computrabajo.com.pa/empleos-en-panama?p=${page}`,
-  maxPages: 5,
+  maxPages: 20,
   parseListing,
   parseDetail,
 };
