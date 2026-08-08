@@ -1,10 +1,14 @@
 // Extracción de texto de PDF 100% client-side (pdf.js se carga on-demand)
+import { installPdfCompat } from "@/lib/pdfCompat";
+
 export async function extractPdfText(file: File): Promise<string> {
-  const pdfjs = await import("pdfjs-dist");
-  pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  installPdfCompat();
+
+  const mod = await import("pdfjs-dist").then((m) => m.default ?? m);
+  mod.GlobalWorkerOptions.workerSrc = "/pdf.worker.compat.mjs";
 
   const data = await file.arrayBuffer();
-  const doc = await pdfjs.getDocument({ data }).promise;
+  const doc = await mod.getDocument({ data }).promise;
 
   let out = "";
   for (let i = 1; i <= doc.numPages; i++) {
@@ -22,3 +26,4 @@ export async function extractPdfText(file: File): Promise<string> {
   }
   return text;
 }
+

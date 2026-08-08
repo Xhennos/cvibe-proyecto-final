@@ -73,6 +73,7 @@ export default function HomeClient({
     if (!result || loading) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     resultRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    resultRef.current?.focus({ preventScroll: true });
   }, [result, loading]);
 
   function refreshUsage() {
@@ -164,17 +165,17 @@ export default function HomeClient({
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
       <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
-        <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
         <div className="flex gap-6">
-          <Link href="/vacantes" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+          <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
             Buscar vacantes
           </Link>
-          <Link href="/tablero" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+          <Link href="/tablero" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
             Mi embudo
           </Link>
-          <Link href="/planes" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+          <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
             Planes
           </Link>
           {usage?.subscribed && (
@@ -203,16 +204,18 @@ export default function HomeClient({
           <button
             onClick={handleOptimize}
             disabled={!canSubmit}
-            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 active:translate-y-px"
+            aria-busy={loading}
+            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 enabled:active:translate-y-px"
           >
             {loading ? (
-              <span className="inline-flex items-center gap-2" aria-hidden="true">
+              <span className="inline-flex items-center gap-2">
                 <svg
                   className="size-4 motion-safe:animate-spin"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="3"
+                  aria-hidden="true"
                 >
                   <circle cx="12" cy="12" r="9" className="opacity-25" />
                   <path d="M21 12a9 9 0 0 0-9-9" />
@@ -272,7 +275,10 @@ export default function HomeClient({
       </div>
 
       {result && (
-        <div ref={resultRef} role="status" aria-live="polite" className="mt-24 space-y-20">
+        <div ref={resultRef} tabIndex={-1} className="mt-24 space-y-20">
+          <span className="sr-only" role="status" aria-live="polite">
+            Tu CV optimizado está listo
+          </span>
           <AtsScore score={result.ats_affinity_score} />
           <SkillGaps gaps={result.technical_skill_gaps} />
           <ChangelogTable entries={result.changelog} />

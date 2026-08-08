@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Worker minificado de pdf.js servido como asset estático:
     "public/pdf.worker.min.mjs",
+    // Wrapper de compat con polyfills para iOS/Safari < 17.4 (ADR-038):
+    "public/pdf.worker.compat.mjs",
   ]),
 ]);
 

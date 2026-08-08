@@ -14,6 +14,7 @@ export default function CoverLetterButton({
   const [letter, setLetter] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
 
   if (!unlocked) return null;
 
@@ -40,9 +41,29 @@ export default function CoverLetterButton({
     }
   }
 
-  function handleCopy() {
+  async function handleCopy() {
     if (!letter) return;
-    navigator.clipboard.writeText(letter);
+    setCopied(false);
+    setError(null);
+    try {
+      await navigator.clipboard.writeText(letter);
+      setCopied(true);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = letter;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand("copy");
+      textarea.remove();
+      if (!ok) {
+        setError("No se pudo copiar el texto. Selecciónalo y copia manualmente.");
+        return;
+      }
+      setCopied(true);
+    }
+    window.setTimeout(() => setCopied(false), 1500);
   }
 
   return (
@@ -68,6 +89,11 @@ export default function CoverLetterButton({
           >
             Copiar texto
           </button>
+          {copied && (
+            <span role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">
+              ¡Copiado!
+            </span>
+          )}
         </div>
       )}
     </div>

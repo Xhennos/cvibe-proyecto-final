@@ -43,6 +43,7 @@ export default function JobInput({ value, onChange }: Props) {
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleFetch()}
+          aria-label="URL de la oferta"
           placeholder="https://… URL de la oferta"
           className="min-w-0 flex-1 border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black"
         />

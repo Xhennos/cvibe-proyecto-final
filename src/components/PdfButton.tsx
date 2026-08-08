@@ -61,20 +61,22 @@ export default function PdfButton({
       <button
         onClick={handleDownload}
         disabled={generating}
-        className={`px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-30 active:translate-y-px ${
+        aria-busy={generating}
+        className={`px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-30 enabled:active:translate-y-px ${
           invert
-            ? "bg-white text-black hover:bg-[#e30613] hover:text-white"
-            : "bg-black text-white hover:bg-[#e30613]"
+            ? "bg-white text-black enabled:hover:bg-[#e30613] enabled:hover:text-white"
+            : "bg-black text-white enabled:hover:bg-[#e30613]"
         }`}
       >
         {generating ? (
-          <span className="inline-flex items-center gap-2" aria-hidden="true">
+          <span className="inline-flex items-center gap-2">
             <svg
               className="size-4 motion-safe:animate-spin"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="3"
+              aria-hidden="true"
             >
               <circle cx="12" cy="12" r="9" className="opacity-25" />
               <path d="M21 12a9 9 0 0 0-9-9" />
