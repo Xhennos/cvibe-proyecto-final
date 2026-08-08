@@ -69,7 +69,7 @@ export default function MatchJobs() {
             placeholder="Pega aquí el contenido de tu CV o súbelo en PDF…"
             className="mt-2 w-full resize-y border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 outline-none focus:ring-2 focus:ring-black"
           />
-          {pdfError && <p className="mt-2 text-sm font-medium text-[#e30613]">{pdfError}</p>}
+          {pdfError && <p role="status" aria-live="polite" className="mt-2 text-sm font-medium text-[#e30613]">{pdfError}</p>}
           <button
             onClick={handleMatch}
             disabled={cvText.trim().length < 20 || loading}

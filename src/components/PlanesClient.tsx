@@ -105,7 +105,7 @@ export default function PlanesClient() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <nav className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+      <nav className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
         <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
@@ -230,7 +230,7 @@ export default function PlanesClient() {
               </article>
 
               <article className="relative flex flex-col rounded-xl border-2 border-[var(--pricing-accent)] bg-[var(--pricing-bg)] p-8 min-h-[36rem] shadow-sm transition-all duration-150 ease-out hover:-translate-y-2 hover:shadow-2xl">
-                <span className="absolute -top-3 right-5 rounded-[10px] bg-[var(--pricing-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[var(--pricing-text)] shadow-sm">
+                <span className="absolute -top-3 right-5 rounded-[10px] bg-[var(--pricing-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[var(--pricing-text)] shadow-md">
                   Recomendado
                 </span>
                 <h3 className="text-lg font-bold text-[var(--pricing-text)] md:text-xl">

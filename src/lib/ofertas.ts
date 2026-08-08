@@ -11,6 +11,7 @@ export type Oferta = {
   salario?: string;
   contrato?: string;
   publicada?: string;
+  empresa_url?: string;
 };
 
 export const OFERTAS: Oferta[] = [

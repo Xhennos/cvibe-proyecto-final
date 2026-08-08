@@ -122,6 +122,17 @@ export default function HomeClient({
         throw new Error(data.error || "Error desconocido");
       }
       setResult(data);
+      try {
+        const cv = data.tailored_cv;
+        const lines = [cv.professional_summary];
+        for (const exp of cv.optimized_experience) {
+          lines.push(`${exp.role} — ${exp.company}`);
+          lines.push(...exp.bullet_points);
+        }
+        localStorage.setItem("atscv_last_cv", lines.filter(Boolean).join("\n"));
+      } catch {
+        /* noop */
+      }
       refreshUsage();
     } catch (err) {
       if (err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError")) {
@@ -152,7 +163,7 @@ export default function HomeClient({
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+      <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
         <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
@@ -268,7 +279,7 @@ export default function HomeClient({
           <CvPreview cv={result.tailored_cv} />
           <div className="border-t-2 border-black pt-12">
             <div className="flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10 md:px-12">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#f87171]">
                 Tu CV está listo
               </p>
               <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">

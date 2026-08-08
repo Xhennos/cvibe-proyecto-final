@@ -224,6 +224,7 @@ export function mergeOfertas(prev, fresh, seen = []) {
         resumen: o.resumen || s.resumen || "",
         requisitos: o.requisitos ?? [],
         slug: o.slug || "",
+        empresa_url: o.empresa_url || s.empresa_url || "",
         missingCount: 0,
       });
     } else {

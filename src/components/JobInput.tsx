@@ -63,7 +63,7 @@ export default function JobInput({ value, onChange }: Props) {
         rows={11}
         className="border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black resize-y"
       />
-      {error && <p className="text-sm font-medium text-[#e30613]">{error}</p>}
+      {error && <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">{error}</p>}
     </div>
   );
 }

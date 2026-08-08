@@ -9,7 +9,7 @@ export default function TableroClient() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+      <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
         <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>

@@ -54,7 +54,7 @@ export default function CoverLetterButton({
       >
         {loading ? "Generando…" : "Generar carta de presentación →"}
       </button>
-      {error && <p className="text-sm font-medium text-[#e30613]">{error}</p>}
+      {error && <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">{error}</p>}
       {letter && (
         <div className="space-y-3">
           <div className="border-2 border-black p-6">

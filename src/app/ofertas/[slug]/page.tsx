@@ -37,7 +37,7 @@ export default async function OfertaPage({
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+      <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
         <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
@@ -84,6 +84,27 @@ export default async function OfertaPage({
 
       <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12">
         <div className="col-span-12 md:col-span-7">
+          {oferta.empresa_url && (
+            <div className="mb-8 border border-black p-6">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+                Empresa
+              </p>
+              <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+                <h2 className="text-xl font-bold tracking-tight">{oferta.empresa}</h2>
+                <a
+                  href={oferta.empresa_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613] underline decoration-2 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-[#e30613]"
+                >
+                  Ver perfil en Computrabajo →
+                </a>
+              </div>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-600">
+                Conoce el perfil de la empresa y sus otras ofertas activas en el portal de origen.
+              </p>
+            </div>
+          )}
           <h2 className="text-[11px] font-semibold uppercase tracking-widest">
             Requisitos clave
           </h2>

@@ -181,7 +181,7 @@ export default function KanbanBoard({
           >
             Añadir al embudo →
           </button>
-          {error && <p className="text-sm font-medium text-[#e30613]">{error}</p>}
+          {error && <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">{error}</p>}
         </div>
       </form>
 
@@ -443,7 +443,7 @@ function Card({
           type="button"
           onClick={() => setShowNotas(true)}
           aria-label={`Añadir nota a "${item.titulo}"`}
-          className="mt-3 text-[11px] font-semibold uppercase tracking-widest text-neutral-500 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+          className="mt-3 min-h-11 text-[11px] font-semibold uppercase tracking-widest text-neutral-500 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
         >
           + Nota
         </button>
@@ -480,7 +480,7 @@ function Card({
           type="button"
           onClick={() => setShowScoreInput(true)}
           aria-label={`Puntuar "${item.titulo}" con un score ATS optimizado`}
-          className="mt-2 text-[11px] font-semibold uppercase tracking-widest text-neutral-500 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+          className="mt-2 min-h-11 text-[11px] font-semibold uppercase tracking-widest text-neutral-500 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
         >
           + Score ATS
         </button>

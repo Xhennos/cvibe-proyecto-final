@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "ATS CV Optimizer — Conector",
+  "version": "0.1.0",
+  "description": "Lee la vacante de la pestaña activa y la envía al optimizador; copia tu último CV adaptado para completar postulaciones.",
+  "permissions": ["storage", "clipboardWrite"],
+  "host_permissions": ["https://ats-cv-optimizer-isrv.vercel.app/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ATS CV Optimizer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-job.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://ats-cv-optimizer-isrv.vercel.app/*"],
+      "js": ["content-ats.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

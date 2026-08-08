@@ -53,6 +53,12 @@ describe("computrabajo.parseDetail", () => {
     expect(item.resumen.length).toBeGreaterThan(50);
   });
 
+  it("extracts the employer profile url when present", () => {
+    const item = { ...parseListing(listingHtml)[0] };
+    parseDetail(detailHtml, item);
+    expect(item.empresa_url).toMatch(/^https:\/\/pa\.computrabajo\.com\/empresas\/ofertas-de-trabajo-de-constructora-nacional-/);
+  });
+
   it("assigns a stable slug derived from title and id", () => {
     const item = { ...parseListing(listingHtml)[0] };
     parseDetail(detailHtml, item);

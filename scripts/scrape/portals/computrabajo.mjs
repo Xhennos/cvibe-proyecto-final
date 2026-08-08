@@ -39,6 +39,11 @@ export function parseDetail(html, item) {
   const h1 = root.querySelector("h1.fwB.fs24");
   if (h1) item.titulo = clean(h1.text);
 
+  const empresaLink = root.querySelector('a[href*="empresas/ofertas-de-trabajo-de-"]');
+  if (empresaLink) {
+    item.empresa_url = new URL(empresaLink.getAttribute("href"), "https://pa.computrabajo.com").href;
+  }
+
   const meta = root.querySelector("p.fs16");
   const metaText = clean(meta?.text || "");
   const dash = metaText.indexOf(" - ");

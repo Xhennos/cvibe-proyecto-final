@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>ATS CV Optimizer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="dot" aria-hidden="true"></span>
+        <span>ATS CV Optimizer</span>
+      </header>
+
+      <section id="job-section">
+        <p class="label">Vacante detectada</p>
+        <p id="job-title" class="job-title">Ninguna</p>
+        <p id="job-host" class="job-host"></p>
+        <button id="send" type="button" class="primary" disabled>Enviar al optimizador →</button>
+      </section>
+
+      <section>
+        <p class="label">Último CV adaptado</p>
+        <p id="cv-state" class="cv-state">Aún no has optimizado un CV con la extensión.</p>
+        <button id="copy" type="button" class="ghost" disabled>Copiar CV adaptado</button>
+        <p id="copy-msg" class="copy-msg" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

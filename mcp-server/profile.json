@@ -1,0 +1,33 @@
+{
+  "nombre": "Juan Pérez",
+  "titulo": "Ingeniero de Software",
+  "email": "juan.perez@example.com",
+  "ubicacion": "Panamá",
+  "resumen": "Ingeniero de software con experiencia en backend, automatización e infraestructura en la nube.",
+  "experiencia": [
+    {
+      "empresa": "Nube Corp",
+      "rol": "Backend Engineer",
+      "logros": [
+        "Diseñe y escale APIs REST en Python",
+        "Desplegué servicios con Docker y Kubernetes"
+      ]
+    },
+    {
+      "empresa": "Metrics Labs",
+      "rol": "Data Analyst",
+      "logros": [
+        "Construí dashboards en Looker Studio",
+        "Automatizar reportes de métricas con SQL"
+      ]
+    }
+  ],
+  "educacion": ["Grado en Ingeniería de Software, UTP"],
+  "habilidades": ["Python", "TypeScript", "Docker", "Kubernetes", "PostgreSQL", "APIs REST", "Scrum"],
+  "idiomas": ["Español (nativo)", "Inglés (B2)"],
+  "preferencias": {
+    "tipo_jornada": "remoto o híbrido",
+    "industrias": ["tecnología", "banca"],
+    "notas": "Prefiero roles donde pueda crecer a staff."
+  }
+}
