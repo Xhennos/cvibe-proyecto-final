@@ -38,10 +38,18 @@ export default async function OfertaPage({
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
       <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
-        <Link href="/" className="hover:text-[#e30613]">
+        <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
-        <span className="text-neutral-500">Ofertas de ejemplo</span>
+        <div className="flex gap-6">
+          <Link href="/vacantes" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+            Buscar vacantes
+          </Link>
+          <Link href="/planes" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+            Planes
+          </Link>
+          <span className="text-neutral-500">Ofertas de ejemplo</span>
+        </div>
       </div>
 
       <header className="grid grid-cols-12 gap-6 py-16">
@@ -49,7 +57,7 @@ export default async function OfertaPage({
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
             {oferta.empresa} · {oferta.ubicacion} · {oferta.seniority}
           </p>
-          <h1 className="mt-4 text-4xl font-bold leading-[0.95] tracking-tighter md:text-6xl">
+          <h1 className="mt-4 text-4xl font-bold leading-[0.95] tracking-tighter md:text-6xl text-balance">
             {oferta.titulo}
           </h1>
           <p className="mt-4 text-sm text-neutral-600">
@@ -74,7 +82,7 @@ export default async function OfertaPage({
         </p>
       </header>
 
-      <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-10">
+      <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12">
         <div className="col-span-12 md:col-span-7">
           <h2 className="text-[11px] font-semibold uppercase tracking-widest">
             Requisitos clave
@@ -100,7 +108,7 @@ export default async function OfertaPage({
           </div>
           <Link
             href={`/?oferta=${oferta.slug}`}
-            className="mt-8 inline-block self-start bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613]"
+            className="mt-8 inline-block self-start bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] active:translate-y-px"
           >
             Optimiza tu CV para esta vacante →
           </Link>
@@ -112,7 +120,7 @@ export default async function OfertaPage({
         </aside>
       </section>
 
-      <section className="mt-16 border-t border-black pt-10">
+      <section className="mt-16 border-t-2 border-black pt-12">
         <h2 className="text-[11px] font-semibold uppercase tracking-widest">
           Más vacantes en Panamá
         </h2>

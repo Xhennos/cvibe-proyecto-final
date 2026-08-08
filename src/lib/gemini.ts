@@ -57,18 +57,25 @@ async function callGeminiModel(
   return text;
 }
 
+async function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export async function callGemini(systemPrompt: string, userPrompt: string): Promise<string> {
   let lastError: Error | null = null;
+  let delayMs = 1000;
   for (const model of MODELS) {
     try {
       return await callGeminiModel(model, systemPrompt, userPrompt);
     } catch (err) {
       if (err instanceof GeminiTransientError) {
-        console.warn(`[gemini] ${err.message} → probando siguiente modelo`);
+        console.warn(`[gemini] ${err.message} → esperando ${delayMs}ms antes del siguiente modelo`);
+        await sleep(delayMs);
+        delayMs = Math.min(delayMs * 2, 8000);
         lastError = err;
         continue;
       }
-      throw err; // errores no transitorios (400, 403…) no hacen fallback
+      throw err;
     }
   }
   throw lastError ?? new Error("Todos los modelos de IA fallaron");

@@ -124,13 +124,14 @@ export async function POST(request: NextRequest) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error("[optimize] error:", msg);
     const saturated = /UNAVAILABLE|429|503|saturad/i.test(msg);
+    const retryAfter = saturated ? 30 : 60;
     return Response.json(
       {
         error: saturated
           ? "La IA está saturada temporalmente (alta demanda en Google). Reintenta en unos segundos."
           : "Error al procesar la optimización. Intenta de nuevo.",
       },
-      { status: saturated ? 503 : 502 }
+      { status: saturated ? 503 : 502, headers: { "Retry-After": String(retryAfter) } }
     );
   }
 }

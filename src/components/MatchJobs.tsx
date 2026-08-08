@@ -3,20 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { OfertaRow } from "@/lib/matchTypes";
-import type { KanbanItem, TrackInput } from "@/lib/kanban";
+import { useKanban } from "@/hooks/useKanban";
+import PdfUploadButton from "@/components/PdfUploadButton";
 
-type TrackHandler = (input: TrackInput) => KanbanItem | null;
-
-type Props = {
-  initialCvText: string;
-  onTrack?: TrackHandler;
-};
-
-export default function MatchJobs({ initialCvText, onTrack }: Props) {
-  const [cv, setCv] = useState(initialCvText);
+export default function MatchJobs() {
+  const kanban = useKanban();
+  const [cvText, setCvText] = useState("");
   const [results, setResults] = useState<OfertaRow[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pdfError, setPdfError] = useState<string | null>(null);
   const [tracked, setTracked] = useState<Set<string>>(new Set());
 
   async function handleMatch() {
@@ -27,7 +23,7 @@ export default function MatchJobs({ initialCvText, onTrack }: Props) {
       const res = await fetch("/api/match", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_cv_text: cv }),
+        body: JSON.stringify({ user_cv_text: cvText }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Error desconocido");
@@ -41,9 +37,8 @@ export default function MatchJobs({ initialCvText, onTrack }: Props) {
   }
 
   function handleTrack(o: OfertaRow) {
-    if (!onTrack) return;
     if (tracked.has(o.id)) return;
-    const created = onTrack({
+    const created = kanban.addItem({
       titulo: o.titulo,
       empresa: o.empresa,
       slug: o.slug,
@@ -53,34 +48,36 @@ export default function MatchJobs({ initialCvText, onTrack }: Props) {
   }
 
   return (
-    <section className="mt-24 border-t-2 border-black pt-12">
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-        Vacantes para ti
-      </p>
-      <div className="mt-4 grid grid-cols-12 gap-6">
+    <section aria-label="Búsqueda de vacantes" className="mt-16 border-t-2 border-black pt-12">
+      <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 md:col-span-8">
-          <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-            ¿Para qué vacantes encaja tu CV?
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-600">
-            La IA compara tu perfil con las ofertas activas en Panamá y te muestra las más
-            afines con un score de compatibilidad.
-          </p>
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="text-[11px] font-semibold uppercase tracking-widest">
+              Tu CV
+            </span>
+            <PdfUploadButton
+              onText={setCvText}
+              onError={setPdfError}
+              className="min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30"
+            />
+          </div>
           <textarea
-            value={cv}
-            onChange={(e) => setCv(e.target.value)}
-            rows={6}
-            placeholder="Pega aquí tu CV (o usa el del formulario de arriba)…"
-            className="mt-6 w-full resize-y border-2 border-black bg-white p-4 text-sm outline-none focus:border-[#e30613]"
+            value={cvText}
+            onChange={(e) => setCvText(e.target.value)}
+            rows={8}
+            aria-label="Contenido de tu CV"
+            placeholder="Pega aquí el contenido de tu CV o súbelo en PDF…"
+            className="mt-2 w-full resize-y border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 outline-none focus:ring-2 focus:ring-black"
           />
+          {pdfError && <p className="mt-2 text-sm font-medium text-[#e30613]">{pdfError}</p>}
           <button
             onClick={handleMatch}
-            disabled={cv.trim().length < 20 || loading}
-            className="mt-4 bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] disabled:cursor-not-allowed disabled:opacity-30"
+            disabled={cvText.trim().length < 20 || loading}
+            className="mt-4 bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] disabled:cursor-not-allowed disabled:opacity-30 active:translate-y-px"
           >
             {loading ? "Buscando…" : "Buscar vacantes →"}
           </button>
-          {error && <p className="mt-4 text-sm font-medium text-[#e30613]">{error}</p>}
+          {error && <p role="status" aria-live="polite" className="mt-4 text-sm font-medium text-[#e30613]">{error}</p>}
         </div>
       </div>
 
@@ -111,20 +108,18 @@ export default function MatchJobs({ initialCvText, onTrack }: Props) {
               <div className="mt-4 flex items-center gap-4">
                 <Link
                   href={`/ofertas/${o.slug}`}
-                  className="inline-block text-sm font-semibold uppercase tracking-widest text-[#e30613] hover:underline"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold uppercase tracking-widest text-[#e30613] hover:underline"
                 >
                   Ver vacante →
                 </Link>
-                {onTrack && (
-                  <button
-                    type="button"
-                    onClick={() => handleTrack(o)}
-                    disabled={tracked.has(o.id)}
-                    className="border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black"
-                  >
-                    {tracked.has(o.id) ? "En embudo" : "Seguir"}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => handleTrack(o)}
+                  disabled={tracked.has(o.id)}
+                  className="min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black"
+                >
+                  {tracked.has(o.id) ? "En embudo" : "Seguir"}
+                </button>
               </div>
             </div>
           ))}

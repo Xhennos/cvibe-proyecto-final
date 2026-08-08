@@ -1,21 +1,28 @@
 export default function AtsScore({ score }: { score: number }) {
   return (
-    <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-10">
+    <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12">
       <div className="col-span-12 md:col-span-3">
         <p className="text-[11px] font-semibold uppercase tracking-widest">
           03 — Índice de Afinidad ATS
         </p>
       </div>
       <div className="col-span-12 md:col-span-9">
-        <div className="flex items-baseline gap-3">
-          <span className="text-8xl font-bold leading-none tracking-tighter tabular-nums">
+        <div
+          role="progressbar"
+          aria-label="Índice de afinidad ATS"
+          aria-valuenow={score}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          className="flex items-baseline gap-3"
+        >
+          <span className="text-8xl font-black leading-none tracking-tighter tabular-nums motion-safe:animate-[score-in_450ms_ease-out]">
             {score}
           </span>
-          <span className="text-2xl text-neutral-400">/100</span>
+          <span className="text-2xl text-neutral-500">/100</span>
         </div>
-        <div className="mt-8 h-2 w-full max-w-md bg-neutral-200">
+        <div className="mt-8 h-2.5 w-full max-w-md bg-neutral-200">
           <div
-            className="h-full bg-[#e30613] transition-all duration-700"
+            className="h-full bg-[#e30613] motion-safe:transition-all motion-safe:duration-700"
             style={{ width: `${score}%` }}
           />
         </div>

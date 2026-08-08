@@ -8,12 +8,20 @@ export default function TableroClient() {
   const kanban = useKanban();
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-6 pb-24">
+    <main className="mx-auto w-full max-w-6xl px-6 pb-24">
       <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
-        <Link href="/" className="hover:text-[#e30613]">
+        <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
-        <span>Mi embudo</span>
+        <div className="flex gap-6">
+          <Link href="/vacantes" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+            Buscar vacantes
+          </Link>
+          <span>Mi embudo</span>
+          <Link href="/planes" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+            Planes
+          </Link>
+        </div>
       </div>
 
       <header className="grid grid-cols-12 gap-6 py-16">
@@ -21,7 +29,7 @@ export default function TableroClient() {
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
             Tablero
           </p>
-          <h1 className="mt-4 text-4xl font-bold leading-[0.95] tracking-tighter md:text-6xl">
+          <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl text-balance">
             Tu embudo de contratación
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600">

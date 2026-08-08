@@ -1,0 +1,43 @@
+"use client";
+
+import Link from "next/link";
+import MatchJobs from "@/components/MatchJobs";
+
+export default function VacantesClient() {
+  return (
+    <main className="mx-auto w-full max-w-6xl px-6 pb-24">
+      <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+        <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+          ATS CV Optimizer
+        </Link>
+        <div className="flex gap-6">
+          <span>Buscar vacantes</span>
+          <Link href="/tablero" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+            Mi embudo
+          </Link>
+          <Link href="/planes" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+            Planes
+          </Link>
+        </div>
+      </div>
+
+      <header className="grid grid-cols-12 gap-6 py-16">
+        <div className="col-span-12 md:col-span-8">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+            Vacantes
+          </p>
+          <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl text-balance">
+            Busca vacantes para tu CV
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty">
+            La IA compara tu perfil con las ofertas activas en Panamá y te muestra las más
+            afines con un score de compatibilidad. Pega tu CV o súbelo en PDF y busca
+            las veces que quieras.
+          </p>
+        </div>
+      </header>
+
+      <MatchJobs />
+    </main>
+  );
+}

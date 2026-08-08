@@ -2,7 +2,7 @@ import { TailoredCv } from "@/lib/types";
 
 export default function CvPreview({ cv }: { cv: TailoredCv }) {
   return (
-    <section className="grid grid-cols-12 gap-6 border-t border-black pt-10">
+    <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12">
       <div className="col-span-12 md:col-span-3">
         <p className="text-[11px] font-semibold uppercase tracking-widest">
           06 — CV Optimizado
@@ -13,7 +13,7 @@ export default function CvPreview({ cv }: { cv: TailoredCv }) {
           <h3 className="border-b border-black pb-2 text-xs font-semibold uppercase tracking-widest">
             Resumen Profesional
           </h3>
-          <p className="mt-4 text-sm leading-relaxed">{cv.professional_summary}</p>
+          <p className="mt-4 text-sm leading-relaxed text-pretty">{cv.professional_summary}</p>
         </div>
         <div>
           <h3 className="border-b border-black pb-2 text-xs font-semibold uppercase tracking-widest">

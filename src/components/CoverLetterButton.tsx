@@ -50,7 +50,7 @@ export default function CoverLetterButton({
       <button
         onClick={handleGenerate}
         disabled={loading}
-        className="border-2 border-black px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-40"
+        className="border-2 border-black px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30"
       >
         {loading ? "Generando…" : "Generar carta de presentación →"}
       </button>
@@ -64,7 +64,7 @@ export default function CoverLetterButton({
           </div>
           <button
             onClick={handleCopy}
-            className="border border-black px-4 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white"
+            className="min-h-11 border border-black px-4 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white"
           >
             Copiar texto
           </button>

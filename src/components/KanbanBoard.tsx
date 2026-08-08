@@ -85,7 +85,7 @@ export default function KanbanBoard({
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
             Tu tablero de embudo de contratación
           </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-600">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty">
             Mueve cada oferta por las etapas — Guardado, CV Optimizado, Postulado,
             Entrevista y Rechazado — para no perder el hilo de tus aplicaciones.
             Se guarda solo en este navegador. No requiere cuenta.
@@ -110,7 +110,7 @@ export default function KanbanBoard({
             value={titulo}
             onChange={(e) => setTitulo(e.target.value)}
             placeholder="p. ej. Backend Engineer (Python)"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:border-[#e30613]"
+            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black"
           />
         </Field>
         <Field className="col-span-12 bg-white p-4 md:col-span-3">
@@ -125,7 +125,7 @@ export default function KanbanBoard({
             value={empresa}
             onChange={(e) => setEmpresa(e.target.value)}
             placeholder="p. ej. Nube Corp"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:border-[#e30613]"
+            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black"
           />
         </Field>
         <Field className="col-span-12 bg-white p-4 md:col-span-2">
@@ -140,7 +140,7 @@ export default function KanbanBoard({
             value={slug}
             onChange={(e) => setSlug(e.target.value)}
             placeholder="ver-vacante"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:border-[#e30613]"
+            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black"
           />
         </Field>
         <Field className="col-span-12 bg-white p-4 md:col-span-3">
@@ -156,7 +156,7 @@ export default function KanbanBoard({
             value={affinity}
             onChange={(e) => setAffinity(e.target.value.replace(/[^0-9]/g, ""))}
             placeholder="0–100"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm tabular-nums outline-none focus:border-[#e30613]"
+            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm tabular-nums outline-none focus:ring-2 focus:ring-black"
           />
         </Field>
         <Field className="col-span-12 bg-white p-4">
@@ -171,13 +171,13 @@ export default function KanbanBoard({
             value={notas}
             onChange={(e) => setNotas(e.target.value)}
             placeholder="Contacto, fecha, recordatorio…"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:border-[#e30613]"
+            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black"
           />
         </Field>
         <div className="col-span-12 flex items-center gap-6 bg-white p-4">
           <button
             type="submit"
-            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613]"
+            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 active:translate-y-px"
           >
             Añadir al embudo →
           </button>
@@ -190,11 +190,14 @@ export default function KanbanBoard({
       ) : items.length === 0 ? (
         <p className="mt-12 max-w-xl text-sm leading-relaxed text-neutral-600">
           Aún no tienes ofertas en seguimiento. Añade una arriba o pulsa{" "}
-          <span className="font-semibold uppercase tracking-wide">Seguir</span> en las vacantes
-          afines que encuentres más abajo.
+          <span className="font-semibold uppercase tracking-wide">Seguir</span> en{" "}
+          <Link href="/vacantes" className="font-semibold text-[#e30613] underline">
+            Buscar vacantes
+          </Link>{" "}
+          para guardar las que te interesen.
         </p>
       ) : (
-        <div className="mt-12 grid grid-cols-1 gap-px border border-black bg-black sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-12 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {KANBAN_STATUS_ORDER.map((status) => (
             <Column
               key={status}
@@ -242,7 +245,7 @@ export default function KanbanBoard({
                 onReset();
               }
             }}
-            className="border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white"
+            className="min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
           >
             Vaciar embudo
           </button>
@@ -302,7 +305,7 @@ function Column({
         const id = e.dataTransfer.getData("text/plain");
         if (id) onDropCol(id);
       }}
-      className={`bg-white p-4 transition-colors ${
+      className={`border border-black bg-white p-4 transition-colors ${
         dragOver ? "outline outline-2 outline-[#e30613]" : ""
       }`}
     >
@@ -313,7 +316,9 @@ function Column({
         <span className="text-sm font-bold tabular-nums">{items.length}</span>
       </header>
       {items.length === 0 ? (
-        <p className="mt-3 text-xs text-neutral-300">—</p>
+        <div className="mt-3 flex h-24 flex-col items-center justify-center gap-1 border border-dashed border-neutral-300 p-3 text-[11px] uppercase tracking-widest text-neutral-400">
+          Suelta ofertas aquí
+        </div>
       ) : (
         <ul className="mt-3 space-y-3">
           {items.map((it) => (
@@ -361,6 +366,8 @@ function Card({
 }) {
   const [editingNotas, setEditingNotas] = useState(item.notas ?? "");
   const [scoreDraft, setScoreDraft] = useState(item.atsScore?.toString() ?? "");
+  const [showNotas, setShowNotas] = useState(item.notas !== undefined);
+  const [showScoreInput, setShowScoreInput] = useState(item.atsScore !== undefined);
   const prev = prevStatus(item.status);
   const next = nextStatus(item.status);
   const highlight =
@@ -381,72 +388,103 @@ function Card({
         onDragStartCard();
       }}
       onDragEnd={onDragEndCard}
-      className={`border border-black p-3 ${
-        highlight ? "bg-[#e30613] text-white" : "bg-white"
+      className={`border border-black bg-white p-3 pl-4 ${
+        highlight ? "border-l-4 border-l-[#e30613]" : ""
       } ${isDragging ? "opacity-30" : ""} cursor-grab active:cursor-grabbing`}
     >
       <div className="flex items-baseline justify-between gap-2">
         <h4 className="text-sm font-bold tracking-tight">{item.titulo}</h4>
         {item.affinity !== undefined && (
-          <span className="shrink-0 text-lg font-bold tabular-nums">
+          <span className="shrink-0 text-lg font-bold tabular-nums text-[#e30613]">
             {Math.round(item.affinity)}%
           </span>
         )}
       </div>
-      <p className={`mt-0.5 text-xs ${highlight ? "text-white/80" : "text-neutral-600"}`}>
-        {item.empresa}
-      </p>
+      <p className="mt-0.5 text-xs text-neutral-600">{item.empresa}</p>
 
       {item.slug && (
         <Link
           href={`/ofertas/${item.slug}`}
           prefetch={false}
-          className={`mt-2 inline-block text-[11px] font-semibold uppercase tracking-widest ${
-            highlight ? "underline" : "text-[#e30613] hover:underline"
-          }`}
+          className="mt-2 inline-block text-[11px] font-semibold uppercase tracking-widest text-[#e30613] hover:underline"
         >
           Ver vacante →
         </Link>
       )}
 
       {item.atsScore !== undefined && (
-        <p className={`mt-2 text-[11px] uppercase tracking-widest ${highlight ? "text-white" : "text-neutral-500"}`}>
+        <p className="mt-2 text-[11px] uppercase tracking-widest text-neutral-500">
           ATS optimizado:{" "}
           <span className="font-bold tabular-nums">{item.atsScore}/100</span>
         </p>
       )}
 
-      <label htmlFor={`notas-${item.id}`} className="sr-only">
-        Notas de {item.titulo}
-      </label>
-      <textarea
-        id={`notas-${item.id}`}
-        value={editingNotas}
-        onChange={(e) => setEditingNotas(e.target.value)}
-        onBlur={() => {
-          if (editingNotas.trim() !== (item.notas ?? "")) onUpdateNotas(item.id, editingNotas);
-        }}
-        rows={2}
-        placeholder="Notas…"
-        className="mt-3 w-full resize-y border border-black bg-white p-2 text-xs leading-relaxed text-neutral-700 outline-none focus:border-[#e30613]"
-      />
+      {showNotas && (
+        <>
+          <label htmlFor={`notas-${item.id}`} className="sr-only">
+            Notas de {item.titulo}
+          </label>
+          <textarea
+            id={`notas-${item.id}`}
+            value={editingNotas}
+            onChange={(e) => setEditingNotas(e.target.value)}
+            onBlur={() => {
+              if (editingNotas.trim() !== (item.notas ?? "")) onUpdateNotas(item.id, editingNotas);
+            }}
+            rows={2}
+            placeholder="Notas…"
+            className="mt-3 w-full resize-y border border-black bg-white p-2 text-xs leading-relaxed text-neutral-700 outline-none focus:ring-2 focus:ring-black"
+          />
+        </>
+      )}
 
-      <label
-        htmlFor={`score-${item.id}`}
-        className={`mt-2 block text-[10px] font-semibold uppercase tracking-widest ${
-          highlight ? "text-white" : "text-neutral-500"
-        }`}
-      >
-        Score ATS optimizado
-        <input
-          id={`score-${item.id}`}
-          inputMode="numeric"
-          value={scoreDraft}
-          onChange={(e) => setScoreDraft(e.target.value.replace(/[^0-9]/g, ""))}
-          placeholder={item.atsScore?.toString() ?? "0–100"}
-          className="mt-1 block w-full border-b border-black bg-transparent pb-0.5 text-sm tabular-nums outline-none focus:border-[#e30613]"
-        />
-      </label>
+      {!showNotas && (
+        <button
+          type="button"
+          onClick={() => setShowNotas(true)}
+          aria-label={`Añadir nota a "${item.titulo}"`}
+          className="mt-3 text-[11px] font-semibold uppercase tracking-widest text-neutral-500 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+        >
+          + Nota
+        </button>
+      )}
+
+      {showScoreInput && (
+        <div className="mt-2">
+          <span className="block text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
+            Score ATS optimizado
+          </span>
+          <div className="mt-1 flex items-end gap-1.5">
+            <input
+              id={`score-${item.id}`}
+              inputMode="numeric"
+              value={scoreDraft}
+              onChange={(e) => setScoreDraft(e.target.value.replace(/[^0-9]/g, ""))}
+              placeholder={item.atsScore?.toString() ?? "0–100"}
+              className="min-h-11 w-full flex-1 border border-black bg-white px-2 pb-0.5 text-sm tabular-nums outline-none focus:ring-2 focus:ring-black"
+            />
+            <button
+              type="button"
+              onClick={commitScore}
+              aria-label={`Guardar score ATS optimizado de "${item.titulo}"`}
+              className="shrink-0 min-h-11 border border-black px-2 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+            >
+              Guardar
+            </button>
+          </div>
+        </div>
+      )}
+
+      {!showScoreInput && (
+        <button
+          type="button"
+          onClick={() => setShowScoreInput(true)}
+          aria-label={`Puntuar "${item.titulo}" con un score ATS optimizado`}
+          className="mt-2 text-[11px] font-semibold uppercase tracking-widest text-neutral-500 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+        >
+          + Score ATS
+        </button>
+      )}
 
       <div className="mt-3 flex items-center gap-1">
         <button
@@ -454,24 +492,16 @@ function Card({
           onClick={() => prev && onSlide(item.id, "prev")}
           disabled={!prev}
           aria-label={`Mover "${item.titulo}" a ${prev ? STATUS_LABELS[prev] : "ninguna"}`}
-          className="border border-black px-2 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white disabled:opacity-20"
+          className="min-h-11 border border-black px-2 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-20"
         >
           ←
-        </button>
-        <button
-          type="button"
-          onClick={commitScore}
-          aria-label="Guardar score ATS optimizado"
-          className="border border-black px-2 py-1 text-[10px] font-semibold uppercase tracking-wide transition-colors hover:bg-black hover:text-white"
-        >
-          Guardar
         </button>
         <button
           type="button"
           onClick={() => next && onSlide(item.id, "next")}
           disabled={!next}
           aria-label={`Mover "${item.titulo}" a ${next ? STATUS_LABELS[next] : "ninguna"}`}
-          className="border border-black px-2 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white disabled:opacity-20"
+          className="min-h-11 border border-black px-2 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-20"
         >
           →
         </button>
@@ -482,7 +512,7 @@ function Card({
           type="button"
           onClick={() => onRemove(item.id)}
           aria-label={`Eliminar "${item.titulo}" del embudo`}
-          className="ml-auto border border-black px-2 py-1 text-[10px] font-semibold uppercase tracking-wide transition-colors hover:bg-[#e30613] hover:text-white"
+          className="ml-auto min-h-11 border border-black px-2 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-[#e30613] hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
         >
           Quitar
         </button>

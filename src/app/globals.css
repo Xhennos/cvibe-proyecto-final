@@ -4,6 +4,12 @@
   --background: #ffffff;
   --foreground: #111111;
   --accent: #e30613;
+  --pricing-bg: #ffffff;
+  --pricing-text: #0f172a;
+  --pricing-accent: #ea580c;
+  --pricing-cta: #111827;
+  --pricing-muted: #6b7280;
+  --pricing-border: #e5e7eb;
 }
 
 @theme inline {
@@ -16,4 +22,95 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: #e30613;
+  color: #fff;
+}
+
+@keyframes score-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+    transition:
+      transform 150ms ease,
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--pricing-accent);
+    outline-offset: 2px;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn--primary {
+    background: var(--pricing-cta);
+    border: 1px solid transparent;
+    color: #ffffff;
+  }
+
+  .btn--outline {
+    background: var(--pricing-bg);
+    border: 1px solid var(--pricing-cta);
+    color: var(--pricing-cta);
+  }
+
+  .btn--primary:hover:not(:disabled),
+  .btn--outline:hover:not(:disabled) {
+    transform: scale(1.03);
+  }
+
+  .btn--outline:hover:not(:disabled) {
+    background: var(--pricing-cta);
+    color: #fff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn--primary,
+    .btn--outline {
+      transition: none;
+    }
+
+    .btn--primary:hover:not(:disabled),
+    .btn--outline:hover:not(:disabled) {
+      transform: none;
+    }
+
+    .btn--primary:active:not(:disabled),
+    .btn--outline:active:not(:disabled) {
+      transform: none;
+    }
+  }
 }

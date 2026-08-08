@@ -1,14 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AtsResponse } from "@/lib/types";
 import { FREE_LIMIT } from "@/lib/usage";
-import {
-  CREDITS_PER_PURCHASE,
-  BASIC_PRICE_CENTS,
-  PREMIUM_PRICE_CENTS,
-  SUBSCRIPTION_PRICE_CENTS,
-} from "@/lib/credits";
+import { CREDITS_PER_PURCHASE } from "@/lib/credits";
 import AtsScore from "@/components/AtsScore";
 import ChangelogTable from "@/components/ChangelogTable";
 import SkillGaps from "@/components/SkillGaps";
@@ -17,10 +12,7 @@ import PdfButton from "@/components/PdfButton";
 import CoverLetterButton from "@/components/CoverLetterButton";
 import CvInput from "@/components/CvInput";
 import JobInput from "@/components/JobInput";
-import MatchJobs from "@/components/MatchJobs";
 import Link from "next/link";
-import KanbanBoard from "@/components/KanbanBoard";
-import { useKanban } from "@/hooks/useKanban";
 
 type UsageData = {
   remaining: number;
@@ -47,8 +39,8 @@ export default function HomeClient({
   const [result, setResult] = useState<(AtsResponse & { remaining?: number; pdf_allowed?: boolean; cover_letter_available?: boolean }) | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showUpgrade, setShowUpgrade] = useState(false);
   const [usage, setUsage] = useState<UsageData | null>(null);
-  const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [flash, setFlash] = useState<string | null>(
     purchased
       ? product === "subscription"
@@ -60,11 +52,28 @@ export default function HomeClient({
         ? "Pago cancelado."
         : null
   );
-  const kanban = useKanban();
+
+  const resultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     refreshUsage();
+    restorePendingCv();
   }, []);
+
+  useEffect(() => {
+    if (!flash) return;
+    const t = window.setTimeout(() => {
+      setFlash(null);
+      setShowUpgrade(false);
+    }, 10000);
+    return () => window.clearTimeout(t);
+  }, [flash]);
+
+  useEffect(() => {
+    if (!result || loading) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [result, loading]);
 
   function refreshUsage() {
     fetch("/api/usage")
@@ -82,56 +91,56 @@ export default function HomeClient({
       .catch(() => {});
   }
 
+  function restorePendingCv() {
+    Promise.resolve()
+      .then(() => sessionStorage.getItem("atscv_pending"))
+      .then((raw) => {
+        if (!raw) return;
+        const pending = JSON.parse(raw) as { cv?: string; job?: string };
+        if (pending.cv) setCvText(pending.cv);
+        if (pending.job) setJobText(pending.job);
+        sessionStorage.removeItem("atscv_pending");
+      })
+      .catch(() => {});
+  }
+
   async function handleOptimize() {
     setLoading(true);
     setError(null);
+    setShowUpgrade(false);
     setResult(null);
-    const flashTimer = flash ? window.setTimeout(() => setFlash(null), 10000) : 0;
     try {
       const res = await fetch("/api/optimize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ user_cv_text: cvText, job_description_text: jobText }),
+        signal: AbortSignal.timeout(90_000),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Error desconocido");
+      if (!res.ok) {
+        if (res.status === 402) setShowUpgrade(data.purchasable === true);
+        throw new Error(data.error || "Error desconocido");
+      }
       setResult(data);
       refreshUsage();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error de conexión");
+      if (err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError")) {
+        setError("La optimización tardó demasiado. Reintenta en unos segundos.");
+      } else {
+        setError(err instanceof Error ? err.message : "Error de conexión");
+      }
     } finally {
       setLoading(false);
-      clearTimeout(flashTimer);
-    }
-  }
-
-  async function handlePurchase(product: "basic" | "premium" | "subscription") {
-    setCheckoutLoading(true);
-    setError(null);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ product }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Error");
-      if (data.url) window.location.href = data.url;
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Error de conexión");
-    } finally {
-      setCheckoutLoading(false);
     }
   }
 
   const canSubmit = cvText.trim().length > 0 && jobText.trim().length > 0 && !loading;
+  const cvEmpty = cvText.trim().length === 0;
+  const jobEmpty = jobText.trim().length === 0;
+  const needsInput = cvEmpty || jobEmpty;
   const pdfLocked = result ? !result.pdf_allowed : false;
   const coverLetterUnlocked = result ? result.cover_letter_available : false;
   const showPricing = usage?.purchasable && !usage.subscribed;
-
-  function formatPrice(cents: number): string {
-    return `$${(cents / 100).toFixed(0)}`;
-  }
 
   function remainingText(): string {
     if (!usage) return "";
@@ -144,10 +153,18 @@ export default function HomeClient({
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
       <div className="flex items-baseline justify-between border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
-        <span>ATS CV Optimizer</span>
+        <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+          ATS CV Optimizer
+        </Link>
         <div className="flex gap-6">
-          <Link href="/tablero" className="hover:text-[#e30613]">
+          <Link href="/vacantes" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+            Buscar vacantes
+          </Link>
+          <Link href="/tablero" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
             Mi embudo
+          </Link>
+          <Link href="/planes" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+            Planes
           </Link>
           {usage?.subscribed && (
             <span className="text-[#e30613]">PRO</span>
@@ -156,28 +173,55 @@ export default function HomeClient({
       </div>
 
       <header className="grid grid-cols-12 gap-6 py-16 md:py-24">
-        <h1 className="col-span-12 md:col-span-8 text-5xl md:text-7xl font-bold leading-[0.95] tracking-tighter">
-          Optimiza tu CV para el filtro ATS.
+        <h1 className="col-span-12 md:col-span-8 text-5xl md:text-7xl font-bold leading-[0.95] tracking-tighter text-balance">
+          Optimiza tu CV para el <span className="text-[#e30613]">filtro ATS</span>.
         </h1>
-        <p className="col-span-12 md:col-span-3 md:col-start-10 self-end text-sm leading-relaxed text-neutral-600">
+        <p className="col-span-12 md:col-span-3 md:col-start-10 self-end text-sm leading-relaxed text-neutral-600 text-pretty">
           La IA adapta tu currículum con las palabras clave exactas de la vacante
           y te muestra cada cambio. Sin inventar experiencia.
         </p>
       </header>
 
-      <div className="grid grid-cols-12 gap-6 border-t-2 border-black pt-10">
+      <div className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12">
         <CvInput value={cvText} onChange={setCvText} />
         <JobInput value={jobText} onChange={setJobText} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-6 pt-8">
-        <button
-          onClick={handleOptimize}
-          disabled={!canSubmit}
-          className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] disabled:cursor-not-allowed disabled:opacity-30"
-        >
-          {loading ? "Procesando…" : "Optimizar CV →"}
-        </button>
+      <div className="flex flex-wrap items-center gap-6 border-t border-black pt-8">
+        <div className="flex flex-col items-start gap-2">
+          <button
+            onClick={handleOptimize}
+            disabled={!canSubmit}
+            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 active:translate-y-px"
+          >
+            {loading ? (
+              <span className="inline-flex items-center gap-2" aria-hidden="true">
+                <svg
+                  className="size-4 motion-safe:animate-spin"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                >
+                  <circle cx="12" cy="12" r="9" className="opacity-25" />
+                  <path d="M21 12a9 9 0 0 0-9-9" />
+                </svg>
+                Procesando…
+              </span>
+            ) : (
+              "Optimizar CV →"
+            )}
+          </button>
+          {needsInput && (
+            <p className="max-w-xs text-xs leading-relaxed text-neutral-500">
+              {cvEmpty && jobEmpty
+                ? "Te falta pegar tu CV y la vacante de la oferta para activar la optimización."
+                : cvEmpty
+                  ? "Te falta pegar tu CV para activar la optimización."
+                  : "Te falta pegar la vacante de la oferta para activar la optimización."}
+            </p>
+          )}
+        </div>
         {usage && (
           <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
             {remainingText()}
@@ -188,24 +232,46 @@ export default function HomeClient({
             {flash}
           </span>
         )}
-        {error && <p className="text-sm font-medium text-[#e30613]">{error}</p>}
+        {error && (
+          <div className="flex flex-col items-start gap-2">
+            <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">
+              {error}
+            </p>
+            {showUpgrade && (
+              <a
+                href="/planes"
+                className="mt-2 inline-block bg-black px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+              >
+                Ver planes →
+              </a>
+            )}
+          </div>
+        )}
       </div>
 
       {result && (
-        <div className="mt-24 space-y-20">
+        <div ref={resultRef} role="status" aria-live="polite" className="mt-24 space-y-20">
           <AtsScore score={result.ats_affinity_score} />
           <SkillGaps gaps={result.technical_skill_gaps} />
           <ChangelogTable entries={result.changelog} />
           <CvPreview cv={result.tailored_cv} />
-          <div className="border-t-2 border-black pt-10">
-            <PdfButton cv={result.tailored_cv} locked={pdfLocked} />
+          <div className="border-t-2 border-black pt-12">
+            <div className="flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10 md:px-12">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+                Tu CV está listo
+              </p>
+              <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+                Descarga tu CV optimizado
+              </h2>
+              <PdfButton cv={result.tailored_cv} locked={pdfLocked} invert />
+            </div>
           </div>
           {coverLetterUnlocked && cvText && jobText && (
-            <div className="border-t-2 border-black pt-10">
+            <div className="border-t-2 border-black pt-12">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
                 Carta de presentación
               </p>
-              <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-600">
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-600 text-pretty">
                 Genera una carta personalizada para esta vacante basada en tu CV. La IA conecta
                 tus logros con los requisitos del puesto.
               </p>
@@ -222,83 +288,30 @@ export default function HomeClient({
       )}
 
       {showPricing && (
-        <section id="planes" className="mt-16 border-t-2 border-black pt-12 scroll-mt-4">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-            Planes
-          </p>
-          <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl">
-            Elige tu plan
-          </h2>
-          <div className="mt-8 grid grid-cols-12 gap-px border border-black bg-black">
-            <div className="flex flex-col bg-white p-6 md:col-span-4">
-              <h3 className="text-lg font-bold tracking-tight">Básico</h3>
-              <p className="mt-1 text-sm text-neutral-600">
-                {CREDITS_PER_PURCHASE} optimizaciones + PDF desbloqueado permanente
+        <section className="mt-16 border-t-2 border-black pt-12">
+          <div className="flex flex-col items-start gap-8 md:flex-row md:items-baseline md:justify-between">
+            <div className="max-w-xl">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+                Planes
               </p>
-              <p className="mt-4 text-4xl font-bold tracking-tighter">
-                {formatPrice(BASIC_PRICE_CENTS)}
+              <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl text-balance">
+                Empieza gratis. Paga solo cuando lo necesites.
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600 text-pretty">
+                {FREE_LIMIT} optimizaciones gratis, sin cuenta ni tarjeta. Cuando las agotes,
+                los planes te dan créditos permanentes, PDF desbloqueado y carta de
+                presentación. Conoce los beneficios y precios.
               </p>
-              <button
-                onClick={() => handlePurchase("basic")}
-                disabled={checkoutLoading}
-                className="mt-auto w-full bg-black py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] disabled:opacity-30"
-              >
-                {checkoutLoading ? "Redirigiendo…" : "Comprar"}
-              </button>
             </div>
-            <div className="relative flex flex-col bg-white p-6 md:col-span-4">
-              <span className="absolute left-6 top-2 text-[10px] font-semibold uppercase tracking-widest text-[#e30613]">
-                Recomendado
-              </span>
-              <h3 className="mt-4 text-lg font-bold tracking-tight">Premium</h3>
-              <p className="mt-1 text-sm text-neutral-600">
-                {CREDITS_PER_PURCHASE} optimizaciones + PDF + carta de presentación
-              </p>
-              <p className="mt-4 text-4xl font-bold tracking-tighter">
-                {formatPrice(PREMIUM_PRICE_CENTS)}
-              </p>
-              <button
-                onClick={() => handlePurchase("premium")}
-                disabled={checkoutLoading}
-                className="mt-auto w-full bg-[#e30613] py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-black disabled:opacity-30"
-              >
-                {checkoutLoading ? "Redirigiendo…" : "Comprar"}
-              </button>
-            </div>
-            <div className="flex flex-col bg-white p-6 md:col-span-4">
-              <h3 className="text-lg font-bold tracking-tight">Suscripción</h3>
-              <p className="mt-1 text-sm text-neutral-600">
-                Optimizaciones ilimitadas + PDF + carta de presentación
-              </p>
-              <p className="mt-4 text-4xl font-bold tracking-tighter">
-                {formatPrice(SUBSCRIPTION_PRICE_CENTS)}
-                <span className="text-base text-neutral-500">/mes</span>
-              </p>
-              <button
-                onClick={() => handlePurchase("subscription")}
-                disabled={checkoutLoading}
-                className="mt-auto w-full border-2 border-black py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30"
-              >
-                {checkoutLoading ? "Redirigiendo…" : "Suscribirme"}
-              </button>
-            </div>
+            <Link
+              href="/planes"
+              className="shrink-0 bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 active:translate-y-px"
+            >
+              Ver planes y beneficios →
+            </Link>
           </div>
         </section>
       )}
-
-      <MatchJobs initialCvText={cvText} onTrack={kanban.addItem} />
-
-      <KanbanBoard
-        items={kanban.items}
-        hydrated={kanban.hydrated}
-        onAdd={kanban.addItem}
-        onSlide={kanban.slide}
-        onMoveTo={kanban.moveTo}
-        onRemove={kanban.remove}
-        onUpdateNotas={kanban.updateNotas}
-        onSetAtsScore={kanban.setAtsScore}
-        onReset={kanban.reset}
-      />
 
       <section className="mt-24 border-t-2 border-black pt-12">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
@@ -311,7 +324,7 @@ export default function HomeClient({
             ["03", "Optimiza y descarga", "CV reescrito con las palabras clave del ATS y un score de afinidad."],
           ].map(([num, title, text]) => (
             <div key={num} className="col-span-12 border border-black p-6 md:col-span-4">
-              <span className="text-sm font-bold text-[#e30613]">{num}</span>
+              <span className="text-2xl font-black leading-none tabular-nums text-[#e30613]">{num}</span>
               <h2 className="mt-3 text-xl font-bold tracking-tight">{title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{text}</p>
             </div>
@@ -319,7 +332,7 @@ export default function HomeClient({
         </div>
       </section>
 
-      <section className="mt-20 border-t border-black pt-12">
+      <section className="mt-20 border-t-2 border-black pt-12">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Para qué sirve
         </p>
@@ -338,20 +351,60 @@ export default function HomeClient({
         </div>
       </section>
 
-      <section className="mt-20 border-t border-black pt-12">
+      <section className="mt-20 border-t-2 border-black pt-12">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+          Más herramientas
+        </p>
+        <div className="mt-8 grid grid-cols-12 gap-6">
+          <Link
+            href="/vacantes"
+            className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6"
+          >
+            <h2 className="text-xl font-bold tracking-tight">Buscar vacantes →</h2>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600 group-hover:text-neutral-300">
+              La IA compara tu perfil con las ofertas activas en Panamá y te muestra las más
+              afines con un score de compatibilidad.
+            </p>
+          </Link>
+          <Link
+            href="/tablero"
+            className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6"
+          >
+            <h2 className="text-xl font-bold tracking-tight">Tu embudo →</h2>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600 group-hover:text-neutral-300">
+              Guarda cada oferta y muévela por las etapas de tu búsqueda: Guardado, CV
+              Optimizado, Postulado, Entrevista y Rechazado.
+            </p>
+          </Link>
+        </div>
+      </section>
+
+      <section className="mt-20 border-t-2 border-black pt-12">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Preguntas frecuentes
         </p>
         <div className="mt-8 grid grid-cols-12 gap-6">
-          {[
+          {([
             ["¿Qué es un ATS?", "Un Applicant Tracking System es el software que filtra currículums antes de llegar a un humano: analiza palabras clave, formato y coincidencia con la vacante."],
             ["¿Optimizar mi CV cambia mi experiencia real?", "No. La IA reformula tus logros existentes con el lenguaje y las palabras clave de la vacante. Nunca inventa tecnologías o puestos que no estén en tu CV."],
-            ["¿Es gratis?", `Sí: ${FREE_LIMIT} optimizaciones gratuitas sin cuentas ni tarjetas. Para más, elige un plan desde $5.`],
+            ["¿Es gratis?", <span key="faq-gratis">Sí: {FREE_LIMIT} optimizaciones gratuitas sin cuentas ni tarjetas. Para más, <a href="/planes" className="underline decoration-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613]">elige un plan desde $5</a>.</span>],
             ["¿Funciona para LinkedIn?", "Sí: puedes pegar la URL de una vacante de LinkedIn y la herramienta extrae la descripción automáticamente."],
-          ].map(([q, a]) => (
-            <details key={q} className="col-span-12 border border-black md:col-span-6">
-              <summary className="cursor-pointer px-6 py-4 text-sm font-semibold uppercase tracking-wide">
-                {q}
+          ] as const).map(([q, a]) => (
+            <details key={q} className="group col-span-12 border border-black transition-colors md:col-span-6">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-white px-6 py-4 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
+                <span>{q}</span>
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="size-4 shrink-0 motion-safe:transition-transform motion-safe:duration-200 group-open:rotate-90"
+                >
+                  <path d="m6 4 6 6-6 6" />
+                </svg>
               </summary>
               <p className="border-t border-black px-6 py-4 text-sm leading-relaxed text-neutral-600">{a}</p>
             </details>

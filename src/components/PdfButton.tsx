@@ -6,24 +6,27 @@ import { TailoredCv } from "@/lib/types";
 export default function PdfButton({
   cv,
   locked,
+  invert = false,
 }: {
   cv: TailoredCv;
   locked?: boolean;
+  invert?: boolean;
 }) {
   const [generating, setGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   if (locked) {
     return (
       <div className="flex flex-col gap-3">
         <button
           disabled
-          className="cursor-not-allowed border-2 border-neutral-300 px-8 py-3 text-sm font-semibold uppercase tracking-widest text-neutral-400"
+          className="cursor-not-allowed border-2 border-neutral-500 px-8 py-3 text-sm font-semibold uppercase tracking-widest text-neutral-500"
         >
           Descargar PDF ↓ (bloqueado)
         </button>
-        <p className="text-sm text-neutral-600">
+        <p className={`text-sm ${invert ? "text-neutral-400" : "text-neutral-600"}`}>
           El PDF se desbloquea al comprar cualquier plan.{" "}
-          <a href="#planes" className="font-semibold text-[#e30613] underline">
+          <a href="/planes" className="font-semibold text-[#e30613] underline">
             Ver planes →
           </a>
         </p>
@@ -33,6 +36,7 @@ export default function PdfButton({
 
   async function handleDownload() {
     setGenerating(true);
+    setError(null);
     try {
       const [{ pdf }, { default: CvPdf }] = await Promise.all([
         import("@react-pdf/renderer"),
@@ -45,18 +49,47 @@ export default function PdfButton({
       a.download = "cv-optimizado.pdf";
       a.click();
       URL.revokeObjectURL(url);
+    } catch {
+      setError("No se pudo generar el PDF en tu dispositivo; copia el texto desde la vista previa.");
     } finally {
       setGenerating(false);
     }
   }
 
   return (
-    <button
-      onClick={handleDownload}
-      disabled={generating}
-      className="bg-[#e30613] px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-black disabled:opacity-40"
-    >
-      {generating ? "Generando PDF…" : "Descargar PDF ↓"}
-    </button>
+    <div className="flex flex-col items-start gap-3">
+      <button
+        onClick={handleDownload}
+        disabled={generating}
+        className={`px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-30 active:translate-y-px ${
+          invert
+            ? "bg-white text-black hover:bg-[#e30613] hover:text-white"
+            : "bg-black text-white hover:bg-[#e30613]"
+        }`}
+      >
+        {generating ? (
+          <span className="inline-flex items-center gap-2" aria-hidden="true">
+            <svg
+              className="size-4 motion-safe:animate-spin"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+            >
+              <circle cx="12" cy="12" r="9" className="opacity-25" />
+              <path d="M21 12a9 9 0 0 0-9-9" />
+            </svg>
+            Generando PDF…
+          </span>
+        ) : (
+          "Descargar PDF ↓"
+        )}
+      </button>
+      {error && (
+        <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }

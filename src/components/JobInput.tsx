@@ -44,13 +44,13 @@ export default function JobInput({ value, onChange }: Props) {
           onChange={(e) => setUrl(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleFetch()}
           placeholder="https://… URL de la oferta"
-          className="min-w-0 flex-1 border border-black bg-white px-3 py-2 text-sm placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-black"
+          className="min-w-0 flex-1 border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black"
         />
         <button
           type="button"
           onClick={handleFetch}
           disabled={busy || !url.trim()}
-          className="shrink-0 border border-black px-3 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-40"
+          className="shrink-0 min-h-11 border border-black px-3 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30"
         >
           {busy ? "…" : "Obtener ↓"}
         </button>
@@ -58,11 +58,12 @@ export default function JobInput({ value, onChange }: Props) {
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        aria-label="Descripción de la vacante"
         placeholder="Pega aquí la oferta de empleo o extrae el texto desde su URL…"
         rows={11}
-        className="border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-black resize-y"
+        className="border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black resize-y"
       />
-      {error && <p className="text-xs font-medium text-[#e30613]">{error}</p>}
+      {error && <p className="text-sm font-medium text-[#e30613]">{error}</p>}
     </div>
   );
 }
