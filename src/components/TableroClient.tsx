@@ -9,7 +9,7 @@ export default function TableroClient() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+      <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
         <Link href="/" className="hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
@@ -32,7 +32,7 @@ export default function TableroClient() {
           <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl text-balance">
             Tu embudo de contratación
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
             Arrastra las ofertas entre columnas para moverlas por el embudo, o usa
             las flechas. Todo se guarda en este navegador — sin cuentas, sin
             servidores.

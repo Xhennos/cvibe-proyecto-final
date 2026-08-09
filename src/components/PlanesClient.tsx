@@ -105,7 +105,7 @@ export default function PlanesClient() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <nav className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+      <nav className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
         <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
@@ -128,7 +128,7 @@ export default function PlanesClient() {
           <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl text-balance">
             Planes y beneficios
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
             Empezaste con {FREE_LIMIT} optimizaciones gratis, sin cuenta ni tarjeta.
             Cuando las agotes, un pago único te desbloquea todo el flujo. Elige el
             plan que se ajuste a tu búsqueda.
@@ -136,7 +136,7 @@ export default function PlanesClient() {
         </div>
       </header>
 
-      <section className="border-t-2 border-black pt-12">
+      <section className="border-t-2 border-black pt-12 dark:border-[#333]">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Qué obtienes
         </p>
@@ -144,20 +144,20 @@ export default function PlanesClient() {
           {BENEFITS.map(([title, text]) => (
             <div key={title} className="col-span-12 md:col-span-6 lg:col-span-4">
               <h2 className="text-base font-bold tracking-tight">{title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-neutral-600">{text}</p>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="planes" className="mt-20 scroll-mt-4 border-t-2 border-black pt-12">
+      <section id="planes" className="mt-20 scroll-mt-4 border-t-2 border-black pt-12 dark:border-[#333]">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Precios
         </p>
         <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl text-balance">
           Elige tu plan
         </h2>
-        <p className="mt-2 text-sm text-neutral-600 text-pretty">
+        <p className="mt-2 text-sm text-neutral-600 text-pretty dark:text-neutral-400">
           {usage && usage.paidCredits > 0
             ? `Ya tienes ${usage.remaining} optimizaciones. Compra otro plan o guarda tus créditos: son permanentes.`
             : `Te quedan ${usage ? usage.remaining : FREE_LIMIT} de ${FREE_LIMIT} gratis. Cuando las agotes, cualquiera de estos planes te da más.`}
@@ -168,16 +168,16 @@ export default function PlanesClient() {
             Los pagos no están disponibles en este momento. Vuelve más tarde.
           </p>
         ) : subscribed ? (
-          <div className="mt-8 flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10">
+          <div className="mt-8 flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10 dark:border-[#333] dark:bg-[#f5f5f5]">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#f87171]">
               Suscripción activa
             </p>
-            <h3 className="text-xl font-bold tracking-tight text-white">
+            <h3 className="text-xl font-bold tracking-tight text-white dark:text-[#0a0a0a]">
               Ya tienes optimizaciones ilimitadas
             </h3>
             <Link
               href="/"
-              className="bg-white px-6 py-3 text-sm font-semibold uppercase tracking-widest text-black transition-colors hover:bg-[#e30613] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e30613]"
+              className="bg-white px-6 py-3 text-sm font-semibold uppercase tracking-widest text-black transition-colors hover:bg-[#e30613] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e30613] dark:bg-black dark:text-[#f5f5f5]"
             >
               Volver al optimizador →
             </Link>
@@ -223,14 +223,14 @@ export default function PlanesClient() {
                   onClick={() => handlePurchase("basic")}
                   disabled={checkoutLoading}
                   aria-label="Comprar plan Básico"
-                  className="btn btn--primary mt-auto"
+                  className="btn btn--outline mt-auto"
                 >
                   {checkoutLoading ? "Redirigiendo…" : "Comprar ahora"}
                 </button>
               </article>
 
               <article className="relative flex flex-col lg:min-h-[36rem] rounded-xl border-2 border-[var(--pricing-accent)] bg-[var(--pricing-bg)] p-8 shadow-lg motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out md:-translate-y-2 motion-safe:hover:-translate-y-4 motion-safe:hover:shadow-2xl">
-                <span className="absolute -top-3 right-5 rounded-[10px] bg-[var(--pricing-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[var(--pricing-text)] shadow-md">
+                <span className="absolute -top-3 right-5 rounded-[10px] bg-[var(--pricing-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-md">
                   Recomendado
                 </span>
                 <h3 className="text-lg font-bold text-[var(--pricing-text)] md:text-xl">
@@ -330,7 +330,7 @@ export default function PlanesClient() {
         )}
       </section>
 
-      <section className="mt-20 border-t-2 border-black pt-12">
+      <section className="mt-20 border-t-2 border-black pt-12 dark:border-[#333]">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Pago
         </p>
@@ -339,8 +339,8 @@ export default function PlanesClient() {
         </h2>
         <div className="mt-8 grid grid-cols-12 gap-6">
           {PAYMENT_FAQ.map(([q, a]) => (
-            <details key={q} className="group col-span-12 border border-black transition-colors md:col-span-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-white px-6 py-4 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
+            <details key={q} className="group col-span-12 border border-black transition-colors md:col-span-6 dark:border-[#333]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-white px-6 py-4 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset [&::-webkit-details-marker]:hidden dark:bg-black dark:hover:bg-neutral-900 dark:focus-visible:ring-[#f5f5f5]">
                 <span>{q}</span>
                 <svg
                   viewBox="0 0 20 20"
@@ -355,13 +355,13 @@ export default function PlanesClient() {
                   <path d="m6 4 6 6-6 6" />
                 </svg>
               </summary>
-              <p className="border-t border-black px-6 py-4 text-sm leading-relaxed text-neutral-600">{a}</p>
+              <p className="border-t border-black px-6 py-4 text-sm leading-relaxed text-neutral-600 dark:border-[#333] dark:text-neutral-400">{a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <section className="mt-20 border-t-2 border-black pt-12">
+      <section className="mt-20 border-t-2 border-black pt-12 dark:border-[#333]">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-baseline">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
@@ -373,16 +373,16 @@ export default function PlanesClient() {
           </div>
           <Link
             href="/"
-            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 active:translate-y-px"
+            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
           >
             Ir al optimizador →
           </Link>
         </div>
       </section>
 
-      <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between">
+      <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between dark:border-[#333]">
         <span>ATS CV Optimizer</span>
-        <span className="text-neutral-500">Hecho con IA · Pago seguro con Stripe</span>
+        <span className="text-neutral-500 dark:text-neutral-400">Hecho con IA · Pago seguro con Stripe</span>
       </footer>
     </main>
   );

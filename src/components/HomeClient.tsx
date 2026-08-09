@@ -167,7 +167,7 @@ export default function HomeClient({
 
   return (
     <main aria-busy={loading} className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
+      <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
         <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
@@ -191,23 +191,23 @@ export default function HomeClient({
         <h1 className="col-span-12 md:col-span-8 text-5xl md:text-7xl font-bold leading-[0.95] tracking-tighter text-balance">
           Optimiza tu CV para el <span className="text-[#e30613]">filtro ATS</span>.
         </h1>
-        <p className="col-span-12 md:col-span-3 md:col-start-10 self-end text-sm leading-relaxed text-neutral-600 text-pretty">
+        <p className="col-span-12 md:col-span-3 md:col-start-10 self-end text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
           La IA adapta tu currículum con las palabras clave exactas de la vacante
           y te muestra cada cambio. Sin inventar experiencia.
         </p>
       </header>
 
-      <div className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12">
+      <div className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12 dark:border-[#333]">
         <CvInput value={cvText} onChange={setCvText} />
         <JobInput value={jobText} onChange={setJobText} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-6 border-t border-black pt-8">
+      <div className="flex flex-wrap items-center gap-6 border-t border-black pt-8 dark:border-[#333]">
         <div className="flex flex-col items-start gap-2">
           <button
             onClick={handleOptimize}
             disabled={!canSubmit}
-            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 enabled:active:translate-y-px"
+            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 enabled:active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
           >
             {loading ? (
               <span className="inline-flex items-center gap-2">
@@ -229,7 +229,7 @@ export default function HomeClient({
             )}
           </button>
           {needsInput && (
-            <p className="max-w-xs text-xs leading-relaxed text-neutral-600">
+            <p className="max-w-xs text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
               Pega tu CV y la vacante para activar la optimización.
             </p>
           )}
@@ -245,7 +245,7 @@ export default function HomeClient({
                     : "Plan activo · PDF desbloqueado"}
               </span>
             )}
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-600">
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
               {remainingText()}
             </span>
           </div>
@@ -258,7 +258,7 @@ export default function HomeClient({
             {flash === "Pago cancelado." && (
               <a
                 href="/planes"
-                className="inline-block bg-black px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+                className="inline-block bg-black px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
               >
                 Reintentar compra →
               </a>
@@ -273,7 +273,7 @@ export default function HomeClient({
             {showUpgrade && (
               <a
                 href="/planes"
-                className="mt-2 inline-block bg-black px-5 py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+                className="mt-2 inline-block bg-black px-5 py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
               >
                 Ver planes →
               </a>
@@ -291,23 +291,23 @@ export default function HomeClient({
           <SkillGaps gaps={result.technical_skill_gaps} />
           <ChangelogTable entries={result.changelog} />
           <CvPreview cv={result.tailored_cv} />
-          <div className="border-t-2 border-black pt-12">
-            <div className="flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10 md:px-12">
+          <div className="border-t-2 border-black pt-12 dark:border-[#333]">
+            <div className="flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10 md:px-12 dark:border-[#333] dark:bg-[#f5f5f5]">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#f87171]">
                 Tu CV está listo
               </p>
-              <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl dark:text-[#0a0a0a]">
                 Descarga tu CV optimizado
               </h2>
               <PdfButton cv={result.tailored_cv} locked={pdfLocked} invert />
             </div>
           </div>
           {coverLetterUnlocked && cvText && jobText && (
-            <div className="border-t-2 border-black pt-12">
+            <div className="border-t-2 border-black pt-12 dark:border-[#333]">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
                 Carta de presentación
               </p>
-              <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-600 text-pretty">
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
                 Genera una carta personalizada para esta vacante basada en tu CV. La IA conecta
                 tus logros con los requisitos del puesto.
               </p>
@@ -324,7 +324,7 @@ export default function HomeClient({
       )}
 
       {showPricing && (
-        <section className="mt-16 border-t-2 border-black pt-12">
+        <section className="mt-16 border-t-2 border-black pt-12 dark:border-[#333]">
           <div className="flex flex-col items-start gap-8 md:flex-row md:items-baseline md:justify-between">
             <div className="max-w-xl">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
@@ -333,7 +333,7 @@ export default function HomeClient({
               <h2 className="mt-4 text-2xl font-bold tracking-tight md:text-3xl text-balance">
                 Empieza gratis. Paga solo cuando lo necesites.
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600 text-pretty">
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
                 {FREE_LIMIT} optimizaciones gratis, sin cuenta ni tarjeta. Cuando las agotes,
                 los planes te dan créditos permanentes, PDF desbloqueado y carta de
                 presentación. Conoce los beneficios y precios.
@@ -341,7 +341,7 @@ export default function HomeClient({
             </div>
             <Link
               href="/planes"
-              className="shrink-0 bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 active:translate-y-px"
+              className="shrink-0 bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
             >
               Ver planes y beneficios →
             </Link>
@@ -349,7 +349,7 @@ export default function HomeClient({
         </section>
       )}
 
-      <section className="mt-24 border-t-2 border-black pt-12">
+      <section className="mt-24 border-t-2 border-black pt-12 dark:border-[#333]">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Cómo funciona
         </p>
@@ -359,16 +359,16 @@ export default function HomeClient({
             ["02", "Pega la vacante", "Incluye el link de LinkedIn o pega la descripción del puesto."],
             ["03", "Optimiza y descarga", "CV reescrito con las palabras clave del ATS y un score de afinidad."],
           ].map(([num, title, text]) => (
-            <div key={num} className="col-span-12 border border-black p-6 md:col-span-4">
+            <div key={num} className="col-span-12 border border-black p-6 md:col-span-4 dark:border-[#333]">
               <span className="text-2xl font-black leading-none tabular-nums text-[#e30613]">{num}</span>
               <h2 className="mt-3 text-xl font-bold tracking-tight">{title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{text}</p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-20 border-t-2 border-black pt-12">
+      <section className="mt-20 border-t-2 border-black pt-12 dark:border-[#333]">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Para qué sirve
         </p>
@@ -381,33 +381,33 @@ export default function HomeClient({
           ].map(([title, text]) => (
             <div key={title} className="col-span-12 md:col-span-6">
               <h2 className="text-base font-bold tracking-tight">{title}</h2>
-              <p className="mt-1 text-sm leading-relaxed text-neutral-600">{text}</p>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-20 border-t-2 border-black pt-12">
+      <section className="mt-20 border-t-2 border-black pt-12 dark:border-[#333]">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Más herramientas
         </p>
         <div className="mt-8 grid grid-cols-12 gap-6">
           <Link
             href="/vacantes"
-            className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6"
+            className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
           >
             <h2 className="text-xl font-bold tracking-tight">Buscar vacantes →</h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-600 group-hover:text-neutral-300">
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 group-hover:text-neutral-300 dark:group-hover:text-[#0a0a0a]">
               La IA compara tu perfil con las ofertas activas en Panamá y te muestra las más
               afines con un score de compatibilidad.
             </p>
           </Link>
           <Link
             href="/tablero"
-            className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6"
+            className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
           >
             <h2 className="text-xl font-bold tracking-tight">Tu embudo →</h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-600 group-hover:text-neutral-300">
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600 group-hover:text-neutral-300 dark:text-neutral-400 dark:group-hover:text-[#0a0a0a]">
               Guarda cada oferta y muévela por las etapas de tu búsqueda: Guardado, CV
               Optimizado, Postulado, Entrevista y Rechazado.
             </p>
@@ -415,7 +415,7 @@ export default function HomeClient({
         </div>
       </section>
 
-      <section className="mt-20 border-t-2 border-black pt-12">
+      <section className="mt-20 border-t-2 border-black pt-12 dark:border-[#333]">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Preguntas frecuentes
         </p>
@@ -426,8 +426,8 @@ export default function HomeClient({
             ["¿Es gratis?", <span key="faq-gratis">Sí: {FREE_LIMIT} optimizaciones gratuitas sin cuentas ni tarjetas. Para más, <a href="/planes" className="underline decoration-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613]">elige un plan desde $5</a>.</span>],
             ["¿Funciona para LinkedIn?", "Sí: puedes pegar la URL de una vacante de LinkedIn y la herramienta extrae la descripción automáticamente."],
           ] as const).map(([q, a]) => (
-            <details key={q} className="group col-span-12 border border-black transition-colors md:col-span-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-white px-6 py-4 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
+            <details key={q} className="group col-span-12 border border-black transition-colors md:col-span-6 dark:border-[#333]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-white px-6 py-4 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-inset [&::-webkit-details-marker]:hidden dark:bg-black dark:hover:bg-neutral-900 dark:focus-visible:ring-[#f5f5f5]">
                 <span>{q}</span>
                 <svg
                   viewBox="0 0 20 20"
@@ -442,15 +442,15 @@ export default function HomeClient({
                   <path d="m6 4 6 6-6 6" />
                 </svg>
               </summary>
-              <p className="border-t border-black px-6 py-4 text-sm leading-relaxed text-neutral-600">{a}</p>
+              <p className="border-t border-black px-6 py-4 text-sm leading-relaxed text-neutral-600 dark:border-[#333] dark:text-neutral-400">{a}</p>
             </details>
           ))}
         </div>
       </section>
 
-      <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between">
+      <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between dark:border-[#333]">
         <span>ATS CV Optimizer</span>
-        <span className="text-neutral-500">Hecho con IA · Sin datos personales almacenados</span>
+        <span className="text-neutral-500 dark:text-neutral-400">Hecho con IA · Sin datos personales almacenados</span>
       </footer>
     </main>
   );

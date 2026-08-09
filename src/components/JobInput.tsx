@@ -50,13 +50,13 @@ export default function JobInput({ value, onChange }: Props) {
           onKeyDown={(e) => e.key === "Enter" && handleFetch()}
           aria-label="URL de la oferta"
           placeholder="https://… URL de la oferta"
-          className="min-h-11 min-w-0 flex-1 border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black"
+          className="min-h-11 min-w-0 flex-1 border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
         />
         <button
           type="button"
           onClick={handleFetch}
           disabled={busy || !url.trim()}
-          className="shrink-0 min-h-11 border border-black px-3 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-30"
+          className="shrink-0 min-h-11 border border-black px-3 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a] dark:focus-visible:ring-[#f5f5f5] dark:focus-visible:ring-offset-[#0a0a0a]"
         >
           {busy ? "…" : "Obtener ↓"}
         </button>
@@ -67,7 +67,7 @@ export default function JobInput({ value, onChange }: Props) {
         aria-label="Descripción de la vacante"
         placeholder="Pega aquí la oferta de empleo o extrae el texto desde su URL…"
         rows={11}
-        className="border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black resize-y"
+        className="border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black resize-y dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
       />
       {error && <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">{error}</p>}
     </div>
