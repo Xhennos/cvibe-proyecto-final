@@ -189,7 +189,7 @@ export default function PlanesClient() {
               aria-label="Planes de optimización"
               className="mt-8 grid gap-5 grid-cols-1 lg:grid-cols-3"
             >
-              <article className="flex flex-col min-h-[36rem] rounded-xl border border-[var(--pricing-border)] bg-[var(--pricing-bg)] p-8 shadow-sm motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-xl">
+              <article className="flex flex-col lg:min-h-[36rem] rounded-xl border border-[var(--pricing-border)] bg-[var(--pricing-bg)] p-8 shadow-sm motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-xl">
                 <h3 className="text-lg font-bold text-[var(--pricing-text)] md:text-xl">
                   Básico
                 </h3>
@@ -225,11 +225,11 @@ export default function PlanesClient() {
                   aria-label="Comprar plan Básico"
                   className="btn btn--primary mt-auto"
                 >
-                  {checkoutLoading ? "Redirigiendo…" : "Comprar ahora — acceso inmediato"}
+                  {checkoutLoading ? "Redirigiendo…" : "Comprar ahora"}
                 </button>
               </article>
 
-              <article className="relative flex flex-col min-h-[36rem] rounded-xl border-2 border-[var(--pricing-accent)] bg-[var(--pricing-bg)] p-8 shadow-lg motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out md:-translate-y-2 motion-safe:hover:-translate-y-4 motion-safe:hover:shadow-2xl">
+              <article className="relative flex flex-col lg:min-h-[36rem] rounded-xl border-2 border-[var(--pricing-accent)] bg-[var(--pricing-bg)] p-8 shadow-lg motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out md:-translate-y-2 motion-safe:hover:-translate-y-4 motion-safe:hover:shadow-2xl">
                 <span className="absolute -top-3 right-5 rounded-[10px] bg-[var(--pricing-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[var(--pricing-text)] shadow-md">
                   Recomendado
                 </span>
@@ -266,13 +266,13 @@ export default function PlanesClient() {
                   onClick={() => handlePurchase("premium")}
                   disabled={checkoutLoading}
                   aria-label="Comprar plan Premium"
-                  className="btn btn--primary mt-auto"
+                  className="btn btn--primary mt-auto shadow-md"
                 >
-                  {checkoutLoading ? "Redirigiendo…" : "Comprar ahora — acceso inmediato"}
+                  {checkoutLoading ? "Redirigiendo…" : "Comprar ahora"}
                 </button>
               </article>
 
-              <article className="flex flex-col min-h-[36rem] rounded-xl border border-[var(--pricing-border)] bg-[var(--pricing-bg)] p-8 shadow-sm motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-xl">
+              <article className="flex flex-col lg:min-h-[36rem] rounded-xl border border-[var(--pricing-border)] bg-[var(--pricing-bg)] p-8 shadow-sm motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-xl">
                 <h3 className="text-lg font-bold text-[var(--pricing-text)] md:text-xl">
                   Suscripción
                 </h3>
@@ -310,7 +310,7 @@ export default function PlanesClient() {
                 >
                   {checkoutLoading
                     ? "Redirigiendo…"
-                    : "Suscribirme — ilimitado"}
+                    : "Suscribirme"}
                 </button>
               </article>
             </div>

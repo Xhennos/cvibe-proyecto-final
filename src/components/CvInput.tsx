@@ -20,7 +20,7 @@ export default function CvInput({ value, onChange }: Props) {
         <PdfUploadButton
           onText={onChange}
           onError={setError}
-          className="min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30"
+          className="min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-30"
         />
       </div>
       <textarea

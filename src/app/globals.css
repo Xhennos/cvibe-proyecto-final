@@ -48,9 +48,9 @@ body {
     width: 100%;
     padding: 12px 20px;
     border-radius: 10px;
-    font-size: 1rem;
+    font-size: clamp(0.9375rem, 4.4vw, 1rem);
     font-weight: 700;
-    line-height: 1.25rem;
+    line-height: inherit;
     transition:
       transform 150ms ease,
       background-color 150ms ease,

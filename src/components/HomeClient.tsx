@@ -119,7 +119,10 @@ export default function HomeClient({
       });
       const data = await res.json();
       if (!res.ok) {
-        if (res.status === 402) setShowUpgrade(data.purchasable === true);
+        if (res.status === 402) {
+          setShowUpgrade(data.purchasable === true);
+          throw new Error("Agotaste tus optimizaciones gratis. Los planes desbloquean más.");
+        }
         throw new Error(data.error || "Error desconocido");
       }
       setResult(data);
@@ -227,12 +230,8 @@ export default function HomeClient({
             )}
           </button>
           {needsInput && (
-            <p className="max-w-xs text-xs leading-relaxed text-neutral-500">
-              {cvEmpty && jobEmpty
-                ? "Te falta pegar tu CV y la vacante de la oferta para activar la optimización."
-                : cvEmpty
-                  ? "Te falta pegar tu CV para activar la optimización."
-                  : "Te falta pegar la vacante de la oferta para activar la optimización."}
+            <p className="max-w-xs text-xs leading-relaxed text-neutral-600">
+              Pega tu CV y la vacante para activar la optimización.
             </p>
           )}
         </div>
@@ -265,7 +264,7 @@ export default function HomeClient({
             {showUpgrade && (
               <a
                 href="/planes"
-                className="mt-2 inline-block bg-black px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+                className="mt-2 inline-block bg-black px-5 py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
               >
                 Ver planes →
               </a>

@@ -21,12 +21,17 @@ export default function JobInput({ value, onChange }: Props) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ url: url.trim() }),
+        signal: AbortSignal.timeout(15_000),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Error al obtener la vacante");
       onChange(data.text);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error de conexión");
+      if (err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError")) {
+        setError("No se pudo obtener la vacante. Reintenta en unos segundos.");
+      } else {
+        setError(err instanceof Error ? err.message : "Error de conexión");
+      }
     } finally {
       setBusy(false);
     }
@@ -45,13 +50,13 @@ export default function JobInput({ value, onChange }: Props) {
           onKeyDown={(e) => e.key === "Enter" && handleFetch()}
           aria-label="URL de la oferta"
           placeholder="https://… URL de la oferta"
-          className="min-w-0 flex-1 border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black"
+          className="min-h-11 min-w-0 flex-1 border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black"
         />
         <button
           type="button"
           onClick={handleFetch}
           disabled={busy || !url.trim()}
-          className="shrink-0 min-h-11 border border-black px-3 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30"
+          className="shrink-0 min-h-11 border border-black px-3 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-30"
         >
           {busy ? "…" : "Obtener ↓"}
         </button>
