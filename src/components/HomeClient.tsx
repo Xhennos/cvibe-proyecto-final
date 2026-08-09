@@ -105,7 +105,7 @@ export default function HomeClient({
       .catch(() => {});
   }
 
-  async function handleOptimize() {
+  async function handleOptimize(cv: string = cvText, job: string = jobText) {
     setLoading(true);
     setError(null);
     setShowUpgrade(false);
@@ -114,7 +114,7 @@ export default function HomeClient({
       const res = await fetch("/api/optimize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_cv_text: cvText, job_description_text: jobText }),
+        body: JSON.stringify({ user_cv_text: cv, job_description_text: job }),
         signal: AbortSignal.timeout(90_000),
       });
       const data = await res.json();
@@ -157,6 +157,49 @@ export default function HomeClient({
   const coverLetterUnlocked = result ? result.cover_letter_available : false;
   const showPricing = usage?.purchasable && !usage.subscribed;
 
+  const SAMPLE_CV = [
+    "ANA GÓMEZ",
+    "Desarrolladora de software · Panamá, Panamá",
+    "ana.gomez@example.com · +507 6000 0000",
+    "",
+    "Experiencia",
+    "Desarrolladora Frontend — TechCorp Panamá (2022–presente)",
+    "- Desarrollo de interfaces con React y TypeScript para apps web.",
+    "- Coordiné el rediseño de 3 módulos que usaban 40.000 usuarios.",
+    "- Integración de APIs REST con Node.js.",
+    "Desarrolladora Junior — Startup Local (2020–2022)",
+    "- Mantenimiento de sitios en HTML, CSS y JavaScript.",
+    "- Colaboré en migraciones de bases de datos.",
+    "",
+    "Educación",
+    "Ingeniería en Sistemas — Universidad de Panamá (2016–2020)",
+    "",
+    "Habilidades",
+    "JavaScript, TypeScript, React, Node.js, Git, SQL básico",
+  ].join("\n");
+
+  const SAMPLE_JOB = [
+    "DESARROLLADOR/A FRONTEND",
+    "Empresa líder en tecnología · Ciudad de Panamá · Tiempo completo",
+    "Buscamos un(a) Desarrollador(a) Frontend con experiencia en React y TypeScript para",
+    "construir experiencias web de alto rendimiento. Trabajarás con equipos ágiles, APIs",
+    "REST y sistemas de diseño.",
+    "",
+    "Requisitos:",
+    "- 3+ años con React y TypeScript.",
+    "- Experiencia con Node.js y consumo de APIs REST.",
+    "- Conocimientos de Git y trabajo en equipo ágil (Scrum).",
+    "- Inglés intermedio (deseable).",
+    "",
+    "Beneficios: seguro de salud, modalidad híbrida y crecimiento profesional.",
+  ].join("\n");
+
+  function useExample() {
+    setCvText(SAMPLE_CV);
+    setJobText(SAMPLE_JOB);
+    handleOptimize(SAMPLE_CV, SAMPLE_JOB);
+  }
+
   function remainingText(): string {
     if (!usage) return "";
     if (usage.subscribed) return "Ilimitado (suscripción activa)";
@@ -188,12 +231,17 @@ export default function HomeClient({
       </div>
 
       <header className="grid grid-cols-12 gap-6 py-16 md:py-24">
-        <h1 className="col-span-12 md:col-span-8 text-5xl md:text-7xl font-bold leading-[0.95] tracking-tighter text-balance">
-          Optimiza tu CV para el <span className="text-[#e30613]">filtro ATS</span>.
+        <p className="col-span-12 text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+          Sabías que…
+        </p>
+        <h1 className="col-span-12 md:col-span-8 text-4xl md:text-7xl font-bold leading-[0.95] tracking-tighter text-balance">
+          Las empresas usan filtros ATS para descartar candidatos antes de que un
+          humano los lea.
         </h1>
         <p className="col-span-12 md:col-span-3 md:col-start-10 self-end text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
-          La IA adapta tu currículum con las palabras clave exactas de la vacante
-          y te muestra cada cambio. Sin inventar experiencia.
+          ATS CV Optimizer reescribe tu CV con las palabras clave exactas de la
+          vacante, te explica cada cambio y te da tu score de afinidad. En 30
+          segundos, gratis y sin cuenta.
         </p>
       </header>
 
@@ -205,7 +253,7 @@ export default function HomeClient({
       <div className="flex flex-wrap items-center gap-6 border-t border-black pt-8 dark:border-[#333]">
         <div className="flex flex-col items-start gap-2">
           <button
-            onClick={handleOptimize}
+            onClick={() => handleOptimize()}
             disabled={!canSubmit}
             className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 enabled:active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
           >
@@ -233,6 +281,13 @@ export default function HomeClient({
               Pega tu CV y la vacante para activar la optimización.
             </p>
           )}
+          <button
+            type="button"
+            onClick={useExample}
+            className="min-h-11 text-left text-[11px] font-semibold uppercase tracking-widest text-[#e30613] hover:underline focus-visible:underline"
+          >
+            ¿Sin CV a mano? Pruébalo con un ejemplo →
+          </button>
         </div>
         {usage && (
           <div className="flex flex-wrap items-center gap-3">
@@ -412,6 +467,16 @@ export default function HomeClient({
               Optimizado, Postulado, Entrevista y Rechazado.
             </p>
           </Link>
+          <Link
+            href="/guia"
+            className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
+          >
+            <h2 className="text-xl font-bold tracking-tight">Guías ATS →</h2>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600 group-hover:text-neutral-300 dark:text-neutral-400 dark:group-hover:text-[#0a0a0a]">
+              Cómo funcionan los filtros ATS, errores que descartan tu CV y las palabras
+              clave que buscan los reclutadores en Panamá.
+            </p>
+          </Link>
         </div>
       </section>
 
@@ -450,6 +515,9 @@ export default function HomeClient({
 
       <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between dark:border-[#333]">
         <span>ATS CV Optimizer</span>
+        <Link href="/guia" className="hover:text-[#e30613] focus-visible:underline">
+          Guías ATS
+        </Link>
         <span className="text-neutral-500 dark:text-neutral-400">Hecho con IA · Sin datos personales almacenados</span>
       </footer>
     </main>

@@ -1,4 +1,5 @@
 import type { Oferta } from "@/lib/ofertas";
+import type { Guia } from "@/lib/guia";
 
 const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -107,4 +108,40 @@ export function jobPostingJsonLd(o: Oferta) {
   if (o.requisitos.length > 0) json.skills = o.requisitos.join(", ");
   if (o.url) json.directApply = o.url;
   return json;
+}
+
+export function articleJsonLd(g: Guia) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.titulo,
+    description: g.descripcion,
+    url: `${SITE_URL}/guia/${g.slug}`,
+    datePublished: g.fecha,
+    dateModified: g.updated,
+    inLanguage: "es",
+    author: {
+      "@type": "Organization",
+      name: "ATS CV Optimizer",
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "ATS CV Optimizer",
+      url: SITE_URL,
+    },
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((i, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: i.name,
+      item: i.url,
+    })),
+  };
 }
