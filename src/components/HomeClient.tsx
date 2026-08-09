@@ -166,7 +166,7 @@ export default function HomeClient({
   }
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 pb-24">
+    <main aria-busy={loading} className="mx-auto w-full max-w-6xl px-6 pb-24">
       <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest">
         <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
@@ -207,7 +207,6 @@ export default function HomeClient({
           <button
             onClick={handleOptimize}
             disabled={!canSubmit}
-            aria-busy={loading}
             className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 enabled:active:translate-y-px"
           >
             {loading ? (
@@ -246,15 +245,25 @@ export default function HomeClient({
                     : "Plan activo · PDF desbloqueado"}
               </span>
             )}
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-600">
               {remainingText()}
             </span>
           </div>
         )}
         {flash && (
-          <span role="status" aria-live="polite" className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-            {flash}
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span role="status" aria-live="polite" className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+              {flash}
+            </span>
+            {flash === "Pago cancelado." && (
+              <a
+                href="/planes"
+                className="inline-block bg-black px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
+              >
+                Reintentar compra →
+              </a>
+            )}
+          </div>
         )}
         {error && (
           <div className="flex flex-col items-start gap-2">
