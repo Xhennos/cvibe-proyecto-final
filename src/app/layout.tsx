@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { getSiteUrl } from "@/lib/site";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
@@ -66,6 +67,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         {children}
         <ThemeToggle />
+        <Analytics />
       </body>
     </html>
   );
