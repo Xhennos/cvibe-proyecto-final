@@ -59,7 +59,7 @@ export default async function OfertaPage({
           __html: JSON.stringify(jobPostingJsonLd(oferta)),
         }}
       />
-      <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
+      <div className="sticky top-0 z-40 flex flex-wrap items-baseline justify-between gap-6 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
         <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>

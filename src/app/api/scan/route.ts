@@ -1,0 +1,136 @@
+import { NextRequest } from "next/server";
+import { scanCv } from "@/lib/gemini";
+import { checkRateLimit } from "@/lib/rateLimit";
+import { ScanRequest } from "@/lib/types";
+import { checkUsage, cookieHeader, getUsageState, incrementToken } from "@/lib/usage";
+import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed } from "@/lib/creditsDb";
+
+const MAX_LEN = 15_000;
+
+function normalizeText(t: unknown): string {
+  if (typeof t !== "string") return "";
+  return t
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+    .slice(0, MAX_LEN);
+}
+
+function getIp(req: NextRequest): string {
+  return (
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip") ||
+    "unknown"
+  );
+}
+
+export async function POST(request: NextRequest) {
+  const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
+  const usageCheck = checkUsage(usage);
+
+  const subscribed = await isSubscribed(usage.uid);
+  const usingFree = usageCheck.allowed && !subscribed;
+  let usingPaid = false;
+
+  if (!usingFree && !subscribed) {
+    const paidCredits = await getCredits(usage.uid);
+    if (paidCredits > 0) {
+      const consumed = await consumeCredit(usage.uid);
+      if (consumed) usingPaid = true;
+    }
+  }
+
+  if (!usingFree && !usingPaid && !subscribed) {
+    return Response.json(
+      {
+        error: "Has agotado tus escaneos gratuitos.",
+        remaining: 0,
+        purchasable: Boolean(process.env.STRIPE_SECRET_KEY),
+      },
+      {
+        status: 402,
+        headers: { "Set-Cookie": cookieHeader(usage.token) },
+      }
+    );
+  }
+
+  const rlKey = usingFree
+    ? getIp(request)
+    : subscribed
+      ? `sub:${usage.uid}`
+      : null;
+  if (rlKey) {
+    const rlMax = subscribed ? 60 : 10;
+    const { allowed, retryAfterSec } = checkRateLimit(rlKey, rlMax);
+    if (!allowed) {
+      return Response.json(
+        { error: "Límite de solicitudes alcanzado. Intenta más tarde." },
+        { status: 429, headers: { "Retry-After": String(retryAfterSec ?? 3600) } }
+      );
+    }
+  }
+
+  let body: ScanRequest;
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ error: "Body JSON inválido" }, { status: 400 });
+  }
+
+  const cvText = normalizeText(body.user_cv_text);
+
+  if (!cvText) {
+    return Response.json(
+      { error: "Se requiere user_cv_text no vacío" },
+      { status: 400 }
+    );
+  }
+
+  try {
+    const result = await scanCv(cvText);
+    let nextRemaining: number;
+    const headers: Record<string, string> = {};
+
+    if (subscribed) {
+      nextRemaining = -1;
+      headers["Set-Cookie"] = cookieHeader(usage.token);
+    } else if (usingFree) {
+      const nextToken = incrementToken(usage);
+      headers["Set-Cookie"] = cookieHeader(nextToken);
+      nextRemaining = usageCheck.remaining - 1;
+    } else {
+      const paidCredits = await getCredits(usage.uid);
+      nextRemaining = paidCredits;
+      headers["Set-Cookie"] = cookieHeader(usage.token);
+    }
+
+    const purchased = await hasPurchased(usage.uid);
+    const premium = await hasPremium(usage.uid);
+    const pdfAllowed = nextRemaining > 0 || purchased || subscribed;
+    const coverLetterAvailable = premium || subscribed;
+
+    console.log(`[scan] score=${result.ats_score} changelog=${result.changelog.length} remaining=${nextRemaining} paid=${usingPaid} sub=${subscribed} pdf=${pdfAllowed} cl=${coverLetterAvailable}`);
+    const response = Response.json({
+      ...result,
+      remaining: nextRemaining,
+      pdf_allowed: pdfAllowed,
+      cover_letter_available: coverLetterAvailable,
+    });
+    for (const [k, v] of Object.entries(headers)) response.headers.set(k, v);
+    return response;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error("[scan] error:", msg);
+    const saturated = /UNAVAILABLE|429|503|saturad/i.test(msg);
+    const retryAfter = saturated ? 30 : 60;
+    return Response.json(
+      {
+        error: saturated
+          ? "La IA está saturada temporalmente (alta demanda en Google). Reintenta en unos segundos."
+          : "Error al procesar el análisis. Intenta de nuevo.",
+      },
+      { status: saturated ? 503 : 502, headers: { "Retry-After": String(retryAfter) } }
+    );
+  }
+}

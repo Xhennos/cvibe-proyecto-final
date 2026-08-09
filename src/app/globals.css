@@ -47,6 +47,14 @@ body {
   color: #fff;
 }
 
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 @keyframes score-in {
   from {
     opacity: 0;

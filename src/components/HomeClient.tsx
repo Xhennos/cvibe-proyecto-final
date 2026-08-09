@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AtsResponse } from "@/lib/types";
+import { AtsResponse, ScanResponse } from "@/lib/types";
 import { FREE_LIMIT } from "@/lib/usage";
 import { CREDITS_PER_PURCHASE } from "@/lib/credits";
 import AtsScore from "@/components/AtsScore";
@@ -12,6 +12,7 @@ import PdfButton from "@/components/PdfButton";
 import CoverLetterButton from "@/components/CoverLetterButton";
 import CvInput from "@/components/CvInput";
 import JobInput from "@/components/JobInput";
+import ScanResult from "@/components/ScanResult";
 import Link from "next/link";
 
 type UsageData = {
@@ -22,6 +23,8 @@ type UsageData = {
   cover_letter_unlocked: boolean;
   purchasable: boolean;
 };
+
+type Mode = "optimize" | "scan";
 
 export default function HomeClient({
   initialJobText,
@@ -36,7 +39,9 @@ export default function HomeClient({
 }) {
   const [cvText, setCvText] = useState("");
   const [jobText, setJobText] = useState(initialJobText);
+  const [mode, setMode] = useState<Mode>("optimize");
   const [result, setResult] = useState<(AtsResponse & { remaining?: number; pdf_allowed?: boolean; cover_letter_available?: boolean }) | null>(null);
+  const [scanResult, setScanResult] = useState<(ScanResponse & { remaining?: number }) | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showUpgrade, setShowUpgrade] = useState(false);
@@ -110,6 +115,7 @@ export default function HomeClient({
     setError(null);
     setShowUpgrade(false);
     setResult(null);
+    setScanResult(null);
     try {
       const res = await fetch("/api/optimize", {
         method: "POST",
@@ -149,10 +155,58 @@ export default function HomeClient({
     }
   }
 
-  const canSubmit = cvText.trim().length > 0 && jobText.trim().length > 0 && !loading;
+  async function handleScan(cv: string = cvText) {
+    if (!cv.trim()) {
+      setError("Pega tu CV para activar el análisis.");
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    setShowUpgrade(false);
+    setResult(null);
+    setScanResult(null);
+    try {
+      const res = await fetch("/api/scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_cv_text: cv }),
+        signal: AbortSignal.timeout(90_000),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        if (res.status === 402) {
+          setShowUpgrade(data.purchasable === true);
+          throw new Error("Agotaste tus análisis gratis. Los planes desbloquean más.");
+        }
+        throw new Error(data.error || "Error desconocido");
+      }
+      setScanResult(data);
+      refreshUsage();
+    } catch (err) {
+      if (err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError")) {
+        setError("El análisis tardó demasiado. Reintenta en unos segundos.");
+      } else {
+        setError(err instanceof Error ? err.message : "Error de conexión");
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function switchMode(next: Mode) {
+    if (next === mode) return;
+    setMode(next);
+    setResult(null);
+    setScanResult(null);
+    setError(null);
+  }
+
+  const canSubmit = mode === "scan"
+    ? cvText.trim().length > 0 && !loading
+    : cvText.trim().length > 0 && jobText.trim().length > 0 && !loading;
   const cvEmpty = cvText.trim().length === 0;
   const jobEmpty = jobText.trim().length === 0;
-  const needsInput = cvEmpty || jobEmpty;
+  const needsInput = mode === "scan" ? cvEmpty : cvEmpty || jobEmpty;
   const pdfLocked = result ? !result.pdf_allowed : false;
   const coverLetterUnlocked = result ? result.cover_letter_available : false;
   const showPricing = usage?.purchasable && !usage.subscribed;
@@ -196,21 +250,27 @@ export default function HomeClient({
 
   function useExample() {
     setCvText(SAMPLE_CV);
-    setJobText(SAMPLE_JOB);
-    handleOptimize(SAMPLE_CV, SAMPLE_JOB);
+    if (mode === "scan") {
+      setJobText("");
+      handleScan(SAMPLE_CV);
+    } else {
+      setJobText(SAMPLE_JOB);
+      handleOptimize(SAMPLE_CV, SAMPLE_JOB);
+    }
   }
 
   function remainingText(): string {
     if (!usage) return "";
+    const noun = mode === "scan" ? "análisis" : "optimizaciones";
     if (usage.subscribed) return "Ilimitado (suscripción activa)";
-    if (usage.remaining === 0) return "Sin optimizaciones restantes";
-    if (usage.paidCredits > 0) return `${usage.remaining} optimizaciones restantes`;
+    if (usage.remaining === 0) return `Sin ${noun} restantes`;
+    if (usage.paidCredits > 0) return `${usage.remaining} ${noun} restantes`;
     return `${usage.remaining} de ${FREE_LIMIT} gratis restantes`;
   }
 
   return (
     <main aria-busy={loading} className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
+      <div className="sticky top-0 z-40 flex flex-wrap items-baseline justify-between gap-6 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
         <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
@@ -246,14 +306,32 @@ export default function HomeClient({
       </header>
 
       <div className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12 dark:border-[#333]">
-        <CvInput value={cvText} onChange={setCvText} />
-        <JobInput value={jobText} onChange={setJobText} />
+        <div className="col-span-12 flex flex-wrap gap-6">
+          <button
+            type="button"
+            onClick={() => switchMode("optimize")}
+            aria-pressed={mode === "optimize"}
+            className="min-h-11 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:text-[#e30613] focus-visible:underline [aria-pressed='true']:text-[#e30613] [aria-pressed='true']:underline [aria-pressed='true']:decoration-2"
+          >
+            Optimizar con vacante
+          </button>
+          <button
+            type="button"
+            onClick={() => switchMode("scan")}
+            aria-pressed={mode === "scan"}
+            className="min-h-11 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:text-[#e30613] focus-visible:underline [aria-pressed='true']:text-[#e30613] [aria-pressed='true']:underline [aria-pressed='true']:decoration-2"
+          >
+            Solo mi CV
+          </button>
+        </div>
+        <CvInput value={cvText} onChange={setCvText} wide={mode === "scan"} />
+        {mode === "optimize" && <JobInput value={jobText} onChange={setJobText} />}
       </div>
 
       <div className="flex flex-wrap items-center gap-6 border-t border-black pt-8 dark:border-[#333]">
         <div className="flex flex-col items-start gap-2">
           <button
-            onClick={() => handleOptimize()}
+            onClick={() => (mode === "scan" ? handleScan() : handleOptimize())}
             disabled={!canSubmit}
             className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 enabled:active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
           >
@@ -272,13 +350,17 @@ export default function HomeClient({
                 </svg>
                 Procesando…
               </span>
+            ) : mode === "scan" ? (
+              "Analizar mi CV →"
             ) : (
               "Optimizar CV →"
             )}
           </button>
           {needsInput && (
             <p className="max-w-xs text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-              Pega tu CV y la vacante para activar la optimización.
+              {mode === "scan"
+                ? "Pega tu CV para activar el análisis de compatibilidad ATS."
+                : "Pega tu CV y la vacante para activar la optimización."}
             </p>
           )}
           <button
@@ -337,7 +419,16 @@ export default function HomeClient({
         )}
       </div>
 
-      {result && (
+      {mode === "scan" && scanResult && (
+        <div ref={resultRef} tabIndex={-1} className="mt-24 space-y-20">
+          <span className="sr-only" role="status" aria-live="polite">
+            El análisis de tu CV está listo
+          </span>
+          <ScanResult result={scanResult} />
+        </div>
+      )}
+
+      {mode === "optimize" && result && (
         <div ref={resultRef} tabIndex={-1} className="mt-24 space-y-20">
           <span className="sr-only" role="status" aria-live="polite">
             Tu CV optimizado está listo

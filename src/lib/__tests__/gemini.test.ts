@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { validate, normalize } from "../gemini";
-import { AtsResponse } from "../types";
+import { normalize, normalizeScan, validate, validateScan } from "../gemini";
+import { AtsResponse, ScanResponse } from "../types";
 
 const validResponse: AtsResponse = {
   ats_affinity_score: 65,
@@ -82,5 +82,90 @@ describe("normalize", () => {
       technical_skill_gaps: [42, null] as unknown as string[],
     });
     expect(n.technical_skill_gaps).toEqual(["42", ""]);
+  });
+});
+
+const validScan: ScanResponse = {
+  ats_score: 72,
+  structure_issues: ["Falta sección de Habilidades."],
+  parse_warnings: ["Evita columnas: el parser lee de arriba a abajo."],
+  keyword_suggestions: ["TypeScript", "APIs REST"],
+  strengths: ["Fechas visibles en toda la experiencia."],
+  changelog: [
+    {
+      original_phrase: "Trabajé con bases de datos SQL.",
+      optimized_phrase: "Gestioné bases de datos PostgreSQL.",
+      reason: "PostgreSQL es más específico y ATS-friendly.",
+    },
+  ],
+  scan_summary: "Tu CV es legible para la mayoría de ATS con buena estructura.",
+};
+
+describe("validateScan", () => {
+  it("accepts a fully valid scan response", () => {
+    expect(validateScan(validScan)).toBe(true);
+  });
+
+  it("rejects null and non-objects", () => {
+    expect(validateScan(null)).toBe(false);
+    expect(validateScan("texto")).toBe(false);
+    expect(validateScan(42)).toBe(false);
+    expect(validateScan([])).toBe(false);
+  });
+
+  it("rejects missing required fields", () => {
+    expect(validateScan({ ...validScan, ats_score: "88" })).toBe(false);
+    expect(validateScan({ ...validScan, structure_issues: null })).toBe(false);
+    expect(validateScan({ ...validScan, parse_warnings: {} })).toBe(false);
+    expect(validateScan({ ...validScan, keyword_suggestions: null })).toBe(false);
+    expect(validateScan({ ...validScan, strengths: null })).toBe(false);
+    expect(validateScan({ ...validScan, changelog: {} })).toBe(false);
+    expect(validateScan({ ...validScan, scan_summary: undefined })).toBe(false);
+  });
+});
+
+describe("normalizeScan", () => {
+  it("clamps score to 0-100 and rounds", () => {
+    expect(normalizeScan({ ...validScan, ats_score: 150 }).ats_score).toBe(100);
+    expect(normalizeScan({ ...validScan, ats_score: -5 }).ats_score).toBe(0);
+    expect(normalizeScan({ ...validScan, ats_score: 42.6 }).ats_score).toBe(43);
+  });
+
+  it("caps changelog at 5 entries and lists to sane lengths", () => {
+    const many = Array.from({ length: 8 }, () => validScan.changelog[0]);
+    const n = normalizeScan({
+      ...validScan,
+      changelog: many,
+      structure_issues: Array.from({ length: 8 }, (_, i) => `issue ${i}`),
+      keyword_suggestions: Array.from({ length: 12 }, (_, i) => `kw ${i}`),
+    });
+    expect(n.changelog).toHaveLength(5);
+    expect(n.structure_issues).toHaveLength(5);
+    expect(n.keyword_suggestions).toHaveLength(8);
+  });
+
+  it("guarantees list fields are arrays when normalized from malformed input", () => {
+    const n = normalizeScan({
+      ...validScan,
+      structure_issues: null as unknown as string[],
+      parse_warnings: null as unknown as string[],
+      keyword_suggestions: null as unknown as string[],
+      strengths: null as unknown as string[],
+      changelog: null as unknown as ScanResponse["changelog"],
+    });
+    expect(Array.isArray(n.structure_issues)).toBe(true);
+    expect(n.structure_issues).toEqual([]);
+    expect(n.parse_warnings).toEqual([]);
+    expect(n.keyword_suggestions).toEqual([]);
+    expect(n.strengths).toEqual([]);
+    expect(n.changelog).toEqual([]);
+  });
+
+  it("coerces non-string values to strings", () => {
+    const n = normalizeScan({
+      ...validScan,
+      keyword_suggestions: [42, null] as unknown as string[],
+    });
+    expect(n.keyword_suggestions).toEqual(["42", ""]);
   });
 });

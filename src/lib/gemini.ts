@@ -1,5 +1,11 @@
-import { AtsResponse } from "./types";
-import { SYSTEM_PROMPT, buildUserPrompt, REPAIR_PROMPT } from "./prompt";
+import { AtsResponse, ScanResponse } from "./types";
+import {
+  SYSTEM_PROMPT,
+  buildUserPrompt,
+  REPAIR_PROMPT,
+  SCAN_SYSTEM_PROMPT,
+  buildScanUserPrompt,
+} from "./prompt";
 
 const API_KEY = process.env.GEMINI_API_KEY;
 
@@ -124,6 +130,62 @@ export function normalize(v: AtsResponse): AtsResponse {
       })),
     },
   };
+}
+
+export function validateScan(v: unknown): v is ScanResponse {
+  if (!v || typeof v !== "object") return false;
+  const o = v as Record<string, unknown>;
+  return (
+    typeof o.ats_score === "number" &&
+    Array.isArray(o.structure_issues) &&
+    Array.isArray(o.parse_warnings) &&
+    Array.isArray(o.keyword_suggestions) &&
+    Array.isArray(o.strengths) &&
+    Array.isArray(o.changelog) &&
+    typeof o.scan_summary === "string"
+  );
+}
+
+export function normalizeScan(v: ScanResponse): ScanResponse {
+  const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
+  const str = (x: unknown) => (typeof x === "string" ? x : String(x ?? ""));
+  return {
+    ats_score: clamp(v.ats_score),
+    structure_issues: (v.structure_issues ?? []).slice(0, 5).map(str),
+    parse_warnings: (v.parse_warnings ?? []).slice(0, 3).map(str),
+    keyword_suggestions: (v.keyword_suggestions ?? []).slice(0, 8).map(str),
+    strengths: (v.strengths ?? []).slice(0, 5).map(str),
+    changelog: (v.changelog ?? []).slice(0, 5).map((c) => ({
+      original_phrase: str(c?.original_phrase),
+      optimized_phrase: str(c?.optimized_phrase),
+      reason: str(c?.reason),
+    })),
+    scan_summary: str(v.scan_summary),
+  };
+}
+
+function tryParseScan(text: string): ScanResponse | null {
+  const cleaned = text.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+  try {
+    const parsed = JSON.parse(cleaned);
+    return validateScan(parsed) ? normalizeScan(parsed) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function scanCv(cvText: string): Promise<ScanResponse> {
+  const first = tryParseScan(
+    await callGemini(SCAN_SYSTEM_PROMPT, buildScanUserPrompt(cvText))
+  );
+  if (first) return first;
+
+  const repaired = tryParseScan(
+    await callGemini(SCAN_SYSTEM_PROMPT, REPAIR_PROMPT("La respuesta anterior fue inválida. Repite el análisis y devuelve solo JSON válido."))
+  );
+  if (repaired) return repaired;
+
+  throw new Error("La IA no devolvió un JSON válido tras reintento");
 }
 
 export async function optimizeCv(cvText: string, jobText: string): Promise<AtsResponse> {

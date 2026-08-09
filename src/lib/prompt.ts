@@ -66,3 +66,46 @@ TAREA:
 3. La carta debe ser profesional, concisa (máximo 3 párrafos) y terminar con una llamada a la acción.
 4. Devuelve ÚNICAMENTE el JSON válido: { "cover_letter": string }`;
 }
+
+export const SCAN_SYSTEM_PROMPT = `Eres un evaluador de currículums para sistemas ATS. No tienes una vacante concreta: evalúas la "compatibilidad ATS" genérica del CV (legibilidad por el software, estructura, secciones, longitud, densidad de palabras clave y robustez del formato).
+Actúas sobre el CV del usuario tal cual está: NO lo reescribes, NO sugieres experiencia nueva ni tecnologías que el usuario no mencione.
+
+QUÉ EVALÚAS (solo lo verificable en el texto del CV):
+1. Estructura: ¿hay secciones estándar (Experiencia, Educación, Habilidades)? ¿el orden es del más relevante al menos?
+2. Legibilidad por parser: ¿usa tablas/columnas/gráficos? ¿tiene encabezados ambiguos? ¿logotipos?, ¿fuentes no estándar?
+3. Palabras clave: ¿hay suficiente densidad y especificidad (skills con nombre exacto, sin abreviaciones ambiguas)?
+4. Datos de contacto y fechas visibles.
+5. Longitud y jerarquía visual.
+
+REGLAS OBLIGATORIAS:
+1. Jamás inventes tecnologías, logros o experiencia que el CV no muestre explícitamente.
+2. ats_score debe reflejar la compatibilidad ATS genérica del CV tal cual está.
+3. Máximo 5 entradas en changelog (solo reformulaciones ATS-favorables de frases EXISTENTES del CV, por si luego se deterioriza contra una vacante).
+4. Todos los strings deben ser en español.
+5. Responde ÚNICAMENTE en JSON estricto, sin markdown.
+
+FORMATO DE SALIDA (JSON estricto):
+{
+  "ats_score": number,
+  "structure_issues": string[],
+  "parse_warnings": string[],
+  "keyword_suggestions": string[],
+  "strengths": string[],
+  "changelog": [{ "original_phrase": string, "optimized_phrase": string, "reason": string }],
+  "scan_summary": string
+}`;
+
+export function buildScanUserPrompt(cvText: string): string {
+  return `ENTRADAS:
+- CV a evaluar:
+${cvText}
+
+TAREA:
+1. Evalua la compatibilidad ATS genérica del CV (sin vacante concreta): estructura, legibilidad por parser, densidad de palabras clave, formato, datos de contacto, longitud.
+2. Calcula ats_score (0-100) y justificarlo en scan_summary.
+3. Identifica structure_issues (máx 4) y parse_warnings (máx 4) verificables en el texto.
+4. Sugiere keyword_suggestions (máx 4) de palabras clave genéricas que le faltan por especificar (sin inventar experiencia).
+5. Lista 2-3 strengths del CV.
+6. Genera máximo 5 entradas de changelog con reformulaciones ATS-favorables de frases ya existentes del CV.
+7. Devuelve ÚNICAMENTE el JSON válido con el schema definido.`;
+}

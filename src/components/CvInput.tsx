@@ -6,13 +6,14 @@ import PdfUploadButton from "@/components/PdfUploadButton";
 interface Props {
   value: string;
   onChange: (v: string) => void;
+  wide?: boolean;
 }
 
-export default function CvInput({ value, onChange }: Props) {
+export default function CvInput({ value, onChange, wide }: Props) {
   const [error, setError] = useState<string | null>(null);
 
   return (
-    <div className="col-span-12 md:col-span-7 flex flex-col gap-3">
+    <div className={wide ? "col-span-12 flex flex-col gap-3" : "col-span-12 md:col-span-7 flex flex-col gap-3"}>
       <div className="flex items-baseline justify-between gap-4">
         <span className="text-[11px] font-semibold uppercase tracking-widest">
           01 — Tu CV

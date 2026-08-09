@@ -27,6 +27,20 @@ export interface OptimizeRequest {
   job_description_text: string;
 }
 
+export interface ScanRequest {
+  user_cv_text: string;
+}
+
+export interface ScanResponse {
+  ats_score: number;
+  structure_issues: string[];
+  parse_warnings: string[];
+  keyword_suggestions: string[];
+  strengths: string[];
+  changelog: ChangelogEntry[];
+  scan_summary: string;
+}
+
 export interface OptimizeError {
   error: string;
 }
