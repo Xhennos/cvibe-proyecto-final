@@ -258,7 +258,7 @@ export default function HomeClient({
             {flash === "Pago cancelado." && (
               <a
                 href="/planes"
-                className="inline-block bg-black px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
+                className="inline-block bg-black px-5 py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
               >
                 Reintentar compra →
               </a>

@@ -99,7 +99,7 @@ export default function MatchJobs() {
                 {o.requisitos.slice(0, 5).map((r) => (
                   <span
                     key={r}
-                    className="border border-black px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide dark:border-[#333]"
+                    className="border border-black px-3 py-1 text-sm font-medium dark:border-[#333]"
                   >
                     {r}
                   </span>

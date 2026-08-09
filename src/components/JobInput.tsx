@@ -56,7 +56,7 @@ export default function JobInput({ value, onChange }: Props) {
           type="button"
           onClick={handleFetch}
           disabled={busy || !url.trim()}
-          className="shrink-0 min-h-11 border border-black px-3 py-2 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a] dark:focus-visible:ring-[#f5f5f5] dark:focus-visible:ring-offset-[#0a0a0a]"
+          className="shrink-0 min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a] dark:focus-visible:ring-[#f5f5f5] dark:focus-visible:ring-offset-[#0a0a0a]"
         >
           {busy ? "…" : "Obtener ↓"}
         </button>
@@ -66,7 +66,7 @@ export default function JobInput({ value, onChange }: Props) {
         onChange={(e) => onChange(e.target.value)}
         aria-label="Descripción de la vacante"
         placeholder="Pega aquí la oferta de empleo o extrae el texto desde su URL…"
-        rows={11}
+        rows={14}
         className="border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black resize-y dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
       />
       {error && <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">{error}</p>}

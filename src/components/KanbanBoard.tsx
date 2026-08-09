@@ -388,8 +388,8 @@ function Card({
         onDragStartCard();
       }}
       onDragEnd={onDragEndCard}
-      className={`border border-black bg-white p-3 pl-4 dark:border-[#333] dark:bg-neutral-900 ${
-        highlight ? "border-l-4 border-l-[#e30613]" : ""
+      className={`border border-black border-l-4 border-l-transparent bg-white p-3 dark:border-[#333] dark:bg-neutral-900 ${
+        highlight ? "border-l-[#e30613]" : ""
       } ${isDragging ? "opacity-30" : ""} cursor-grab active:cursor-grabbing`}
     >
       <div className="flex items-baseline justify-between gap-2">
@@ -461,13 +461,13 @@ function Card({
               value={scoreDraft}
               onChange={(e) => setScoreDraft(e.target.value.replace(/[^0-9]/g, ""))}
               placeholder={item.atsScore?.toString() ?? "0–100"}
-              className="min-h-11 w-full flex-1 border border-black bg-white px-2 pb-0.5 text-sm tabular-nums outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:focus:ring-[#f5f5f5]"
+              className="min-h-11 w-full flex-1 border border-black bg-white px-3 py-2 text-sm tabular-nums outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:focus:ring-[#f5f5f5]"
             />
             <button
               type="button"
               onClick={commitScore}
               aria-label={`Guardar score ATS optimizado de "${item.titulo}"`}
-              className="shrink-0 min-h-11 border border-black px-2 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
+              className="shrink-0 min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
             >
               Guardar
             </button>
@@ -492,7 +492,7 @@ function Card({
           onClick={() => prev && onSlide(item.id, "prev")}
           disabled={!prev}
           aria-label={`Mover "${item.titulo}" a ${prev ? STATUS_LABELS[prev] : "ninguna"}`}
-          className="min-h-11 border border-black px-2 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-20 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
+          className="min-h-11 border border-black px-3 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-20 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
         >
           ←
         </button>
@@ -501,7 +501,7 @@ function Card({
           onClick={() => next && onSlide(item.id, "next")}
           disabled={!next}
           aria-label={`Mover "${item.titulo}" a ${next ? STATUS_LABELS[next] : "ninguna"}`}
-          className="min-h-11 border border-black px-2 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-20 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
+          className="min-h-11 border border-black px-3 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-20 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
         >
           →
         </button>
@@ -512,7 +512,7 @@ function Card({
           type="button"
           onClick={() => onRemove(item.id)}
           aria-label={`Eliminar "${item.titulo}" del embudo`}
-          className="ml-auto min-h-11 border border-black px-2 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-[#e30613] hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333]"
+          className="ml-auto min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-[#e30613] hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333]"
         >
           Quitar
         </button>

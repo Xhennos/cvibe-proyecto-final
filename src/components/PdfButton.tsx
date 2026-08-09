@@ -20,7 +20,7 @@ export default function PdfButton({
       <div className="flex flex-col gap-3">
         <button
           disabled
-          className="cursor-not-allowed border-2 border-neutral-500 px-8 py-3 text-sm font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400"
+          className="cursor-not-allowed border border-neutral-500 px-8 py-3 text-sm font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400"
         >
           Descargar PDF ↓ (bloqueado)
         </button>
