@@ -78,6 +78,109 @@ export const GUIAS: Guia[] = [
     ],
   },
   {
+    slug: "mejorar-cv-con-ia",
+    titulo: "Cómo mejorar tu CV con IA (sin inventar experiencia)",
+    descripcion:
+      "La IA puede reescribir tu hoja de vida para que diga mejor lo que ya hiciste: logros, palabras clave y un perfil profesional que conecte con cada vacante. Sin inventar experiencia.",
+    keywords: [
+      "mejorar mi CV con IA",
+      "reescribir CV con IA",
+      "optimizar hoja de vida con inteligencia artificial",
+      "mejorar currículum gratis con IA",
+    ],
+    fecha: "2026-08-09",
+    updated: "2026-08-09",
+    bloques: [
+      {
+        type: "p",
+        text: "Tu CV probablemente no refleja todo lo que sabes hacer: las tareas están bien descritas pero los logros, las palabras clave y el perfil profesional se quedan cortos. La IA no inventa experiencia: reformula la que ya tienes para que cada vacante te lea mejor.",
+      },
+      { type: "h2", text: "Qué puede (y qué no puede) hacer la IA por tu CV" },
+      {
+        type: "ul",
+        items: [
+          "Puede: reformular tus bullets con mejor verbo de acción y logros cuantificables.",
+          "Puede: traducir tus tareas al lenguaje y las palabras clave de una vacante concreta.",
+          "Puede: escribir un perfil profesional que conecte tu experiencia con el puesto.",
+          "NO puede: añadirte una tecnología, un cargo o una empresa que no estén en tu CV.",
+        ],
+      },
+      { type: "h2", text: "Empieza por tu mejor material: el CV que ya tienes" },
+      {
+        type: "p",
+        text: "Para mejorar un CV con IA necesitas partir de uno real: tus puestos, fechas, logros y habilidades. Cuanto más específico sea el punto de partida, más certero será el resultado. No pegues una descarga de LinkedIn general: sube tu mejor versión o arma el borrador primero.",
+      },
+      { type: "h2", text: "Cada cambio, revisado por ti" },
+      {
+        type: "p",
+        text: "Una buena herramienta de IA no te entrega ciegamente el resultado: te muestra un changelog con qué cambió y por qué. Así revisas que nada se haya inventado y que el tono siga sonando a ti antes de enviarlo a una empresa.",
+      },
+      { type: "h2", text: "Mide antes de postularte" },
+      {
+        type: "p",
+        text: "Los filtros de selección comparan tu texto contra la vacante. Un score de afinidad te dice cuánto coincide tu CV mejorado con lo que esa empresa pide — y cuándo estás realmente listo para enviarlo.",
+      },
+      { type: "cta", title: "Mejora tu CV con IA en 30 segundos" },
+    ],
+  },
+  {
+    slug: "generador-resumen-profesional-ia",
+    titulo: "Generador de perfil profesional con IA (ejemplos por puesto)",
+    descripcion:
+      "El perfil profesional es lo primero que leen los reclutadores. Aprende a generar el tuyo con IA, con ejemplos por cargo y las palabras clave que cada puesto espera.",
+    keywords: [
+      "generador de perfil profesional",
+      "resumen profesional para CV con IA",
+      "objetivo profesional para hoja de vida",
+      "perfil profesional por puesto",
+    ],
+    fecha: "2026-08-09",
+    updated: "2026-08-09",
+    bloques: [
+      {
+        type: "p",
+        text: "El perfil profesional (o resumen) son las primeras 2-3 líneas de tu CV y las más importantes: es lo primero que un reclutador — y un filtro— lee. Una IA entrenada en cientos de CVs te ayuda a escribirlo bien: identifica tu rol, tus años de experiencia y las palabras clave de la vacante, y lo redacta en un párrafo corto.",
+      },
+      { type: "h2", text: "La fórmula de un buen perfil profesional" },
+      {
+        type: "ul",
+        items: [
+          "Cargo y sector: 'Asistente administrativo con 4 años de experiencia en…'.",
+          "Las 2-3 habilidades clave del puesto, con el nombre exacto de la oferta.",
+          "Un logro o resultado puntual que te diferencie.",
+          "2-3 líneas máximo: no es un párrafo biográfico.",
+        ],
+      },
+      { type: "h2", text: "Ejemplo para un perfil administrativo" },
+      {
+        type: "p",
+        text: "Antes: 'Persona responsable con ganas de trabajar'. Después (con IA): 'Asistente administrativa con 4 años de experiencia en gestión de agenda, facturación y atención al cliente. Reduje los tiempos de archivo un 30% al digitalizar la documentación del equipo.'",
+      },
+      { type: "h2", text: "Cómo generar el tuyo con IA" },
+      {
+        type: "ul",
+        items: [
+          "Pega tu CV y la vacante en la herramienta (no solo tu historia, también la oferta).",
+          "Pide que el resumen integre las palabras clave exactas del puesto.",
+          "Revisa el changelog: que nada diga logros que no tienes.",
+          "Ajusta el tono: el resultado debe sonar a ti, no a una plantilla.",
+        ],
+      },
+      { type: "h2", text: "Ejemplos por tipo de puesto" },
+      {
+        type: "ul",
+        items: [
+          "Tecnología: nombra tu stack exacto ('React, TypeScript, Node.js'), no 'tecnologías de desarrollo'.",
+          "Atención al cliente: número de clientes atendidos y porcentaje de satisfacción.",
+          "Ventas: resultados con cifras ('incrementé ventas un 23%' antes que 'responsable de ventas').",
+          "Sin experiencia: formación, cursos, prácticas y habilidades blandas demostrables.",
+        ],
+      },
+      { type: "p", text: "El filtro y el reclutador quieren lo mismo: ver rápido si encajas. Un perfil corto, con las palabras de la oferta y un logro concreto, responde esa pregunta en 3 líneas." },
+      { type: "cta", title: "Genera tu perfil profesional con IA" },
+    ],
+  },
+  {
     slug: "que-es-un-ats",
     titulo: "Qué es un ATS y cómo decide si te leen o te descartan",
     descripcion:
