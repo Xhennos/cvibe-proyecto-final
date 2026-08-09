@@ -70,11 +70,11 @@ body {
     font-weight: 700;
     line-height: inherit;
     transition:
-      transform 150ms ease,
-      background-color 150ms ease,
-      color 150ms ease,
-      border-color 150ms ease,
-      box-shadow 150ms ease;
+      transform 200ms ease,
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
   }
 
   .btn:focus-visible {
@@ -99,8 +99,9 @@ body {
   }
 
   .btn--primary:hover:not(:disabled) {
-    background: var(--foreground);
-    transform: scale(1.03);
+    background: var(--accent);
+    box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.35);
+    transform: scale(1.04) translateY(-1px);
   }
 
   .btn--outline {
@@ -110,9 +111,11 @@ body {
   }
 
   .btn--outline:hover:not(:disabled) {
-    background: var(--pricing-cta);
-    color: #fff;
-    transform: scale(1.03);
+    background: var(--pricing-bg);
+    border-color: var(--pricing-accent);
+    color: var(--pricing-cta);
+    box-shadow: 0 12px 24px -8px rgb(0 0 0 / 0.25);
+    transform: scale(1.04) translateY(-1px);
   }
 
   @media (prefers-reduced-motion: reduce) {

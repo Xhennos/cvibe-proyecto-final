@@ -229,7 +229,7 @@ export default function PlanesClient() {
                 </button>
               </article>
 
-              <article className="relative flex flex-col lg:min-h-[36rem] rounded-xl border-2 border-[var(--pricing-accent)] bg-[var(--pricing-bg)] p-8 shadow-lg motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out md:-translate-y-2 motion-safe:hover:-translate-y-4 motion-safe:hover:shadow-2xl">
+              <article className="relative flex flex-col lg:min-h-[36rem] rounded-xl border-2 border-[var(--pricing-accent)] bg-[var(--pricing-bg)] p-8 shadow-lg motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-2xl">
                 <span className="absolute -top-3 right-5 rounded-[10px] bg-[var(--pricing-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-md">
                   Recomendado
                 </span>
@@ -306,7 +306,7 @@ export default function PlanesClient() {
                   onClick={() => handlePurchase("subscription")}
                   disabled={checkoutLoading}
                   aria-label="Suscribirse al plan Suscripción"
-                  className="btn btn--primary mt-auto"
+                  className="btn btn--outline mt-auto"
                 >
                   {checkoutLoading
                     ? "Redirigiendo…"
