@@ -16,6 +16,68 @@ export type Guia = {
 
 export const GUIAS: Guia[] = [
   {
+    slug: "como-adaptar-cv-a-cada-oferta",
+    titulo: "Cómo adaptar tu CV a cada oferta de empleo (guía 2026)",
+    descripcion:
+      "Enviar el mismo CV a todas las vacantes es el error que más postulaciones descarta. Aprende a adaptar tu currículum a cada oferta en 5 pasos: palabras clave, perfil, experiencia y formato.",
+    keywords: [
+      "adaptar CV a la oferta",
+      "CV personalizado por vacante",
+      "cómo adaptar mi hoja de vida",
+      "currículum para cada puesto",
+      "CV por oferta de trabajo",
+    ],
+    fecha: "2026-08-09",
+    updated: "2026-08-09",
+    bloques: [
+      {
+        type: "p",
+        text: "Si estás enviando el mismo PDF a todas las ofertas, estás dejando que la suerte decida. Cada vacante pide un perfil distinto, y un currículum único no puede parecerse a todos a la vez. Adaptar tu CV a cada oferta es la estrategia que más entrevistas da — y hoy se hace en minutos con IA.",
+      },
+      { type: "h2", text: "Por qué el mismo CV no sirve para todo" },
+      {
+        type: "p",
+        text: "Una empresa que busca un Desarrollador Frontend quiere ver React y TypeScript en tu CV; otra que busca un Analista Financiero quiere SAP o Excel avanzado. Si tu CV es genérico, ninguna postulación logra el 100%. Además, muchas empresas usan filtros que comparan tu texto contra la oferta: el CV genérico no contiene las palabras que esa publicación exige.",
+      },
+      { type: "h2", text: "Paso 1 — Lee la oferta y extrae sus palabras clave" },
+      {
+        type: "p",
+        text: "Antes de tocar tu CV, subraya de la oferta: el título del puesto, las herramientas y tecnologías, las 3-5 habilidades más repetidas y cualquier requisito con 'deseable' o 'imprescindible'. Esas son las palabras que debe tener tu versión.",
+      },
+      { type: "h2", text: "Paso 2 — Ajusta tu perfil profesional a ese puesto" },
+      {
+        type: "p",
+        text: "Las primeras dos líneas de tu CV tienen que hablar del puesto al que te postulas, no de tu vida laboral completa. Formula un resumen de 2-3 líneas que conecte lo que hiciste con lo que esa empresa pide: cargo, sector, años y las habilidades clave de la oferta.",
+      },
+      { type: "h2", text: "Paso 3 — Prioriza la experiencia relevante" },
+      {
+        type: "p",
+        text: "No elimines nada (tu historial es tuyo), pero sí haz que la experiencia que más se parece a la oferta vaya primero y se describa con más detalle. En los bullets de logros, empieza por los que demuestran las habilidades que pide la vacante: solo cambias el énfasis de lo que ya hiciste, sin inventar nada.",
+      },
+      { type: "h2", text: "Paso 4 — Usa el nombre exacto de las habilidades" },
+      {
+        type: "ul",
+        items: [
+          "'React' y no 'react'.",
+          "'Google Cloud Platform' y no solo 'GCP'.",
+          "'SAP S/4HANA' y no 'un ERP'.",
+          "El término de la oferta manda: si dice 'atención al cliente', no escribas 'servicio al cliente'.",
+        ],
+      },
+      { type: "h2", text: "Paso 5 — Cuantifica y reformula logros" },
+      {
+        type: "p",
+        text: "Cambia 'Responsable de ventas' por 'Incrementé ventas un 23% en 18 meses'. Los números y resultados específicos hacen que tu CV destaque tanto con el filtro como con el reclutador. Reformula sin inventar: usa las cifras y los logros que realmente tienes.",
+      },
+      { type: "h2", text: "Paso 6 — Valida con la herramienta antes de enviar" },
+      {
+        type: "p",
+        text: "En lugar de hacerlo todo a mano, pega tu CV y la vacante en el optimizador: la IA reescribe tu currículum con las palabras clave de ESA oferta, con un changelog que te explica cada cambio y un score de afinidad para saber si estás listo para postularte.",
+      },
+      { type: "cta", title: "Adapta tu CV a una oferta en 30 segundos" },
+    ],
+  },
+  {
     slug: "que-es-un-ats",
     titulo: "Qué es un ATS y cómo decide si te leen o te descartan",
     descripcion:

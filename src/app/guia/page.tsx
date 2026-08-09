@@ -5,22 +5,23 @@ import { getSiteUrl } from "@/lib/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Guías para optimizar tu CV y pasar el filtro ATS",
+  title: "Guías para adaptar tu CV a cada oferta y conseguir entrevistas",
   description:
-    "Aprende qué es un ATS, cómo optimizar tu CV con palabras clave, los errores que descartan tu currículum y casos reales en Panamá.",
+    "Aprende a adaptar tu hoja de vida a cada vacante, las palabras clave que buscan los reclutadores y los errores que descartan tu currículum antes de llegar a un humano.",
   alternates: { canonical: "/guia" },
   openGraph: {
     type: "website",
     locale: "es_ES",
     url: "/guia",
-    title: "Guías para optimizar tu CV y pasar el filtro ATS",
+    title: "Guías para adaptar tu CV a cada puesto",
     description:
-      "Qué es un ATS, cómo optimizar tu CV, palabras clave en Panamá y ejemplos reales.",
+      "Adapta tu CV a cada oferta: palabras clave, errores de descarte y casos reales.",
   },
   twitter: {
     card: "summary",
-    title: "Guías para optimizar tu CV y pasar el filtro ATS",
-    description: "Guías prácticas para pasar el filtro ATS y conseguir más entrevistas.",
+    title: "Guías para adaptar tu CV a cada puesto",
+    description:
+      "Adapta tu CV a cada oferta, evita los descartes y consigue más entrevistas.",
   },
 };
 
@@ -58,11 +59,12 @@ export default function GuiaIndex() {
           Guías
         </p>
         <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-[0.95] tracking-tighter text-balance md:text-6xl">
-          Cómo lograr que tu CV llegue a manos humanas.
+          Un CV para cada oferta: deja de enviar el mismo a todas partes.
         </h1>
         <p className="mt-6 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
-          Los sistemas ATS descartan más currículums de los que una persona nunca leerá.
-          Estas guías te enseñan a hablar el idioma de las ofertas de trabajo.
+          Las empresas buscan perfiles concretos y muchas usan filtros que
+          comparan tu CV con la vacante. Estas guías te enseñan a adaptar tu
+          hoja de vida a cada postulación.
         </p>
       </header>
 

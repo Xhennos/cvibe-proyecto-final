@@ -12,33 +12,35 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "ATS CV Optimizer — Optimiza tu CV para pasar filtros ATS",
+    default: "Adapta tu CV a cada oferta con IA — CV optimizado por vacante",
     template: "%s · ATS CV Optimizer",
   },
   manifest: "/manifest.webmanifest",
   description:
-    "Optimiza tu CV para sistemas ATS con IA: score de afinidad, changelog de cambios y PDF descargable. Pasa el filtro del Applicant Tracking System.",
+    "Pega tu CV y la oferta: adaptamos tu currículum a cada vacante en 30 segundos. Palabras clave, formato ATS y PDF descargable. Sin inventar experiencia.",
   keywords: [
+    "adaptar CV a la oferta",
+    "CV personalizado por vacante",
     "optimizar CV",
     "filtro ATS",
     "pasar filtro ATS",
     "CV para ATS",
-    "applicant tracking system",
+    "curriculum por oferta",
     "optimización de currículum",
     "cv optimizador IA",
   ],
   openGraph: {
     type: "website",
     locale: "es_ES",
-    title: "ATS CV Optimizer — Optimiza tu CV para pasar filtros ATS",
+    title: "Adapta tu CV a cada oferta con IA — CV listo por vacante",
     description:
-      "Score de afinidad, cambios explicados y PDF listo: optimiza tu CV para cada vacante en 30 segundos.",
+      "Un CV distinto para cada postulación: palabras clave de la oferta, cambios explicados y PDF listo en 30 segundos.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "ATS CV Optimizer — Optimiza tu CV para pasar filtros ATS",
+    title: "Adapta tu CV a cada oferta con IA — CV listo por vacante",
     description:
-      "Score de afinidad, cambios explicados y PDF listo: optimiza tu CV para cada vacante en 30 segundos.",
+      "Un CV distinto para cada postulación: palabras clave de la oferta, cambios explicados y PDF listo en 30 segundos.",
   },
 };
 

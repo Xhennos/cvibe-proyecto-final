@@ -292,16 +292,15 @@ export default function HomeClient({
 
       <header className="grid grid-cols-12 gap-6 py-16 md:py-24">
         <p className="col-span-12 text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-          Sabías que…
+          Cada oferta, un CV distinto
         </p>
         <h1 className="col-span-12 md:col-span-8 text-4xl md:text-7xl font-bold leading-[0.95] tracking-tighter text-balance">
-          Las empresas usan filtros ATS para descartar candidatos antes de que un
-          humano los lea.
+          Un currículum hecho para cada postulación, en 30 segundos.
         </h1>
         <p className="col-span-12 md:col-span-3 md:col-start-10 self-end text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
-          ATS CV Optimizer reescribe tu CV con las palabras clave exactas de la
-          vacante, te explica cada cambio y te da tu score de afinidad. En 30
-          segundos, gratis y sin cuenta.
+          Pega tu CV y la oferta: reescribimos tu currículum con las palabras
+          clave de esa vacante concreta, te explicamos cada cambio y te damos
+          tu score de afinidad. Gratis y sin cuenta.
         </p>
       </header>
 
@@ -503,7 +502,7 @@ export default function HomeClient({
           {[
             ["01", "Pega tu CV", "Texto, PDF o la URL de tu perfil: la IA lee tu experiencia real."],
             ["02", "Pega la vacante", "Incluye el link de LinkedIn o pega la descripción del puesto."],
-            ["03", "Optimiza y descarga", "CV reescrito con las palabras clave del ATS y un score de afinidad."],
+            ["03", "Optimiza y descarga", "CV adaptado a las palabras clave de ESA vacante, con changelog y score de afinidad."],
           ].map(([num, title, text]) => (
             <div key={num} className="col-span-12 border border-black p-6 md:col-span-4 dark:border-[#333]">
               <span className="text-2xl font-black leading-none tabular-nums text-[#e30613]">{num}</span>
@@ -520,10 +519,10 @@ export default function HomeClient({
         </p>
         <div className="mt-8 grid grid-cols-12 gap-x-6 gap-y-8">
           {[
+            ["Un CV para cada vacante", "Dejas de buscar el mismo CV para todas partes: cada postulación recibe la versión que esa empresa busca."],
             ["Sin experiencia inventada", "La IA reescribe sobre tu historial real: no añade tecnologías que no tienes."],
             ["Cada cambio, explicado", "Un changelog te dice qué cambió y por qué: total transparencia."],
-            ["Score de afinidad", "Mide cuánto coincide tu CV con la vacante antes de postularte."],
-            ["Gratis para empezar", `${FREE_LIMIT} optimizaciones gratis sin cuentas ni tarjetas.`],
+            ["Gratis para empezar", `${FREE_LIMIT} CVs adaptados gratis sin cuentas ni tarjetas.`],
           ].map(([title, text]) => (
             <div key={title} className="col-span-12 md:col-span-6">
               <h2 className="text-base font-bold tracking-tight">{title}</h2>
@@ -562,10 +561,10 @@ export default function HomeClient({
             href="/guia"
             className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
           >
-            <h2 className="text-xl font-bold tracking-tight">Guías ATS →</h2>
+            <h2 className="text-xl font-bold tracking-tight">Guías de CV →</h2>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600 group-hover:text-neutral-300 dark:text-neutral-400 dark:group-hover:text-[#0a0a0a]">
-              Cómo funcionan los filtros ATS, errores que descartan tu CV y las palabras
-              clave que buscan los reclutadores en Panamá.
+              Cómo adaptar tu CV a cada oferta, palabras clave que buscan los
+              reclutadores y errores que te descartan antes de una entrevista.
             </p>
           </Link>
         </div>
@@ -577,9 +576,10 @@ export default function HomeClient({
         </p>
         <div className="mt-8 grid grid-cols-12 gap-6">
           {([
-            ["¿Qué es un ATS?", "Un Applicant Tracking System es el software que filtra currículums antes de llegar a un humano: analiza palabras clave, formato y coincidencia con la vacante."],
-            ["¿Optimizar mi CV cambia mi experiencia real?", "No. La IA reformula tus logros existentes con el lenguaje y las palabras clave de la vacante. Nunca inventa tecnologías o puestos que no estén en tu CV."],
-            ["¿Es gratis?", <span key="faq-gratis">Sí: {FREE_LIMIT} optimizaciones gratuitas sin cuentas ni tarjetas. Para más, <a href="/planes" className="underline decoration-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613]">elige un plan desde $5</a>.</span>],
+            ["¿Por qué no vale un solo CV para todas las ofertas?", "Cada vacante pide un perfil distinto: las palabras clave, el orden de la experiencia y el énfasis cambian según el puesto. Enviar el mismo CV a todas partes hace que el tuyo no se parezca a lo que cada empresa busca."],
+            ["¿Adaptar mi CV cambia mi experiencia real?", "No. La IA reformula tus logros existentes con el lenguaje y las palabras clave de cada vacante. Nunca inventa experiencia, tecnologías o puestos que no estén en tu CV."],
+            ["¿Es gratis?", <span key="faq-gratis">Sí: {FREE_LIMIT} CVs adaptados gratis sin cuentas ni tarjetas. Para más, <a href="/planes" className="underline decoration-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613]">elige un plan desde $5</a>.</span>],
+            ["¿De verdad ayuda el filtro de las empresas?", "Muchas empresas usan un filtro ATS que lee tu CV antes que una persona. Adaptarlo a las palabras clave de la oferta es lo que evita que ese filtro te descarte automáticamente."],
             ["¿Funciona para LinkedIn?", "Sí: puedes pegar la URL de una vacante de LinkedIn y la herramienta extrae la descripción automáticamente."],
           ] as const).map(([q, a]) => (
             <details key={q} className="group col-span-12 border border-black transition-colors md:col-span-6 dark:border-[#333]">
