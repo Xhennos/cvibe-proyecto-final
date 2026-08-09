@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllOfertas, getOfertaBySlug } from "@/lib/data";
 import SaveOfferButton from "@/components/SaveOfferButton";
+import { getSiteUrl } from "@/lib/site";
+import { jobPostingJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -18,9 +20,23 @@ export async function generateMetadata({
   const { slug } = await params;
   const oferta = getOfertaBySlug(slug);
   if (!oferta) return {};
+  const description = `Optimiza tu CV para la vacante de ${oferta.titulo} en ${oferta.empresa} (${oferta.ubicacion}). Requisitos: ${oferta.requisitos.join(", ")}.`;
   return {
     title: `CV para ${oferta.titulo} en ${oferta.empresa}`,
-    description: `Optimiza tu CV para la vacante de ${oferta.titulo} en ${oferta.empresa} (${oferta.ubicacion}). Requisitos: ${oferta.requisitos.join(", ")}.`,
+    description,
+    alternates: { canonical: `${getSiteUrl()}/ofertas/${oferta.slug}` },
+    openGraph: {
+      type: "website",
+      locale: "es_ES",
+      url: `${getSiteUrl()}/ofertas/${oferta.slug}`,
+      title: `Optimiza tu CV para ${oferta.titulo} en ${oferta.empresa}`,
+      description,
+    },
+    twitter: {
+      card: "summary",
+      title: `CV para ${oferta.titulo} en ${oferta.empresa}`,
+      description,
+    },
   };
 }
 
@@ -37,6 +53,12 @@ export default async function OfertaPage({
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jobPostingJsonLd(oferta)),
+        }}
+      />
       <div className="flex flex-wrap items-baseline justify-between gap-6 border-b border-black py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
         <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer

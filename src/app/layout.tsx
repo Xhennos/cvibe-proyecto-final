@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     default: "ATS CV Optimizer — Optimiza tu CV para pasar filtros ATS",
     template: "%s · ATS CV Optimizer",
   },
+  manifest: "/manifest.webmanifest",
   description:
     "Optimiza tu CV para sistemas ATS con IA: score de afinidad, changelog de cambios y PDF descargable. Pasa el filtro del Applicant Tracking System.",
   keywords: [
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
       "Score de afinidad, cambios explicados y PDF listo: optimiza tu CV para cada vacante en 30 segundos.",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "ATS CV Optimizer — Optimiza tu CV para pasar filtros ATS",
     description:
       "Score de afinidad, cambios explicados y PDF listo: optimiza tu CV para cada vacante en 30 segundos.",

@@ -16,6 +16,7 @@ type OfertaRaw = {
   contrato?: string;
   publicada?: string;
   empresa_url?: string;
+  actualizada?: string;
 };
 
 function loadFromJson(): Oferta[] {
@@ -36,6 +37,7 @@ function loadFromJson(): Oferta[] {
     contrato: o.contrato,
     publicada: o.publicada,
     empresa_url: o.empresa_url,
+    actualizada: o.actualizada,
   }));
   return ofertas.length > 0 ? ofertas : OFERTAS;
 }

@@ -12,6 +12,7 @@ export type Oferta = {
   contrato?: string;
   publicada?: string;
   empresa_url?: string;
+  actualizada?: string;
 };
 
 export const OFERTAS: Oferta[] = [
