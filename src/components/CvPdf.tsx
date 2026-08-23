@@ -1,5 +1,6 @@
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { TailoredCv } from "@/lib/types";
+import { buildCvProfile } from "@/lib/cvProfile";
 
 const styles = StyleSheet.create({
   page: { padding: 40, fontSize: 10, fontFamily: "Helvetica", color: "#111" },
@@ -15,7 +16,13 @@ const styles = StyleSheet.create({
   divider: { borderBottomWidth: 1, borderBottomColor: "#ddd", marginVertical: 8 },
 });
 
-export default function CvPdf({ cv }: { cv: TailoredCv }) {
+export default function CvPdf({ cv, sourceText = "" }: { cv: TailoredCv; sourceText?: string }) {
+  const preservedSections = sourceText
+    ? buildCvProfile(sourceText).sections.filter(
+        (section) => !["Perfil", "Experiencia laboral"].includes(section.title) && section.body.length > 0
+      )
+    : [];
+
   return (
     <Document>
       <Page size="A4" style={styles.page}>
@@ -40,6 +47,14 @@ export default function CvPdf({ cv }: { cv: TailoredCv }) {
             </View>
           ))}
         </View>
+        {preservedSections.map((section) => (
+          <View key={section.title} style={styles.section} wrap>
+            <Text style={styles.label}>{section.title}</Text>
+            {section.body.map((line, i) => (
+              <Text key={`${section.title}-${i}`} style={styles.bulletText}>{line}</Text>
+            ))}
+          </View>
+        ))}
       </Page>
     </Document>
   );

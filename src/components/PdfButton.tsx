@@ -5,10 +5,12 @@ import { TailoredCv } from "@/lib/types";
 
 export default function PdfButton({
   cv,
+  sourceText = "",
   locked,
   invert = false,
 }: {
-  cv: TailoredCv;
+    cv: TailoredCv;
+    sourceText?: string;
   locked?: boolean;
   invert?: boolean;
 }) {
@@ -42,7 +44,7 @@ export default function PdfButton({
         import("@react-pdf/renderer"),
         import("./CvPdf"),
       ]);
-      const blob = await pdf(<CvPdf cv={cv} />).toBlob();
+       const blob = await pdf(<CvPdf cv={cv} sourceText={sourceText} />).toBlob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;

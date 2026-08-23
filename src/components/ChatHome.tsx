@@ -954,7 +954,7 @@ function OptimizeResultBody({ result, cvText, jobText }: { result: OptimizeResul
       <AtsScore score={result.ats_affinity_score} />
       <SkillGaps gaps={result.technical_skill_gaps} />
       <ChangelogTable entries={result.changelog} />
-      <CvPreview cv={result.tailored_cv} />
+      <CvPreview cv={result.tailored_cv} sourceText={cvText} />
       <div className="border-t-2 border-black pt-6 dark:border-[#333]">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Tu CV está listo
@@ -963,7 +963,7 @@ function OptimizeResultBody({ result, cvText, jobText }: { result: OptimizeResul
           <h3 className="text-lg font-bold tracking-tight text-white dark:text-[#0a0a0a]">
             Descarga tu CV optimizado
           </h3>
-          <PdfButton cv={result.tailored_cv} locked={!result.pdf_allowed} invert />
+          <PdfButton cv={result.tailored_cv} sourceText={cvText} locked={!result.pdf_allowed} invert />
         </div>
       </div>
       {result.cover_letter_available && (

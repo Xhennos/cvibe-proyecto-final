@@ -435,7 +435,7 @@ export default function HomeClient({
           <AtsScore score={result.ats_affinity_score} />
           <SkillGaps gaps={result.technical_skill_gaps} />
           <ChangelogTable entries={result.changelog} />
-          <CvPreview cv={result.tailored_cv} />
+          <CvPreview cv={result.tailored_cv} sourceText={cvText} />
           <div className="border-t-2 border-black pt-12 dark:border-[#333]">
             <div className="flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10 md:px-12 dark:border-[#333] dark:bg-[#f5f5f5]">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#f87171]">
@@ -444,7 +444,7 @@ export default function HomeClient({
               <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl dark:text-[#0a0a0a]">
                 Descarga tu CV optimizado
               </h2>
-              <PdfButton cv={result.tailored_cv} locked={pdfLocked} invert />
+              <PdfButton cv={result.tailored_cv} sourceText={cvText} locked={pdfLocked} invert />
             </div>
           </div>
           {coverLetterUnlocked && cvText && jobText && (

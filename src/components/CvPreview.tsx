@@ -1,6 +1,13 @@
 import { TailoredCv } from "@/lib/types";
+import { buildCvProfile } from "@/lib/cvProfile";
 
-export default function CvPreview({ cv }: { cv: TailoredCv }) {
+export default function CvPreview({ cv, sourceText = "" }: { cv: TailoredCv; sourceText?: string }) {
+  const preservedSections = sourceText
+    ? buildCvProfile(sourceText).sections.filter(
+        (section) => !["Perfil", "Experiencia laboral"].includes(section.title) && section.body.length > 0
+      )
+    : [];
+
   return (
     <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12 dark:border-[#333]">
       <div className="col-span-12 md:col-span-3">
@@ -38,6 +45,16 @@ export default function CvPreview({ cv }: { cv: TailoredCv }) {
             </div>
           ))}
         </div>
+        {preservedSections.map((section) => (
+          <div key={section.title}>
+            <h3 className="border-b border-black pb-2 text-xs font-semibold uppercase tracking-widest dark:border-[#333]">
+              {section.title}
+            </h3>
+            <div className="mt-4 space-y-2 text-sm leading-relaxed">
+              {section.body.map((line, i) => <p key={`${section.title}-${i}`}>{line}</p>)}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );

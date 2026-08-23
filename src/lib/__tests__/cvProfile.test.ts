@@ -125,6 +125,41 @@ describe("buildCvProfile sin sección de skills", () => {
   });
 });
 
+describe("buildCvProfile conserva secciones complementarias", () => {
+  it("mantiene contacto, idiomas, proyectos y certificaciones", () => {
+    const p = buildCvProfile([
+      "María López | maria@example.com | +507 6000-0000",
+      "PERFIL PROFESIONAL",
+      "Diseñadora con experiencia en productos digitales.",
+      "EXPERIENCIA",
+      "2020 - 2024 Acme Diseñadora UX",
+      "EDUCACIÓN",
+      "Licenciatura en Diseño - Universidad de Panamá",
+      "IDIOMAS",
+      "Español nativo, Inglés B2",
+      "PROYECTOS",
+      "Rediseño de la plataforma de atención al cliente.",
+      "CERTIFICACIONES",
+      "Google UX Design Certificate",
+    ].join("\n"));
+
+    expect(p.sections.map((section) => section.title)).toEqual([
+      "Datos generales",
+      "Perfil",
+      "Experiencia laboral",
+      "Educación",
+      "Idiomas",
+      "Proyectos",
+      "Certificaciones",
+    ]);
+    expect(p.sections.find((section) => section.title === "Datos generales")?.body[0]).toContain("maria@example.com");
+    expect(p.sections.find((section) => section.title === "Educación")?.body[0]).toContain("Universidad de Panamá");
+    expect(p.sections.find((section) => section.title === "Idiomas")?.body[0]).toContain("Inglés B2");
+    expect(p.sections.find((section) => section.title === "Proyectos")?.body[0]).toContain("Rediseño");
+    expect(p.sections.find((section) => section.title === "Certificaciones")?.body[0]).toContain("Google UX");
+  });
+});
+
 describe("buildCvProfile lineas simples", () => {
   it("conserva el texto si es una sola línea (compat con match)", () => {
     const p = buildCvProfile("Ingeniero de software con 3 años de experiencia en Node.js y SQL");
