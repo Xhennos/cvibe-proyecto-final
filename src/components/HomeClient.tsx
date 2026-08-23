@@ -46,6 +46,7 @@ export default function HomeClient({
   const [error, setError] = useState<string | null>(null);
   const [showUpgrade, setShowUpgrade] = useState(false);
   const [usage, setUsage] = useState<UsageData | null>(null);
+  const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(
     purchased
       ? product === "subscription"
@@ -64,6 +65,12 @@ export default function HomeClient({
   useEffect(() => {
     refreshUsage();
     restorePendingCv();
+    fetch("/api/auth/me")
+      .then((response) => response.json())
+      .then((data: { authenticated?: boolean; email?: string }) => {
+        if (data.authenticated && data.email) setAccountEmail(data.email);
+      })
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -305,8 +312,8 @@ export default function HomeClient({
           <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
             Planes
           </Link>
-          <Link href="/login" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Entrar
+          <Link href="/login" className="-mx-2 inline-flex min-h-11 max-w-44 items-center truncate px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2" title={accountEmail ?? "Entrar"}>
+            {accountEmail ?? "Entrar"}
           </Link>
           {usage?.subscribed && (
             <span className="text-[#e30613]">PRO</span>
@@ -336,7 +343,7 @@ export default function HomeClient({
             aria-pressed={mode === "optimize"}
             className="min-h-11 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:text-[#e30613] focus-visible:underline [aria-pressed='true']:text-[#e30613] [aria-pressed='true']:underline [aria-pressed='true']:decoration-2"
           >
-            Optimizar con vacante
+             Optimizar mi CV
           </button>
           <button
             type="button"
@@ -456,21 +463,23 @@ export default function HomeClient({
           <span className="sr-only" role="status" aria-live="polite">
             Tu CV optimizado está listo
           </span>
-          <AtsScore score={result.ats_affinity_score} />
-          <SkillGaps gaps={result.technical_skill_gaps} />
+           <AtsScore score={result.ats_affinity_score} />
+           <div className="border-2 border-black bg-black px-6 py-6 dark:border-[#737373] dark:bg-[#f5f5f5]">
+             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+               <div>
+                 <p className="text-[11px] font-semibold uppercase tracking-widest text-[#f87171] dark:text-[#b0000a]">
+                   Perfil analizado
+                 </p>
+                 <p className="mt-2 text-sm text-white dark:text-[#0a0a0a]">
+                   Tu CV adaptado está listo para descargar.
+                 </p>
+               </div>
+               <PdfButton cv={result.tailored_cv} sourceText={cvText} locked={pdfLocked} invert />
+             </div>
+           </div>
+           <SkillGaps gaps={result.technical_skill_gaps} />
           <ChangelogTable entries={result.changelog} />
           <CvPreview cv={result.tailored_cv} sourceText={cvText} />
-          <div className="border-t-2 border-black pt-12 dark:border-[#333]">
-            <div className="flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10 md:px-12 dark:border-[#333] dark:bg-[#f5f5f5]">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#f87171]">
-                Tu CV está listo
-              </p>
-              <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl dark:text-[#0a0a0a]">
-                Descarga tu CV optimizado
-              </h2>
-              <PdfButton cv={result.tailored_cv} sourceText={cvText} locked={pdfLocked} invert />
-            </div>
-          </div>
           {coverLetterUnlocked && cvText && jobText && (
             <div className="border-t-2 border-black pt-12 dark:border-[#333]">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
