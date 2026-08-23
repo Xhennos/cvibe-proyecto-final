@@ -7,9 +7,10 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024;
 type Props = {
   onText: (text: string) => void;
   onError?: (message: string) => void;
+  compact?: boolean;
 };
 
-export default function CvUploadButton({ onText, onError }: Props) {
+export default function CvUploadButton({ onText, onError, compact = false }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -75,7 +76,7 @@ export default function CvUploadButton({ onText, onError }: Props) {
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
       aria-busy={busy}
-      className={`border-2 border-dashed p-5 transition-colors dark:border-[#333] ${
+      className={`${compact ? "flex items-center gap-3 border border-dashed px-3 py-2" : "border-2 border-dashed p-5"} transition-colors dark:border-[#333] ${
         dragging ? "border-[#e30613] bg-red-50 dark:border-[#ff3b30] dark:bg-[#1a0a0a]" : "border-black"
       }`}
     >
@@ -90,15 +91,15 @@ export default function CvUploadButton({ onText, onError }: Props) {
         type="button"
         onClick={() => fileRef.current?.click()}
         disabled={busy}
-        className="min-h-11 w-full border border-black px-4 py-2 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
+        className={`${compact ? "min-h-9 shrink-0 px-2 text-[10px]" : "min-h-11 w-full px-4 py-2 text-sm"} border border-black font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]`}
       >
-        {busy ? <span role="status">Leyendo documento…</span> : fileName ? "Reemplazar CV" : "Adjuntar CV"}
-      </button>
-      <p className="mt-3 text-center text-sm text-neutral-600 dark:text-neutral-400">
-        Arrastra aquí tu archivo o selecciónalo. PDF o DOCX, máximo 10 MB.
+          {busy ? <span role="status">Leyendo…</span> : fileName ? "Reemplazar" : "Adjuntar CV"}
+        </button>
+      <p className={`${compact ? "text-[10px]" : "mt-3 text-center text-sm"} text-neutral-600 dark:text-neutral-400`}>
+        {compact ? "o arrástralo aquí · PDF/DOCX · 10 MB" : "Arrastra aquí tu archivo o selecciónalo. PDF o DOCX, máximo 10 MB."}
       </p>
       {fileName && (
-        <p role="status" className="mt-2 truncate text-center text-xs font-semibold" title={fileName}>
+        <p role="status" className={`${compact ? "max-w-32" : "mt-2 text-center"} truncate text-xs font-semibold`} title={fileName}>
           CV cargado: {fileName}
         </p>
       )}

@@ -17,7 +17,6 @@ import CvPreview from "@/components/CvPreview";
 import PdfButton from "@/components/PdfButton";
 import CoverLetterButton from "@/components/CoverLetterButton";
 import ScanResult from "@/components/ScanResult";
-import PdfUploadButton from "@/components/PdfUploadButton";
 import CvUploadButton from "@/components/CvUploadButton";
 import HomeSeo from "@/components/HomeSeo";
 
@@ -168,7 +167,7 @@ export default function ChatHome({
   );
 
   const threadRef = useRef<HTMLDivElement>(null);
-  const composerRef = useRef<HTMLInputElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     refreshUsage();
@@ -268,6 +267,10 @@ export default function ChatHome({
       return;
     }
     if (opt.intent) {
+      if (pendingAsk) {
+        setPendingAsk(null);
+        setPendingAfter(null);
+      }
       startIntent(opt.intent);
       return;
     }
@@ -310,46 +313,50 @@ export default function ChatHome({
     botMsg({ kind: "cv_input", text: reason });
   }
 
-  function askJob(reason: string, after: IntentId | null) {
+function askJob(reason: string, after: IntentId | null) {
     setPendingAsk("job");
     setPendingAfter(after);
-    botMsg({ kind: "job_input", text: reason });
+    botMsg({
+      kind: "job_input",
+      text: reason,
+      options: [{ id: "job-match", label: "Ver vacantes afines", intent: "match" }],
+    });
   }
 
-  function confirmCv() {
-    if (!cvText.trim()) return;
+  function completeCv(text: string, label: string) {
+    if (!text.trim()) return;
+    setCvText(text);
     setPendingAsk(null);
     const after = pendingAfter;
     setPendingAfter(null);
-    botText("Listo: tu CV está cargado. Puedes seguir cuando quieras.");
+    addUser(label);
+    botText("Ya tengo tu CV. Ahora pega la oferta que te interesa o busca una vacante afín.");
     window.setTimeout(() => {
       if (after === "match") startMatch();
       else if (after === "scan") startScan();
       else if (after === "optimize") startOptimize();
-      else {
-        botOptions("¿Qué quieres hacer con tu CV?", [
-          { id: "c1", label: "Buscar ofertas para las que encajo", intent: "match" },
-          { id: "c2", label: "Optimizar para una vacante", intent: "optimize" },
-          { id: "c3", label: "Analizar mi CV solo", intent: "scan" },
-        ]);
-      }
+      else botOptions("¿Qué quieres hacer con tu CV?", [
+        { id: "c1", label: "Buscar ofertas para las que encajo", intent: "match" },
+        { id: "c2", label: "Optimizar para una vacante", intent: "optimize" },
+        { id: "c3", label: "Analizar mi CV solo", intent: "scan" },
+      ]);
     }, 500);
   }
 
-  function confirmJob() {
-    if (!jobText.trim()) return;
+  function completeJob(text: string, label: string) {
+    if (!text.trim()) return;
+    setJobText(text);
     setPendingAsk(null);
     const after = pendingAfter;
     setPendingAfter(null);
-    botText("Oferta cargada.");
+    addUser(label);
+    botText("Oferta cargada. La usaré como objetivo.");
     window.setTimeout(() => {
       if (after === "optimize") startOptimize();
-      else {
-        botOptions("¿Qué hago con esta oferta?", [
-          { id: "j1", label: "Optimizar mi CV para esta vacante", intent: "optimize" },
-          { id: "j2", label: "Volver al menú", intent: "menu" },
-        ]);
-      }
+      else botOptions("¿Qué hago con esta oferta?", [
+        { id: "j1", label: "Optimizar mi CV para esta vacante", intent: "optimize" },
+        { id: "j2", label: "Volver al menú", intent: "menu" },
+      ]);
     }, 400);
   }
 
@@ -612,6 +619,18 @@ export default function ChatHome({
     const text = input.trim();
     if (!text || busy) return;
     setInput("");
+    if (pendingAsk === "cv") {
+      completeCv(text, "Pegué mi CV en el chat.");
+      return;
+    }
+    if (pendingAsk === "job") {
+      if (/^https?:\/\//i.test(text)) {
+        void fetchJobFromUrl(text);
+      } else {
+        completeJob(text, "Pegué la oferta en el chat.");
+      }
+      return;
+    }
     const intent = detectIntent(text);
     if (/menu|opciones|empezar|inicio/.test(text.toLowerCase())) {
       addUser(text);
@@ -624,23 +643,29 @@ export default function ChatHome({
     }
   }
 
-  function handleComposerPdf(text: string) {
-    setCvText(text);
-    addUser("Subí mi CV en PDF.");
-    botText("CV cargado desde PDF.");
-    window.setTimeout(() => {
-      if (pendingAsk === "cv") confirmCv();
-      else {
-        botOptions("¿Qué quieres hacer con tu CV?", [
-          { id: "c1", label: "Buscar ofertas para las que encajo", intent: "match" },
-          { id: "c2", label: "Optimizar para una vacante", intent: "optimize" },
-          { id: "c3", label: "Analizar mi CV solo", intent: "scan" },
-        ]);
-      }
-    }, 500);
+  async function fetchJobFromUrl(url: string) {
+    setBusy("Leyendo la oferta…");
+    try {
+      const res = await fetch("/api/fetch-job", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "No pude leer esa URL.");
+      completeJob(data.text, `Cargué la oferta desde ${url}`);
+    } catch (err) {
+      botText(err instanceof Error ? err.message : "No pude leer esa URL. Pega el texto de la oferta.");
+    } finally {
+      setBusy(null);
+    }
   }
 
-  const chatCvBusy = busy !== null;
+  function handleComposerPdf(text: string) {
+    completeCv(text, "Adjunté mi CV.");
+  }
+
   const statusText = busy ?? flash ?? [...messages].reverse().find((message) => message.role === "bot" && message.kind === "text")?.text ?? "";
 
   return (
@@ -738,12 +763,6 @@ export default function ChatHome({
                 msg={msg}
                 cvText={cvText}
                 jobText={jobText}
-                onCvChange={setCvText}
-                onJobChange={setJobText}
-                onConfirmCv={confirmCv}
-                onConfirmJob={confirmJob}
-                busy={chatCvBusy}
-                onNotice={botText}
                 onOption={handleOption}
                 onTrack={handleTrack}
                 tracked={tracked}
@@ -759,6 +778,15 @@ export default function ChatHome({
         </div>
 
         <div className="sticky bottom-0 z-10 border-t-2 border-black bg-white p-4 dark:border-[#333] dark:bg-black">
+          {pendingAsk === "cv" && (
+            <div className="mb-3">
+              <CvUploadButton
+                compact
+                onText={handleComposerPdf}
+                onError={(message) => message && botText(message)}
+              />
+            </div>
+          )}
           <form
             className="flex items-end gap-2"
             onSubmit={(e) => {
@@ -766,26 +794,21 @@ export default function ChatHome({
               handleComposerSubmit();
             }}
           >
-            <input
+            <textarea
               ref={composerRef}
-              type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               aria-label="Escribe una pregunta o una instrucción"
-              placeholder="Escribe una pregunta o una instrucción…"
-              className="min-h-11 min-w-0 flex-1 border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
-            />
-            <PdfUploadButton
-              onText={handleComposerPdf}
-              onError={(m) => botText(m)}
-              className="shrink-0 min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a] dark:focus-visible:ring-[#f5f5f5] dark:focus-visible:ring-offset-[#0a0a0a]"
+              placeholder={pendingAsk === "cv" ? "O pega aquí el texto de tu CV…" : pendingAsk === "job" ? "Pega aquí la oferta o su URL…" : "Escribe una pregunta o una instrucción…"}
+              rows={pendingAsk ? 3 : 1}
+              className="min-h-11 min-w-0 flex-1 resize-y border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
             />
             <button
               type="submit"
               disabled={!input.trim() || busy !== null}
               className="shrink-0 min-h-11 bg-black px-5 py-1 text-[11px] font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
             >
-              Enviar →
+              {pendingAsk === "cv" ? "Usar CV →" : pendingAsk === "job" ? "Usar oferta →" : "Enviar →"}
             </button>
           </form>
           <p className="mt-2 text-[11px] text-neutral-500 dark:text-neutral-400">
@@ -803,12 +826,6 @@ function MessageItem({
   msg,
   cvText,
   jobText,
-  onCvChange,
-  onJobChange,
-  onConfirmCv,
-  onConfirmJob,
-  busy,
-  onNotice,
   onOption,
   onTrack,
   tracked,
@@ -816,12 +833,6 @@ function MessageItem({
   msg: ChatMsg;
   cvText: string;
   jobText: string;
-  onCvChange: (v: string) => void;
-  onJobChange: (v: string) => void;
-  onConfirmCv: () => void;
-  onConfirmJob: () => void;
-  busy: boolean;
-  onNotice: (message: string) => void;
   onOption: (opt: ChatOption) => void;
   onTrack: (o: OfertaRow) => void;
   tracked: Set<string>;
@@ -908,40 +919,11 @@ function MessageItem({
           </div>
         </div>
       )}
-      {msg.kind === "cv_input" && (
-        <div className="w-full space-y-3 border border-black p-4 dark:border-[#333]">
-          {msg.text && <p className="text-sm">{msg.text}</p>}
-          <CvUploadButton onText={onCvChange} onError={onNotice} />
-          <button
-            type="button"
-            onClick={onConfirmCv}
-            disabled={!cvText.trim() || busy}
-            className="min-h-11 bg-black px-5 py-2 text-[11px] font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] disabled:cursor-not-allowed disabled:opacity-30 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
-          >
-            Continuar →
-          </button>
-        </div>
-      )}
+      {msg.kind === "cv_input" && msg.text && <p className="max-w-[85%] border-2 border-black bg-white px-4 py-2.5 text-sm dark:border-[#333] dark:bg-black">{msg.text}</p>}
       {msg.kind === "job_input" && (
-        <div className="w-full space-y-3 border border-black p-4 dark:border-[#333]">
-          {msg.text && <p className="text-sm">{msg.text}</p>}
-          <span className="text-[11px] font-semibold uppercase tracking-widest">La oferta</span>
-          <textarea
-            value={jobText}
-            onChange={(e) => onJobChange(e.target.value)}
-            aria-label="Descripción de la vacante"
-            placeholder="Pega aquí la descripción de la oferta o su URL…"
-            rows={8}
-            className="w-full resize-y border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
-          />
-          <button
-            type="button"
-            onClick={onConfirmJob}
-            disabled={!jobText.trim() || busy}
-            className="min-h-11 bg-black px-5 py-2 text-[11px] font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] disabled:cursor-not-allowed disabled:opacity-30 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
-          >
-            Continuar →
-          </button>
+        <div className="max-w-[85%] space-y-2">
+          {msg.text && <p className="border-2 border-black bg-white px-4 py-2.5 text-sm dark:border-[#333] dark:bg-black">{msg.text}</p>}
+          {msg.options && <div className="flex flex-wrap gap-2">{msg.options.map((opt) => <button key={opt.id} type="button" onClick={() => onOption(opt)} className="min-h-11 border-2 border-black bg-white px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:bg-black dark:text-[#f5f5f5] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]">{opt.label}</button>)}</div>}
         </div>
       )}
     </motion.div>
