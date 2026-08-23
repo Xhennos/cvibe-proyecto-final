@@ -674,7 +674,7 @@ function askJob(reason: string, after: IntentId | null) {
     <main aria-busy={busy !== null} className="mx-auto w-full max-w-6xl min-w-0 px-4 pb-16 sm:px-6 sm:pb-24">
       <div className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-black bg-[var(--background)] py-2 text-[10px] font-semibold uppercase tracking-widest dark:border-[#333] sm:gap-6 sm:py-3 sm:text-[11px]">
         <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
-          ATS CV Optimizer
+          CVibe
         </Link>
         <div className="flex flex-wrap gap-x-4 sm:gap-6">
           <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
@@ -700,6 +700,19 @@ function askJob(reason: string, after: IntentId | null) {
         aria-label="Asistente de tu CV"
         className={`${conversationStarted ? "mx-auto max-w-4xl" : "mx-auto flex min-h-[calc(100svh-5rem)] max-w-[720px] flex-col justify-center"} min-w-0`}
       >
+        {conversationStarted && (
+          <div className="mb-5 flex items-baseline justify-between gap-4 px-1">
+            <div>
+              <p className="text-base font-bold tracking-tight">CVibe</p>
+              <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
+                Tu asistente para adaptar el CV a cada oportunidad.
+              </p>
+            </div>
+            <span className="hidden text-[10px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400 sm:block">
+              CV + oferta = mejor postulación
+            </span>
+          </div>
+        )}
         {!conversationStarted && (
           <div className="mb-7 text-center sm:mb-9">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Asistente de tu CV</p>
@@ -774,7 +787,7 @@ function askJob(reason: string, after: IntentId | null) {
 
         <div
           ref={threadRef}
-          className={`${conversationStarted ? "max-h-[70svh] min-h-72" : "hidden"} flex flex-col gap-4 overflow-y-auto p-4 sm:p-6`}
+          className={`${conversationStarted ? "max-h-[65svh] min-h-[8rem]" : "hidden"} flex flex-col gap-4 overflow-y-auto p-4 sm:p-6`}
         >
           <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
             <AnimatePresence initial={false}>
