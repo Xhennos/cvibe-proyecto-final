@@ -57,6 +57,7 @@ export default function HomeClient({
         ? "Pago cancelado."
         : null
   );
+  const [profileReady, setProfileReady] = useState(false);
 
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -64,6 +65,18 @@ export default function HomeClient({
     refreshUsage();
     restorePendingCv();
   }, []);
+
+  useEffect(() => {
+    if (!profileReady || !cvText.trim()) return;
+    const timer = window.setTimeout(() => {
+      fetch("/api/profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ source_text: cvText }),
+      }).catch(() => {});
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [cvText, profileReady]);
 
   useEffect(() => {
     if (!flash) return;
@@ -98,16 +111,18 @@ export default function HomeClient({
   }
 
   function restorePendingCv() {
-    Promise.resolve()
-      .then(() => sessionStorage.getItem("atscv_pending"))
-      .then((raw) => {
-        const pending = raw ? (JSON.parse(raw) as { cv?: string; job?: string }) : {};
-        const savedCv = localStorage.getItem("atscv_profile_text") ?? "";
-        if (pending.cv || savedCv) setCvText(pending.cv || savedCv);
-        if (pending.job) setJobText(pending.job);
-        if (raw) sessionStorage.removeItem("atscv_pending");
-      })
-      .catch(() => {});
+    Promise.all([
+      Promise.resolve().then(() => sessionStorage.getItem("atscv_pending")),
+      fetch("/api/profile").then((response) => response.json()).catch(() => ({ exists: false })),
+    ]).then(([raw, stored]) => {
+      const pending = raw ? (JSON.parse(raw) as { cv?: string; job?: string }) : {};
+      const savedCv = localStorage.getItem("atscv_profile_text") ?? "";
+      const profileCv = typeof stored.sourceText === "string" ? stored.sourceText : "";
+      if (pending.cv || profileCv || savedCv) setCvText(pending.cv || profileCv || savedCv);
+      if (pending.job) setJobText(pending.job);
+      if (raw) sessionStorage.removeItem("atscv_pending");
+      setProfileReady(true);
+    }).catch(() => setProfileReady(true));
   }
 
   function handleCvChange(value: string) {
