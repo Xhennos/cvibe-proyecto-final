@@ -104,10 +104,9 @@ function nextId(): string {
 
 function primaryOptions(): ChatOption[] {
   return [
-    { id: "p1", label: "Optimizar mi CV", intent: "optimize", primary: true },
-    { id: "p2", label: "Analizar mi CV", intent: "scan" },
-    { id: "p3", label: "Buscar ofertas afines", intent: "match" },
-    { id: "p4", label: "Ver más opciones", intent: "menu" },
+    { id: "p1", label: "Cargar mi CV", intent: "load_cv", primary: true },
+    { id: "p2", label: "Probar un ejemplo", intent: "example" },
+    { id: "p3", label: "Ver más opciones", intent: "menu" },
   ];
 }
 
@@ -717,6 +716,11 @@ function askJob(reason: string, after: IntentId | null) {
             <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
               Pídele que adapte tu CV, lo analice o encuentre vacantes afines. Gratis y sin cuenta.
             </p>
+            {initialJobText && (
+              <p className="mt-4 text-[11px] font-semibold uppercase tracking-widest text-[#b0000a] dark:text-[#ff3b30]">
+                Oferta objetivo cargada
+              </p>
+            )}
           </div>
         )}
         <div className="border-2 border-black bg-white dark:border-[#333] dark:bg-black">
@@ -789,6 +793,9 @@ function askJob(reason: string, after: IntentId | null) {
         </div>
 
         <div className={`${conversationStarted ? "border-t-2" : ""} sticky bottom-0 z-10 border-black bg-white p-3 sm:p-4 dark:bg-black`}>
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
+            {pendingAsk === "cv" ? "Tu CV" : pendingAsk === "job" ? "La oferta que te interesa" : "Escribe aquí"}
+          </p>
           {pendingAsk === "cv" && (
             <div className="mb-3">
               <CvUploadButton
