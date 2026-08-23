@@ -15,11 +15,13 @@
     "mcp": "node mcp-server/index.mjs",
     "test:mcp": "node mcp-server/mcp-smoke.mjs",
     "embed": "node --env-file-if-exists=.env.local scripts/embed.mjs",
-    "check": "npm run lint && npm run test && npm run build"
+    "check": "pnpm run lint && pnpm run test && pnpm run build"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.5.1",
     "@vercel/analytics": "^2.0.1",
+    "framer-motion": "^13.1.0",
+    "mammoth": "^1.12.1",
     "next": "16.2.12",
     "node-html-parser": "^9.0.1",
     "pdfjs-dist": "3.11.174",

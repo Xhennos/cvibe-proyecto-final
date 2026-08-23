@@ -4,8 +4,9 @@ import { embedText } from "@/lib/embedding";
 import { getPool } from "@/lib/db";
 import { MATCH_LIMIT, MatchRow, OfertaRow } from "@/lib/matchTypes";
 import { computeAffinity, countOverlappingSkills } from "@/lib/match";
+import { buildCvProfile } from "@/lib/cvProfile";
+import { normalizeText } from "@/lib/text";
 
-const MAX_CV = 15000;
 const VECTOR_CANDIDATES = 60;
 
 export async function POST(request: NextRequest) {
@@ -22,14 +23,15 @@ export async function POST(request: NextRequest) {
   } catch {
     return Response.json({ error: "Cuerpo inválido" }, { status: 400 });
   }
-  cvText = cvText.replace(/[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E0}-\u{1F1FF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/\s+/g, " ").trim();
+  cvText = normalizeText(cvText);
   if (cvText.length < 20) {
     return Response.json({ error: "El CV es demasiado corto (mínimo 20 caracteres)" }, { status: 400 });
   }
-  if (cvText.length > MAX_CV) cvText = cvText.slice(0, MAX_CV);
+
+  const profile = buildCvProfile(cvText);
 
   try {
-    const embedding = await embedText(cvText);
+    const embedding = await embedText(profile.searchText);
     const db = getPool();
     const result = await db.query(
       `SELECT id, slug, titulo, empresa, ubicacion, resumen, requisitos, skills, url, salario, contrato, publicada,
@@ -45,7 +47,7 @@ export async function POST(request: NextRequest) {
       .map((r) => ({
         ...r,
         requisitos: Array.isArray(r.requisitos) ? r.requisitos : [],
-        affinity: computeAffinity(r.cos ?? 0, countOverlappingSkills(Array.isArray(r.skills) ? r.skills : [], cvText)),
+        affinity: computeAffinity(r.cos ?? 0, countOverlappingSkills(Array.isArray(r.skills) ? r.skills : [], profile.searchText)),
       }))
       .sort((a, b) => (b.affinity ?? 0) - (a.affinity ?? 0))
       .slice(0, MATCH_LIMIT);

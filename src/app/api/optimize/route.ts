@@ -4,18 +4,8 @@ import { checkRateLimit } from "@/lib/rateLimit";
 import { OptimizeRequest } from "@/lib/types";
 import { checkUsage, cookieHeader, getUsageState, incrementToken } from "@/lib/usage";
 import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed } from "@/lib/creditsDb";
-
-const MAX_LEN = 15_000;
-
-function normalizeText(t: unknown): string {
-  if (typeof t !== "string") return "";
-  return t
-    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
-    .replace(/[ \t]+/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim()
-    .slice(0, MAX_LEN);
-}
+import { buildCvProfile } from "@/lib/cvProfile";
+import { normalizeText } from "@/lib/text";
 
 function getIp(req: NextRequest): string {
   return (
@@ -88,8 +78,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const profile = buildCvProfile(cvText);
+
   try {
-    const result = await optimizeCv(cvText, jobText);
+    const result = await optimizeCv(profile.promptText, jobText);
     let nextRemaining: number;
     const headers: Record<string, string> = {};
 

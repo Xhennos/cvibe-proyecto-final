@@ -25,25 +25,35 @@ interface GeminiCandidate {
   content?: { parts?: { text?: string }[] };
 }
 
+export interface CallConfig {
+  temperature?: number;
+  maxOutputTokens?: number;
+  responseMimeType?: string;
+}
+
 async function callGeminiModel(
   model: string,
   systemPrompt: string,
-  userPrompt: string
+  userPrompt: string,
+  config: CallConfig = {}
 ): Promise<string> {
   if (!API_KEY) throw new Error("GEMINI_API_KEY no configurada");
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+  const generationConfig: Record<string, unknown> = {
+    temperature: config.temperature ?? 0,
+    maxOutputTokens: config.maxOutputTokens ?? 8192,
+  };
+  if (config.responseMimeType !== undefined) {
+    generationConfig.responseMimeType = config.responseMimeType;
+  }
   const res = await fetch(`${endpoint}?key=${API_KEY}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       system_instruction: { parts: [{ text: systemPrompt }] },
       contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-      generationConfig: {
-        temperature: 0,
-        maxOutputTokens: 8192,
-        responseMimeType: "application/json",
-      },
+      generationConfig,
     }),
   });
 
@@ -67,12 +77,16 @@ async function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export async function callGemini(systemPrompt: string, userPrompt: string): Promise<string> {
+export async function callGemini(
+  systemPrompt: string,
+  userPrompt: string,
+  config?: CallConfig
+): Promise<string> {
   let lastError: Error | null = null;
   let delayMs = 1000;
   for (const model of MODELS) {
     try {
-      return await callGeminiModel(model, systemPrompt, userPrompt);
+      return await callGeminiModel(model, systemPrompt, userPrompt, config);
     } catch (err) {
       if (err instanceof GeminiTransientError) {
         console.warn(`[gemini] ${err.message} → esperando ${delayMs}ms antes del siguiente modelo`);

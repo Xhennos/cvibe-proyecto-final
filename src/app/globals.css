@@ -47,6 +47,14 @@ body {
   color: #fff;
 }
 
+.dark .text-\[\#e30613\] {
+  color: #ff3b30;
+}
+
+.dark .hover\:text-\[\#e30613\]:hover {
+  color: #ff3b30;
+}
+
 @media (max-width: 640px) {
   input,
   textarea,

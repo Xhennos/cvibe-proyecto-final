@@ -39,3 +39,24 @@ export function checkRateLimit(
   entry.count += 1;
   return { allowed: true };
 }
+
+export function consumeRateLimit(
+  key: string,
+  maxRequests: number = DEFAULT_MAX_REQUESTS
+): { allowed: boolean; remaining: number; retryAfterSec?: number } {
+  cleanup();
+  const now = Date.now();
+  const entry = store.get(key);
+
+  if (!entry || entry.resetAt <= now) {
+    store.set(key, { count: 1, resetAt: now + WINDOW_MS, max: maxRequests });
+    return { allowed: true, remaining: maxRequests - 1 };
+  }
+
+  if (entry.count >= entry.max) {
+    return { allowed: false, remaining: 0, retryAfterSec: Math.ceil((entry.resetAt - now) / 1000) };
+  }
+
+  entry.count += 1;
+  return { allowed: true, remaining: entry.max - entry.count };
+}
