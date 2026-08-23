@@ -4,6 +4,9 @@ import { addCredits, setPremium, setSubscription } from "@/lib/creditsDb";
 import { CREDITS_PER_PURCHASE } from "@/lib/credits";
 
 export async function POST(request: NextRequest) {
+  if (process.env.VERCEL_ENV === "production") {
+    return Response.json({ error: "Not found" }, { status: 404 });
+  }
   const secret = process.env.TEST_GRANT_KEY;
   if (!secret) {
     return Response.json({ error: "Not found" }, { status: 404 });

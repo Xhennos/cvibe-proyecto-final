@@ -16,6 +16,10 @@ ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS subscription_status TEXT NOT N
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS subscription_end_date TIMESTAMPTZ;
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS has_purchased BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE user_credits ADD COLUMN IF NOT EXISTS buyer_email TEXT;
+CREATE TABLE IF NOT EXISTS stripe_events (
+  event_id TEXT PRIMARY KEY,
+  processed_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 `;
 
 let tableReady = false;
@@ -147,4 +151,13 @@ export async function hasPurchased(uid: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+export async function claimStripeEvent(eventId: string): Promise<boolean> {
+  if (!(await ensureTable())) throw new Error("DB no disponible");
+  const result = await getPool().query(
+    "INSERT INTO stripe_events (event_id) VALUES ($1) ON CONFLICT (event_id) DO NOTHING RETURNING event_id",
+    [eventId]
+  );
+  return result.rows.length > 0;
 }

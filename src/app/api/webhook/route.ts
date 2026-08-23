@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { addCredits, setBuyerEmail, setPremium, setSubscription } from "@/lib/creditsDb";
+import { addCredits, claimStripeEvent, setBuyerEmail, setPremium, setSubscription } from "@/lib/creditsDb";
 
 export async function POST(request: NextRequest) {
   const sig = request.headers.get("stripe-signature");
@@ -23,8 +23,17 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "Invalid signature" }, { status: 400 });
   }
 
+  try {
+    if (!(await claimStripeEvent(event.id))) return Response.json({ received: true });
+  } catch {
+    return Response.json({ error: "Database unavailable" }, { status: 503 });
+  }
+
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
+    if (session.mode === "payment" && session.payment_status !== "paid") {
+      return Response.json({ received: true });
+    }
     const uid = session.client_reference_id;
     if (!uid) {
       console.error("[webhook] no client_reference_id in session", session.id);

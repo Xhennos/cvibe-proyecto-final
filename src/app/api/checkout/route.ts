@@ -21,6 +21,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const priceIds = {
+    basic: process.env.STRIPE_BASIC_PRICE_ID,
+    premium: process.env.STRIPE_PREMIUM_PRICE_ID,
+    subscription: process.env.STRIPE_SUBSCRIPTION_PRICE_ID,
+  };
+
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
   const siteUrl = getSiteUrl();
 
@@ -53,7 +59,7 @@ export async function POST(request: NextRequest) {
         mode: "subscription",
         managed_payments: { enabled: false },
         line_items: [
-          {
+          priceIds.subscription ? { price: priceIds.subscription, quantity: 1 } : {
             price_data: {
               currency: "usd",
               unit_amount: SUBSCRIPTION_PRICE_CENTS,
@@ -65,9 +71,9 @@ export async function POST(request: NextRequest) {
                 description: "Optimizaciones ilimitadas, PDF y carta de presentación.",
               },
             },
-            quantity: 1,
           },
         ],
+        subscription_data: { metadata: { uid: usage.uid, product } },
         ...commonParams,
       });
     } else if (product === "premium") {
@@ -75,7 +81,7 @@ export async function POST(request: NextRequest) {
         mode: "payment",
         managed_payments: { enabled: false },
         line_items: [
-          {
+          priceIds.premium ? { price: priceIds.premium, quantity: 1 } : {
             price_data: {
               currency: "usd",
               unit_amount: PREMIUM_PRICE_CENTS,
@@ -84,7 +90,6 @@ export async function POST(request: NextRequest) {
                 description: `${CREDITS_PER_PURCHASE} creditos, PDF desbloqueado y generador de carta de presentacion.`,
               },
             },
-            quantity: 1,
           },
         ],
         ...commonParams,
@@ -94,7 +99,7 @@ export async function POST(request: NextRequest) {
         mode: "payment",
         managed_payments: { enabled: false },
         line_items: [
-          {
+          priceIds.basic ? { price: priceIds.basic, quantity: 1 } : {
             price_data: {
               currency: "usd",
               unit_amount: BASIC_PRICE_CENTS,
@@ -103,7 +108,6 @@ export async function POST(request: NextRequest) {
                 description: `${CREDITS_PER_PURCHASE} creditos para optimizar tu CV con IA. PDF desbloqueado permanentemente.`,
               },
             },
-            quantity: 1,
           },
         ],
         ...commonParams,
