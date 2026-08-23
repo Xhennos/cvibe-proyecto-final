@@ -619,6 +619,7 @@ function askJob(reason: string, after: IntentId | null) {
     const text = input.trim();
     if (!text || busy) return;
     setInput("");
+    if (composerRef.current) composerRef.current.style.height = "auto";
     if (pendingAsk === "cv") {
       completeCv(text, "Pegué mi CV en el chat.");
       return;
@@ -641,6 +642,14 @@ function askJob(reason: string, after: IntentId | null) {
       addUser(text);
       handleAsk(text);
     }
+  }
+
+  function resizeComposer(value: string) {
+    setInput(value);
+    const textarea = composerRef.current;
+    if (!textarea) return;
+    textarea.style.height = "auto";
+    textarea.style.height = `${Math.min(textarea.scrollHeight, 180)}px`;
   }
 
   async function fetchJobFromUrl(url: string) {
@@ -667,14 +676,15 @@ function askJob(reason: string, after: IntentId | null) {
   }
 
   const statusText = busy ?? flash ?? [...messages].reverse().find((message) => message.role === "bot" && message.kind === "text")?.text ?? "";
+  const conversationStarted = messages.length > 0 || typing || busy !== null;
 
   return (
-    <main aria-busy={busy !== null} className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <div className="sticky top-0 z-40 flex flex-wrap items-baseline justify-between gap-6 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
+    <main aria-busy={busy !== null} className="mx-auto w-full max-w-6xl min-w-0 px-4 pb-16 sm:px-6 sm:pb-24">
+      <div className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-black bg-[var(--background)] py-2 text-[10px] font-semibold uppercase tracking-widest dark:border-[#333] sm:gap-6 sm:py-3 sm:text-[11px]">
         <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap gap-x-4 sm:gap-6">
           <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
             Buscar vacantes
           </Link>
@@ -694,24 +704,23 @@ function askJob(reason: string, after: IntentId | null) {
         </div>
       )}
 
-      <header className="grid grid-cols-12 items-end gap-6 pb-8 md:pb-10">
-        <p className="col-span-12 text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-          Cada oferta, un CV distinto
-        </p>
-        <h1 className="col-span-12 md:col-span-8 text-3xl font-bold leading-[0.95] tracking-tighter text-balance md:text-5xl">
-          Un currículum hecho para cada postulación, en 30 segundos.
-        </h1>
-        <p className="col-span-12 md:col-span-3 md:col-start-10 self-end text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
-          Pídele a tu asistente lo que necesites: adaptar tu CV, analizarlo o
-          encontrar vacantes afines. Gratis y sin cuenta.
-        </p>
-      </header>
-
       <section
         aria-label="Asistente de tu CV"
-        className="border-2 border-black bg-white dark:border-[#333] dark:bg-black"
+        className={`${conversationStarted ? "mx-auto max-w-4xl" : "mx-auto flex min-h-[calc(100svh-5rem)] max-w-[720px] flex-col justify-center"} min-w-0`}
       >
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-black bg-white px-4 py-1.5 text-[10px] font-semibold uppercase tracking-widest dark:border-[#333] dark:bg-black">
+        {!conversationStarted && (
+          <div className="mb-7 text-center sm:mb-9">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Asistente de tu CV</p>
+            <h1 className="mt-3 text-3xl font-bold leading-none tracking-tighter text-balance sm:text-5xl">
+              Un CV para cada oportunidad.
+            </h1>
+            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
+              Pídele que adapte tu CV, lo analice o encuentre vacantes afines. Gratis y sin cuenta.
+            </p>
+          </div>
+        )}
+        <div className="border-2 border-black bg-white dark:border-[#333] dark:bg-black">
+        {conversationStarted && <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-black bg-white px-4 py-1.5 text-[10px] font-semibold uppercase tracking-widest dark:border-[#333] dark:bg-black">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
@@ -750,34 +759,36 @@ function askJob(reason: string, after: IntentId | null) {
             </button>
             <span>{chatRemainingText()}</span>
           </div>
-        </div>
+        </div>}
 
         <div
           ref={threadRef}
-          className="flex h-[36vh] min-h-72 flex-col gap-4 overflow-y-auto p-4 md:h-[46vh] md:p-6"
+          className={`${conversationStarted ? "max-h-[70svh] min-h-72" : "hidden"} flex flex-col gap-4 overflow-y-auto p-4 sm:p-6`}
         >
-          <AnimatePresence initial={false}>
-            {messages.map((msg) => (
-              <MessageItem
-                key={msg.id}
-                msg={msg}
-                cvText={cvText}
-                jobText={jobText}
-                onOption={handleOption}
-                onTrack={handleTrack}
-                tracked={tracked}
-              />
-            ))}
-          </AnimatePresence>
-          {typing && !busy && <TypingBubble label="Asistente" reduce={Boolean(reduce)} />}
-          {busy && <TypingBubble label={busy} reduce={Boolean(reduce)} />}
+          <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+            <AnimatePresence initial={false}>
+              {messages.map((msg) => (
+                <MessageItem
+                  key={msg.id}
+                  msg={msg}
+                  cvText={cvText}
+                  jobText={jobText}
+                  onOption={handleOption}
+                  onTrack={handleTrack}
+                  tracked={tracked}
+                />
+              ))}
+            </AnimatePresence>
+            {typing && !busy && <TypingBubble label="Asistente" reduce={Boolean(reduce)} />}
+            {busy && <TypingBubble label={busy} reduce={Boolean(reduce)} />}
+          </div>
         </div>
 
         <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
           {statusText}
         </div>
 
-        <div className="sticky bottom-0 z-10 border-t-2 border-black bg-white p-4 dark:border-[#333] dark:bg-black">
+        <div className={`${conversationStarted ? "border-t-2" : ""} sticky bottom-0 z-10 border-black bg-white p-3 sm:p-4 dark:bg-black`}>
           {pendingAsk === "cv" && (
             <div className="mb-3">
               <CvUploadButton
@@ -800,23 +811,24 @@ function askJob(reason: string, after: IntentId | null) {
             <textarea
               ref={composerRef}
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={(e) => resizeComposer(e.target.value)}
               aria-label="Escribe una pregunta o una instrucción"
               placeholder={pendingAsk === "cv" ? "O pega aquí el texto de tu CV…" : pendingAsk === "job" ? "Pega aquí la oferta o su URL…" : "Escribe una pregunta o una instrucción…"}
-              rows={pendingAsk ? 3 : 1}
-              className="min-h-11 min-w-0 flex-1 resize-y border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
+              rows={1}
+              className="min-h-11 min-w-0 flex-1 resize-none overflow-y-auto border border-black bg-white px-3 py-2 text-sm placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
             />
             <button
               type="submit"
               disabled={!input.trim() || busy !== null}
               className="shrink-0 min-h-11 bg-black px-5 py-1 text-[11px] font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
             >
-              {pendingAsk === "cv" ? "Usar CV →" : pendingAsk === "job" ? "Usar oferta →" : "Enviar →"}
+              Enviar →
             </button>
           </form>
           <p className="mt-2 text-[11px] text-neutral-500 dark:text-neutral-400">
             El asistente solo habla de esta web: optimizar, analizar y buscar vacantes. No almacenamos tu CV.
           </p>
+        </div>
         </div>
       </section>
 
