@@ -782,7 +782,10 @@ function askJob(reason: string, after: IntentId | null) {
             <div className="mb-3">
               <CvUploadButton
                 compact
-                onText={handleComposerPdf}
+                onText={(text) => {
+                  setPendingAsk(null);
+                  handleComposerPdf(text);
+                }}
                 onError={(message) => message && botText(message)}
               />
             </div>
@@ -869,8 +872,8 @@ function MessageItem({
       className={isUser ? "flex justify-end" : "flex flex-col items-start gap-2"}
     >
       {!isUser && (
-        <span className="text-[10px] font-semibold uppercase tracking-widest text-[#e30613]">
-          Asistente
+          <span className="text-[10px] font-semibold uppercase tracking-widest text-[#e30613]">
+            CVibe
         </span>
       )}
       {msg.kind === "text" && (
