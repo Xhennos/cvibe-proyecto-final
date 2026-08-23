@@ -17,6 +17,9 @@ export const metadata: Metadata = {
     template: "%s · ATS CV Optimizer",
   },
   manifest: "/manifest.webmanifest",
+  verification: {
+    google: "lCM6oxpHAamJQVKdbHaF1EAHhSBgCm_lnt9MqNssSjI",
+  },
   description:
     "Pega tu CV y la oferta: adaptamos tu currículum a cada vacante en 30 segundos. Palabras clave, formato ATS y PDF descargable. Sin inventar experiencia.",
   keywords: [
