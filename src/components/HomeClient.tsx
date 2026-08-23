@@ -101,13 +101,19 @@ export default function HomeClient({
     Promise.resolve()
       .then(() => sessionStorage.getItem("atscv_pending"))
       .then((raw) => {
-        if (!raw) return;
-        const pending = JSON.parse(raw) as { cv?: string; job?: string };
-        if (pending.cv) setCvText(pending.cv);
+        const pending = raw ? (JSON.parse(raw) as { cv?: string; job?: string }) : {};
+        const savedCv = localStorage.getItem("atscv_profile_text") ?? "";
+        if (pending.cv || savedCv) setCvText(pending.cv || savedCv);
         if (pending.job) setJobText(pending.job);
-        sessionStorage.removeItem("atscv_pending");
+        if (raw) sessionStorage.removeItem("atscv_pending");
       })
       .catch(() => {});
+  }
+
+  function handleCvChange(value: string) {
+    setCvText(value);
+    if (value.trim()) localStorage.setItem("atscv_profile_text", value);
+    else localStorage.removeItem("atscv_profile_text");
   }
 
   async function handleOptimize(cv: string = cvText, job: string = jobText) {
@@ -249,7 +255,7 @@ export default function HomeClient({
   ].join("\n");
 
   function useExample() {
-    setCvText(SAMPLE_CV);
+    handleCvChange(SAMPLE_CV);
     if (mode === "scan") {
       setJobText("");
       handleScan(SAMPLE_CV);
@@ -323,7 +329,7 @@ export default function HomeClient({
             Solo mi CV
           </button>
         </div>
-        <CvInput value={cvText} onChange={setCvText} wide={mode === "scan"} />
+       <CvInput value={cvText} onChange={handleCvChange} wide={mode === "scan"} />
         {mode === "optimize" && <JobInput value={jobText} onChange={setJobText} />}
       </div>
 
