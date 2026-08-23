@@ -3,14 +3,14 @@ import { buildCvProfile } from "@/lib/cvProfile";
 import { cookieHeader, getUsageState } from "@/lib/usage";
 import { deleteProfile, getProfile, saveProfile } from "@/lib/profileDb";
 import { normalizeText } from "@/lib/text";
-import { getCurrentUser } from "@/lib/auth";
+import { getClerkIdentity } from "@/lib/clerk";
 
 const MAX_PROFILE_TEXT = 15_000;
 
 export async function GET(request: NextRequest) {
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
   try {
-    const user = await getCurrentUser(request);
+    const user = await getClerkIdentity();
     const profile = await getProfile(usage.uid, user?.id);
     const response = Response.json(profile ? { exists: true, ...profile } : { exists: false });
     response.headers.set("Set-Cookie", cookieHeader(usage.token));
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
-  const user = await getCurrentUser(request);
+  const user = await getClerkIdentity();
   let body: { source_text?: unknown };
   try {
     body = await request.json();
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
-  const user = await getCurrentUser(request);
+  const user = await getClerkIdentity();
   try {
     await deleteProfile(usage.uid, user?.id);
     const response = Response.json({ ok: true });
