@@ -171,13 +171,6 @@ export default function ChatHome({
   useEffect(() => {
     refreshUsage();
     restorePending();
-    const t = window.setTimeout(() => {
-      botOptions(
-        "¡Hola! Soy tu asistente de CV. ¿Qué quieres hacer?",
-        primaryOptions()
-      );
-    }, 350);
-    return () => window.clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -721,6 +714,20 @@ function askJob(reason: string, after: IntentId | null) {
                 Oferta objetivo cargada
               </p>
             )}
+            <div className="mt-7 flex flex-wrap justify-center gap-2">
+              {primaryOptions().map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => handleOption(option)}
+                  className={option.primary
+                    ? "inline-flex min-h-11 items-center border-2 border-black bg-black px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-[#e30613] hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:bg-[#f5f5f5] dark:text-[#0a0a0a] dark:hover:border-[#ff3b30] dark:hover:bg-[#ff3b30]"
+                    : "inline-flex min-h-11 items-center border-2 border-black bg-white px-4 py-2 text-sm font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:bg-black dark:text-[#f5f5f5] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
           </div>
         )}
         <div className="border-2 border-black bg-white dark:border-[#333] dark:bg-black">
