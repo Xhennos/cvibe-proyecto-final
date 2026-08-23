@@ -711,10 +711,10 @@ function askJob(reason: string, after: IntentId | null) {
           <div className="mb-7 text-center sm:mb-9">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Asistente de tu CV</p>
             <h1 className="mt-3 text-3xl font-bold leading-none tracking-tighter text-balance sm:text-5xl">
-              Un CV para cada oportunidad.
+              Un currículum hecho para cada postulación, en 30 segundos.
             </h1>
             <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
-              Pídele que adapte tu CV, lo analice o encuentre vacantes afines. Gratis y sin cuenta.
+              Pídele a tu asistente lo que necesites: adaptar tu CV, analizarlo o encontrar vacantes afines. Gratis y sin cuenta.
             </p>
             {initialJobText && (
               <p className="mt-4 text-[11px] font-semibold uppercase tracking-widest text-[#b0000a] dark:text-[#ff3b30]">
