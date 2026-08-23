@@ -38,7 +38,7 @@ export default function JobInput({ value, onChange }: Props) {
   }
 
   return (
-    <div className="col-span-12 md:col-span-5 flex flex-col gap-3">
+    <div aria-busy={busy} className="col-span-12 md:col-span-5 flex flex-col gap-3">
       <span className="text-[11px] font-semibold uppercase tracking-widest">
         02 — Vacante
       </span>
@@ -56,6 +56,7 @@ export default function JobInput({ value, onChange }: Props) {
           type="button"
           onClick={handleFetch}
           disabled={busy || !url.trim()}
+          aria-busy={busy}
           className="shrink-0 min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a] dark:focus-visible:ring-[#f5f5f5] dark:focus-visible:ring-offset-[#0a0a0a]"
         >
           {busy ? "…" : "Obtener ↓"}
@@ -69,7 +70,7 @@ export default function JobInput({ value, onChange }: Props) {
         rows={14}
         className="border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black resize-y dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
       />
-      {error && <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">{error}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-[#e30613]">{error}</p>}
     </div>
   );
 }

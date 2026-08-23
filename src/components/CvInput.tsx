@@ -32,7 +32,7 @@ export default function CvInput({ value, onChange, wide }: Props) {
         rows={14}
         className="border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 focus:outline-none focus:ring-2 focus:ring-black resize-y dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
       />
-      {error && <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">{error}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-[#e30613]">{error}</p>}
     </div>
   );
 }

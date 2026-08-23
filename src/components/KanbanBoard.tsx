@@ -181,12 +181,12 @@ export default function KanbanBoard({
           >
             Añadir al embudo →
           </button>
-          {error && <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">{error}</p>}
+          {error && <p role="alert" className="text-sm font-medium text-[#e30613]">{error}</p>}
         </div>
       </form>
 
       {!hydrated ? (
-        <p className="mt-12 text-sm text-neutral-500 dark:text-neutral-400">Cargando tu embudo…</p>
+        <p role="status" className="mt-12 text-sm text-neutral-500 dark:text-neutral-400">Cargando tu embudo…</p>
       ) : items.length === 0 ? (
         <p className="mt-12 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
           Aún no tienes ofertas en seguimiento. Añade una arriba o pulsa{" "}

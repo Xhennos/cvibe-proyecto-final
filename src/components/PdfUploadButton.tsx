@@ -39,9 +39,10 @@ export default function PdfUploadButton({ onText, onError, className }: Props) {
         type="button"
         onClick={() => fileRef.current?.click()}
         disabled={busy}
+        aria-busy={busy}
         className={className}
       >
-        {busy ? "Leyendo PDF…" : "Subir PDF ↑"}
+        {busy ? <span role="status">Leyendo PDF…</span> : "Subir PDF ↑"}
       </button>
       <input
         ref={fileRef}

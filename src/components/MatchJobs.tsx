@@ -48,7 +48,7 @@ export default function MatchJobs() {
   }
 
   return (
-    <section aria-label="Búsqueda de vacantes" className="mt-16 border-t-2 border-black pt-12 dark:border-[#333]">
+    <section aria-label="Búsqueda de vacantes" aria-busy={loading} className="mt-16 border-t-2 border-black pt-12 dark:border-[#333]">
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 md:col-span-8">
           <div className="flex items-baseline justify-between gap-4">
@@ -69,15 +69,15 @@ export default function MatchJobs() {
             placeholder="Pega aquí el contenido de tu CV o súbelo en PDF…"
             className="mt-2 w-full resize-y border border-black bg-white p-4 text-sm leading-relaxed placeholder-neutral-600 outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:placeholder-neutral-500 dark:focus:ring-[#f5f5f5]"
           />
-          {pdfError && <p role="status" aria-live="polite" className="mt-2 text-sm font-medium text-[#e30613]">{pdfError}</p>}
+          {pdfError && <p role="alert" className="mt-2 text-sm font-medium text-[#e30613]">{pdfError}</p>}
           <button
             onClick={handleMatch}
             disabled={cvText.trim().length < 20 || loading}
             className="mt-4 bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] disabled:cursor-not-allowed disabled:opacity-30 active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
           >
-            {loading ? "Buscando…" : "Buscar vacantes →"}
+            {loading ? <span role="status">Buscando…</span> : "Buscar vacantes →"}
           </button>
-          {error && <p role="status" aria-live="polite" className="mt-4 text-sm font-medium text-[#e30613]">{error}</p>}
+          {error && <p role="alert" className="mt-4 text-sm font-medium text-[#e30613]">{error}</p>}
         </div>
       </div>
 

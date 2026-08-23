@@ -23,7 +23,7 @@
   --pricing-accent: #ff3b30;
   --pricing-cta: #f5f5f5;
   --pricing-muted: #a3a3a3;
-  --pricing-border: #262626;
+  --pricing-border: #737373;
 }
 
 @theme inline {
@@ -151,4 +151,9 @@ body {
       transform: none;
     }
   }
+}
+
+.dark [class*="dark:border-[#333]"],
+.dark [class*="dark:border-neutral-800"] {
+  border-color: #737373;
 }

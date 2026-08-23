@@ -641,21 +641,22 @@ export default function ChatHome({
   }
 
   const chatCvBusy = busy !== null;
+  const statusText = busy ?? flash ?? [...messages].reverse().find((message) => message.role === "bot" && message.kind === "text")?.text ?? "";
 
   return (
     <main aria-busy={busy !== null} className="mx-auto w-full max-w-6xl px-6 pb-24">
       <div className="sticky top-0 z-40 flex flex-wrap items-baseline justify-between gap-6 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
-        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
           ATS CV Optimizer
         </Link>
         <div className="flex gap-6">
-          <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+          <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
             Buscar vacantes
           </Link>
-          <Link href="/tablero" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+          <Link href="/tablero" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
             Mi embudo
           </Link>
-          <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+          <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
             Planes
           </Link>
           {usage?.subscribed && <span className="text-[#e30613]">PRO</span>}
@@ -664,7 +665,7 @@ export default function ChatHome({
 
       {flash && (
         <div className="mb-6 border-2 border-black bg-black px-6 py-3 text-[11px] font-semibold uppercase tracking-widest text-white dark:border-[#333] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]">
-          <span role="status" aria-live="polite">{flash}</span>
+          <span>{flash}</span>
         </div>
       )}
 
@@ -728,7 +729,6 @@ export default function ChatHome({
 
         <div
           ref={threadRef}
-          aria-live="polite"
           className="flex h-[36vh] min-h-72 flex-col gap-4 overflow-y-auto p-4 md:h-[46vh] md:p-6"
         >
           <AnimatePresence initial={false}>
@@ -752,6 +752,10 @@ export default function ChatHome({
           </AnimatePresence>
           {typing && !busy && <TypingBubble label="Asistente" reduce={Boolean(reduce)} />}
           {busy && <TypingBubble label={busy} reduce={Boolean(reduce)} />}
+        </div>
+
+        <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+          {statusText}
         </div>
 
         <div className="sticky bottom-0 z-10 border-t-2 border-black bg-white p-4 dark:border-[#333] dark:bg-black">
@@ -1021,7 +1025,7 @@ function MatchResultBody({
           <div className="mt-4 flex items-center gap-4">
             <Link
               href={`/ofertas/${o.slug}`}
-              className="inline-flex min-h-11 items-center text-sm font-semibold uppercase tracking-widest text-[#e30613] hover:underline"
+              className="inline-flex min-h-11 items-center text-sm font-semibold uppercase tracking-widest text-[#e30613] hover:underline focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2"
             >
               Ver vacante →
             </Link>

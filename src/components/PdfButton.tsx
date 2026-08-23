@@ -68,8 +68,8 @@ export default function PdfButton({
             : "bg-black text-white enabled:hover:bg-[#e30613] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
         }`}
       >
-        {generating ? (
-          <span className="inline-flex items-center gap-2">
+          {generating ? (
+          <span role="status" className="inline-flex items-center gap-2">
             <svg
               className="size-4 motion-safe:animate-spin"
               viewBox="0 0 24 24"
@@ -88,7 +88,7 @@ export default function PdfButton({
         )}
       </button>
       {error && (
-        <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">
+        <p role="alert" className="text-sm font-medium text-[#e30613]">
           {error}
         </p>
       )}

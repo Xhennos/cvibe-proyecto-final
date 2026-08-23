@@ -71,11 +71,12 @@ export default function CoverLetterButton({
       <button
         onClick={handleGenerate}
         disabled={loading}
+        aria-busy={loading}
         className="border border-black px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
       >
-        {loading ? "Generando…" : "Generar carta de presentación →"}
+        {loading ? <span role="status">Generando…</span> : "Generar carta de presentación →"}
       </button>
-      {error && <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">{error}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-[#e30613]">{error}</p>}
       {letter && (
         <div className="space-y-3">
           <div className="border border-black p-6 dark:border-[#333]">

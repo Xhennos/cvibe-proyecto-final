@@ -74,6 +74,7 @@ export default function CvUploadButton({ onText, onError }: Props) {
       }}
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
+      aria-busy={busy}
       className={`border-2 border-dashed p-5 transition-colors dark:border-[#333] ${
         dragging ? "border-[#e30613] bg-red-50 dark:border-[#ff3b30] dark:bg-[#1a0a0a]" : "border-black"
       }`}
@@ -91,13 +92,13 @@ export default function CvUploadButton({ onText, onError }: Props) {
         disabled={busy}
         className="min-h-11 w-full border border-black px-4 py-2 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
       >
-        {busy ? "Leyendo documento…" : fileName ? "Reemplazar CV" : "Adjuntar CV"}
+        {busy ? <span role="status">Leyendo documento…</span> : fileName ? "Reemplazar CV" : "Adjuntar CV"}
       </button>
       <p className="mt-3 text-center text-sm text-neutral-600 dark:text-neutral-400">
         Arrastra aquí tu archivo o selecciónalo. PDF o DOCX, máximo 10 MB.
       </p>
       {fileName && (
-        <p className="mt-2 truncate text-center text-xs font-semibold" title={fileName} aria-live="polite">
+        <p role="status" className="mt-2 truncate text-center text-xs font-semibold" title={fileName}>
           CV cargado: {fileName}
         </p>
       )}

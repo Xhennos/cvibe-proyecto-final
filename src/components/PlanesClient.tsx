@@ -324,7 +324,7 @@ export default function PlanesClient() {
           </>
         )}
         {error && (
-          <p role="status" aria-live="polite" className="mt-6 text-sm font-medium text-[#e30613]">
+          <p role="alert" className="mt-6 text-sm font-medium text-[#e30613]">
             {error}
           </p>
         )}

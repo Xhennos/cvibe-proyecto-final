@@ -335,7 +335,7 @@ export default function HomeClient({
             className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 enabled:active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
           >
             {loading ? (
-              <span className="inline-flex items-center gap-2">
+                <span role="status" aria-live="polite" className="inline-flex items-center gap-2">
                 <svg
                   className="size-4 motion-safe:animate-spin"
                   viewBox="0 0 24 24"
@@ -403,7 +403,7 @@ export default function HomeClient({
         )}
         {error && (
           <div className="flex flex-col items-start gap-2">
-            <p role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">
+            <p role="alert" className="text-sm font-medium text-[#e30613]">
               {error}
             </p>
             {showUpgrade && (
