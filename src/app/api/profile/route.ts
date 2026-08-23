@@ -3,13 +3,15 @@ import { buildCvProfile } from "@/lib/cvProfile";
 import { cookieHeader, getUsageState } from "@/lib/usage";
 import { deleteProfile, getProfile, saveProfile } from "@/lib/profileDb";
 import { normalizeText } from "@/lib/text";
+import { getCurrentUser } from "@/lib/auth";
 
 const MAX_PROFILE_TEXT = 15_000;
 
 export async function GET(request: NextRequest) {
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
   try {
-    const profile = await getProfile(usage.uid);
+    const user = await getCurrentUser(request);
+    const profile = await getProfile(usage.uid, user?.id);
     const response = Response.json(profile ? { exists: true, ...profile } : { exists: false });
     response.headers.set("Set-Cookie", cookieHeader(usage.token));
     return response;
@@ -20,6 +22,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
+  const user = await getCurrentUser(request);
   let body: { source_text?: unknown };
   try {
     body = await request.json();
@@ -36,7 +39,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const profile = buildCvProfile(sourceText);
-    await saveProfile(usage.uid, sourceText, profile);
+    await saveProfile(usage.uid, sourceText, profile, user?.id);
     const response = Response.json({ ok: true, profile });
     response.headers.set("Set-Cookie", cookieHeader(usage.token));
     return response;
@@ -47,8 +50,9 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
+  const user = await getCurrentUser(request);
   try {
-    await deleteProfile(usage.uid);
+    await deleteProfile(usage.uid, user?.id);
     const response = Response.json({ ok: true });
     response.headers.set("Set-Cookie", cookieHeader(usage.token));
     return response;

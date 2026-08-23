@@ -305,6 +305,9 @@ export default function HomeClient({
           <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
             Planes
           </Link>
+          <Link href="/login" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+            Entrar
+          </Link>
           {usage?.subscribed && (
             <span className="text-[#e30613]">PRO</span>
           )}

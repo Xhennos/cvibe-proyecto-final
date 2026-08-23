@@ -33,7 +33,7 @@ describe("profileDb", () => {
     queryMock.mockResolvedValue({ rows: [] });
     await expect(saveProfile("uid-x", "CV original", profile)).resolves.toBeUndefined();
     expect(queryMock).toHaveBeenCalledTimes(2);
-    expect(queryMock.mock.calls[1][1]).toEqual(["uid-x", "CV original", JSON.stringify(profile)]);
+    expect(queryMock.mock.calls[1][1]).toEqual(["uid-x", "CV original", JSON.stringify(profile), null]);
   });
 
   it("deletes the profile", async () => {
