@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ChatHome from "@/components/ChatHome";
+import HomeClient from "@/components/HomeClient";
 import { getOfertaBySlug } from "@/lib/data";
 import { formatOferta } from "@/lib/ofertas";
 import { orgJsonLd, websiteJsonLd, faqJsonLd, siteFaqItems } from "@/lib/seo";
@@ -33,7 +33,7 @@ export default async function Home({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(siteFaqItems)) }}
       />
-      <ChatHome
+      <HomeClient
         initialJobText={ofertaData ? formatOferta(ofertaData) : ""}
         purchased={purchased === "1"}
         product={product || "basic"}
