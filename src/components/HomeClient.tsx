@@ -13,7 +13,7 @@ import CoverLetterButton from "@/components/CoverLetterButton";
 import CvInput from "@/components/CvInput";
 import JobInput from "@/components/JobInput";
 import ScanResult from "@/components/ScanResult";
-import { UserButton } from "@clerk/nextjs";
+import SiteHeader from "@/components/SiteHeader";
 import Link from "next/link";
 
 type UsageData = {
@@ -47,7 +47,6 @@ export default function HomeClient({
   const [error, setError] = useState<string | null>(null);
   const [showUpgrade, setShowUpgrade] = useState(false);
   const [usage, setUsage] = useState<UsageData | null>(null);
-  const [accountEmail, setAccountEmail] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(
     purchased
       ? product === "subscription"
@@ -66,12 +65,6 @@ export default function HomeClient({
   useEffect(() => {
     refreshUsage();
     restorePendingCv();
-    fetch("/api/auth/me")
-      .then((response) => response.json())
-      .then((data: { authenticated?: boolean; email?: string }) => {
-        if (data.authenticated && data.email) setAccountEmail(data.email);
-      })
-      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -299,54 +292,7 @@ export default function HomeClient({
 
   return (
     <main aria-busy={loading} className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <div className="sticky top-0 z-40 flex flex-wrap items-baseline justify-between gap-6 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
-        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-          CVibe
-        </Link>
-        <div className="flex gap-6">
-          <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Buscar vacantes
-          </Link>
-          <Link href="/tablero" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Mi embudo
-          </Link>
-          <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Planes
-          </Link>
-          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
-            <>
-              {accountEmail ? (
-                <>
-                <Link href="/cuenta" className="-mx-2 inline-flex min-h-11 items-center px-2 text-[#e30613] hover:underline focus-visible:underline focus-visible:decoration-2">
-                  Mi perfil
-                </Link>
-                <span className="inline-flex size-8 items-center justify-center self-center rounded-full border border-black bg-white p-0.5 dark:border-[#737373] dark:bg-[#111111]" title={accountEmail ?? "Mi perfil"}>
-                  <UserButton
-                    appearance={{
-                      elements: {
-                        avatarBox: "size-6",
-                        userButtonPopoverCard: "rounded-none border border-black shadow-xl dark:border-[#737373] dark:bg-[#111111]",
-                      },
-                    }}
-                  />
-                </span>
-                </>
-              ) : (
-                <Link href="/login" className="-mx-2 inline-flex min-h-11 items-center px-2 text-[#e30613] hover:underline focus-visible:underline focus-visible:decoration-2">
-                  Entrar →
-                </Link>
-              )}
-            </>
-          ) : (
-            <Link href="/login" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-              Entrar →
-            </Link>
-          )}
-          {usage?.subscribed && (
-            <span className="text-[#e30613]">PRO</span>
-          )}
-        </div>
-      </div>
+      <SiteHeader />
 
       <header className="grid grid-cols-12 gap-6 py-16 md:py-24">
         <p className="col-span-12 text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">

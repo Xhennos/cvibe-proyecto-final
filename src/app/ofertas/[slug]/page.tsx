@@ -5,6 +5,7 @@ import { getAllOfertas, getOfertaBySlug } from "@/lib/data";
 import SaveOfferButton from "@/components/SaveOfferButton";
 import { getSiteUrl } from "@/lib/site";
 import { jobPostingJsonLd } from "@/lib/seo";
+import SiteHeader from "@/components/SiteHeader";
 
 export const dynamicParams = false;
 
@@ -59,20 +60,7 @@ export default async function OfertaPage({
           __html: JSON.stringify(jobPostingJsonLd(oferta)),
         }}
       />
-      <div className="sticky top-0 z-40 flex flex-wrap items-baseline justify-between gap-6 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
-        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-          CVibe
-        </Link>
-        <div className="flex gap-6">
-          <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Buscar vacantes
-          </Link>
-          <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Planes
-          </Link>
-          <span className="text-neutral-500 dark:text-neutral-400">Ofertas de ejemplo</span>
-        </div>
-      </div>
+      <SiteHeader />
 
       <header className="grid grid-cols-12 gap-6 py-16">
         <div className="col-span-12 md:col-span-8">

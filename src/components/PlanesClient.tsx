@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
 import { FREE_LIMIT } from "@/lib/usage";
 import {
   CREDITS_PER_PURCHASE,
@@ -105,20 +106,7 @@ export default function PlanesClient() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <nav className="sticky top-0 z-40 flex flex-wrap items-baseline justify-between gap-6 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
-        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-          CVibe
-        </Link>
-        <div className="flex gap-6">
-          <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Buscar vacantes
-          </Link>
-          <Link href="/tablero" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Mi embudo
-          </Link>
-          <span>Planes</span>
-        </div>
-      </nav>
+      <SiteHeader active="planes" />
 
       <header className="grid grid-cols-12 gap-6 py-16">
         <div className="col-span-12 md:col-span-8">

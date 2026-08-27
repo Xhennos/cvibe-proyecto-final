@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import SiteHeader from "@/components/SiteHeader";
 import { AtsResponse, ScanResponse } from "@/lib/types";
 import { FREE_LIMIT } from "@/lib/usage";
 import { CREDITS_PER_PURCHASE } from "@/lib/credits";
@@ -672,23 +673,7 @@ function askJob(reason: string, after: IntentId | null) {
 
   return (
     <main aria-busy={busy !== null} className="mx-auto w-full max-w-6xl min-w-0 px-4 pb-16 sm:px-6 sm:pb-24">
-      <div className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-black bg-[var(--background)] py-2 text-[10px] font-semibold uppercase tracking-widest dark:border-[#333] sm:gap-6 sm:py-3 sm:text-[11px]">
-        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
-          CVibe
-        </Link>
-        <div className="flex flex-wrap gap-x-4 sm:gap-6">
-          <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
-            Buscar vacantes
-          </Link>
-          <Link href="/tablero" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
-            Mi embudo
-          </Link>
-          <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 focus-visible:underline focus-visible:decoration-2">
-            Planes
-          </Link>
-          {usage?.subscribed && <span className="text-[#e30613]">PRO</span>}
-        </div>
-      </div>
+      <SiteHeader />
 
       {flash && (
         <div className="mb-6 border-2 border-black bg-black px-6 py-3 text-[11px] font-semibold uppercase tracking-widest text-white dark:border-[#333] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]">

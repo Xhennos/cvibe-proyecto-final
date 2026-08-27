@@ -4,6 +4,7 @@ import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CvProfile } from "@/lib/cvProfile";
+import SiteHeader from "@/components/SiteHeader";
 
 type AccountClientProps = {
   email: string;
@@ -50,14 +51,7 @@ export default function AccountClient({ email }: AccountClientProps) {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <header className="flex flex-wrap items-center justify-between gap-6 border-b border-black py-4 dark:border-[#333]">
-        <Link href="/" className="text-xs font-black uppercase tracking-[0.22em] text-[#e30613]">CVibe</Link>
-        <nav className="flex flex-wrap items-center gap-6 text-[11px] font-semibold uppercase tracking-widest">
-          <Link href="/" className="hover:text-[#e30613]">Optimizar CV</Link>
-          <Link href="/vacantes" className="hover:text-[#e30613]">Buscar vacantes</Link>
-          <span className="text-[#e30613]">Mi cuenta</span>
-        </nav>
-      </header>
+      <SiteHeader active="cuenta" />
 
       <section className="grid grid-cols-12 gap-6 border-b-2 border-black py-14 dark:border-[#333] md:py-20">
         <div className="col-span-12 md:col-span-8">

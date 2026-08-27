@@ -3,6 +3,7 @@ import Link from "next/link";
 import { GUIAS } from "@/lib/guia";
 import { getSiteUrl } from "@/lib/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import SiteHeader from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "Guías para adaptar tu CV a cada oferta y conseguir entrevistas",
@@ -40,19 +41,7 @@ export default function GuiaIndex() {
           ),
         }}
       />
-      <div className="sticky top-0 z-40 flex flex-wrap items-baseline justify-between gap-6 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
-        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-          CVibe
-        </Link>
-        <div className="flex gap-6">
-          <Link href="/vacantes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Buscar vacantes
-          </Link>
-          <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-            Planes
-          </Link>
-        </div>
-      </div>
+      <SiteHeader active="guia" />
 
       <header className="py-16 md:py-24">
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
