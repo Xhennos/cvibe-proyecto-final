@@ -24,23 +24,63 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-8">
-      <SignIn
-        routing="hash"
-        appearance={{
-          variables: {
-            colorPrimary: "#E30613",
-            fontFamily: "var(--font-inter)",
-            borderRadius: "0px",
-          },
-          elements: {
-            card: "border border-black shadow-none dark:border-[#737373] dark:bg-[#111111]",
-            headerTitle: "tracking-tight",
-            formButtonPrimary: "bg-black hover:bg-[#E30613] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]",
-            footerActionLink: "text-[#b0000a] dark:text-[#ff3b30]",
-          },
-        }}
-      />
+    <main className="relative min-h-screen overflow-hidden bg-[#f4f1ed] px-4 py-6 dark:bg-[#0a0a0a] sm:px-8 sm:py-10">
+      <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#e30613] opacity-10 blur-3xl dark:opacity-20" />
+      <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl items-center gap-8 lg:grid-cols-[1fr_440px] lg:gap-20">
+        <section className="hidden lg:block">
+          <Link href="/" className="text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">CVibe</Link>
+          <p className="mt-16 max-w-xl text-[clamp(3.5rem,7vw,6.8rem)] font-black leading-[0.86] tracking-[-0.08em] text-[#111111] dark:text-[#f5f5f5]">
+            Tu mejor CV empieza aquí.
+          </p>
+          <div className="mt-14 grid max-w-xl grid-cols-2 gap-px border border-black bg-black dark:border-[#737373] dark:bg-[#737373]">
+            {[
+              ["01", "Recupera tu CV", "Guarda tu perfil y vuelve a usarlo en cada postulación."],
+              ["02", "Adapta cada oferta", "Un CV distinto para lo que cada empresa busca."],
+            ].map(([number, title, text]) => (
+              <div key={number} className="bg-[#f4f1ed] p-5 dark:bg-[#111111]">
+                <span className="text-2xl font-black text-[#e30613]">{number}</span>
+                <h2 className="mt-8 text-sm font-bold uppercase tracking-wider text-[#111111] dark:text-[#f5f5f5]">{title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto w-full max-w-md">
+          <div className="mb-6 flex items-center justify-between lg:hidden">
+            <Link href="/" className="text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">CVibe</Link>
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">Tu espacio de trabajo</span>
+          </div>
+          <div className="border border-black bg-white p-5 shadow-[10px_10px_0_#e30613] dark:border-[#737373] dark:bg-[#111111] dark:shadow-[10px_10px_0_#7f1d1d] sm:p-8">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Tu espacio de trabajo</p>
+            <h1 className="mt-3 text-3xl font-black tracking-tight text-[#111111] dark:text-[#f5f5f5]">Entra a tu perfil.</h1>
+            <p className="mt-3 mb-8 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+              Recupera tu CV guardado, tus créditos y todo lo que ya has preparado para tus postulaciones.
+            </p>
+            <SignIn
+              routing="hash"
+              appearance={{
+                variables: {
+                  colorPrimary: "#E30613",
+                  fontFamily: "var(--font-inter)",
+                  borderRadius: "0px",
+                },
+                elements: {
+                  card: "w-full border-0 bg-transparent p-0 shadow-none",
+                  headerTitle: "tracking-tight",
+                  formButtonPrimary: "bg-black hover:bg-[#E30613] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]",
+                  footerActionLink: "text-[#b0000a] dark:text-[#ff3b30]",
+                  socialButtonsBlockButton: "rounded-none border-black dark:border-[#737373]",
+                  formFieldInput: "rounded-none border-black dark:border-[#737373] dark:bg-[#0a0a0a]",
+                },
+              }}
+            />
+          </div>
+          <p className="mt-6 text-center text-[10px] font-semibold uppercase tracking-widest text-neutral-500">
+            Tus datos quedan asociados a tu cuenta de forma segura.
+          </p>
+        </section>
+      </div>
     </main>
   );
 }

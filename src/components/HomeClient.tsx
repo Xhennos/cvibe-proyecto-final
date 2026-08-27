@@ -13,6 +13,7 @@ import CoverLetterButton from "@/components/CoverLetterButton";
 import CvInput from "@/components/CvInput";
 import JobInput from "@/components/JobInput";
 import ScanResult from "@/components/ScanResult";
+import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 
 type UsageData = {
@@ -312,9 +313,35 @@ export default function HomeClient({
           <Link href="/planes" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
             Planes
           </Link>
-          <Link href="/login" className="-mx-2 inline-flex min-h-11 max-w-44 items-center truncate px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2" title={accountEmail ?? "Entrar"}>
-            {accountEmail ?? "Entrar"}
-          </Link>
+          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
+            <>
+              {accountEmail ? (
+                <>
+                <span className="-mx-2 inline-flex min-h-11 items-center px-2 text-[#e30613]">
+                  Mi perfil
+                </span>
+                <span className="inline-flex size-8 items-center justify-center self-center rounded-full border border-black bg-white p-0.5 dark:border-[#737373] dark:bg-[#111111]" title={accountEmail ?? "Mi perfil"}>
+                  <UserButton
+                    appearance={{
+                      elements: {
+                        avatarBox: "size-6",
+                        userButtonPopoverCard: "rounded-none border border-black shadow-xl dark:border-[#737373] dark:bg-[#111111]",
+                      },
+                    }}
+                  />
+                </span>
+                </>
+              ) : (
+                <Link href="/login" className="-mx-2 inline-flex min-h-11 items-center px-2 text-[#e30613] hover:underline focus-visible:underline focus-visible:decoration-2">
+                  Entrar →
+                </Link>
+              )}
+            </>
+          ) : (
+            <Link href="/login" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
+              Entrar →
+            </Link>
+          )}
           {usage?.subscribed && (
             <span className="text-[#e30613]">PRO</span>
           )}

@@ -13,14 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: node scripts/scrape.mjs
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm scrape
       - name: Embed offers
-        run: node scripts/embed.mjs
+        run: pnpm embed
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
