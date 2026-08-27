@@ -317,9 +317,9 @@ export default function HomeClient({
             <>
               {accountEmail ? (
                 <>
-                <span className="-mx-2 inline-flex min-h-11 items-center px-2 text-[#e30613]">
+                <Link href="/cuenta" className="-mx-2 inline-flex min-h-11 items-center px-2 text-[#e30613] hover:underline focus-visible:underline focus-visible:decoration-2">
                   Mi perfil
-                </span>
+                </Link>
                 <span className="inline-flex size-8 items-center justify-center self-center rounded-full border border-black bg-white p-0.5 dark:border-[#737373] dark:bg-[#111111]" title={accountEmail ?? "Mi perfil"}>
                   <UserButton
                     appearance={{
