@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "ATS CV Optimizer",
-    short_name: "ATS CV",
+    name: "CVibe",
+    short_name: "CVibe",
     description:
       "Optimiza tu CV para pasar filtros ATS: score de afinidad, CV reescrito con palabras clave y PDF descargable.",
     start_url: "/",

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "ATS CV Optimizer — Optimiza tu CV para pasar filtros ATS";
+export const alt = "CVibe — Adapta tu CV a cada oferta";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,7 +21,7 @@ export default function OgImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <span style={{ fontSize: 28, fontWeight: 400 }}>ATS CV OPTIMIZER</span>
+          <span style={{ fontSize: 28, fontWeight: 400 }}>CVIBE</span>
           <span style={{ fontSize: 28, fontWeight: 700, color: "#E30613" }}>·</span>
         </div>
         <div

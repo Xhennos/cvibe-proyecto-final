@@ -1,6 +1,6 @@
 "use client";
 
-import { UserProfile } from "@clerk/nextjs";
+import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CvProfile } from "@/lib/cvProfile";
@@ -122,19 +122,26 @@ export default function AccountClient({ email }: AccountClientProps) {
           )}
           {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && (
             <section>
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Datos de acceso</p>
-              <UserProfile
-                routing="hash"
-                appearance={{
-                  variables: { colorPrimary: "#E30613", fontFamily: "var(--font-inter)", borderRadius: "0px" },
-                  elements: {
-                    rootBox: "w-full",
-                    card: "w-full border border-black shadow-none dark:border-[#737373] dark:bg-[#111111]",
-                    navbar: "border-b border-black dark:border-[#737373]",
-                    pageScrollBox: "dark:bg-[#111111]",
-                  },
-                }}
-              />
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Cuenta CVibe</p>
+              <div className="border border-black bg-[#f4f1ed] p-6 dark:border-[#737373] dark:bg-[#111111]">
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex size-14 items-center justify-center rounded-full border-2 border-black bg-white p-1 dark:border-[#737373] dark:bg-[#0a0a0a]">
+                    <UserButton
+                      appearance={{
+                        elements: {
+                          avatarBox: "size-10",
+                          userButtonPopoverCard: "rounded-none border border-black shadow-xl dark:border-[#737373] dark:bg-[#111111]",
+                        },
+                      }}
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-xl font-black tracking-tight">Tu identidad</h2>
+                    <p className="mt-1 truncate text-sm text-neutral-600 dark:text-neutral-400" title={email}>{email}</p>
+                  </div>
+                </div>
+                <p className="mt-6 border-t border-black pt-4 text-sm leading-relaxed text-neutral-600 dark:border-[#333] dark:text-neutral-400">Gestiona tu correo, seguridad y métodos de acceso desde el menú de tu avatar.</p>
+              </div>
             </section>
           )}
         </aside>

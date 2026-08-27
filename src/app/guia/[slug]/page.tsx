@@ -117,7 +117,7 @@ export default async function GuiaPage({
       />
       <div className="sticky top-0 z-40 flex flex-wrap items-baseline justify-between gap-6 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
         <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-          ATS CV Optimizer
+          CVibe
         </Link>
         <div className="flex gap-6">
           <Link href="/guia" className="-mx-2 inline-flex min-h-11 items-center px-2 hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2">
@@ -177,7 +177,7 @@ export default async function GuiaPage({
       )}
 
       <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between dark:border-[#333]">
-        <span>ATS CV Optimizer</span>
+        <span>CVibe</span>
         <span className="text-neutral-500 dark:text-neutral-400">Hecho con IA · Sin datos personales almacenados</span>
       </footer>
     </main>
