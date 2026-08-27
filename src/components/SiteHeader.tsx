@@ -8,6 +8,7 @@ type ActivePage = "vacantes" | "embudo" | "planes" | "guia" | "cuenta";
 
 export default function SiteHeader({ active }: { active?: ActivePage }) {
   const [email, setEmail] = useState<string | null>(null);
+  const [authResolved, setAuthResolved] = useState(!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -15,6 +16,7 @@ export default function SiteHeader({ active }: { active?: ActivePage }) {
       .then((data: { authenticated?: boolean; email?: string }) => {
         if (data.authenticated && data.email) setEmail(data.email);
       })
+      .finally(() => setAuthResolved(true))
       .catch(() => {});
   }, []);
 
@@ -29,7 +31,7 @@ export default function SiteHeader({ active }: { active?: ActivePage }) {
         <Link href="/vacantes" className={linkClass("vacantes")}>Buscar vacantes</Link>
         <Link href="/tablero" className={linkClass("embudo")}>Mi embudo</Link>
         <Link href="/planes" className={linkClass("planes")}>Planes</Link>
-        {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && email ? (
+        {authResolved && process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && email ? (
           <div className="flex items-center gap-1">
             <Link href="/cuenta" className={linkClass("cuenta")} title={email}>Mi perfil</Link>
             <span className="inline-flex size-7 items-center justify-center rounded-full border border-black bg-white p-0.5 dark:border-[#737373] dark:bg-[#111111]">
@@ -43,8 +45,10 @@ export default function SiteHeader({ active }: { active?: ActivePage }) {
               />
             </span>
           </div>
-        ) : (
+        ) : authResolved ? (
           <Link href="/login" className={`${linkClass("cuenta")} text-[#e30613]`}>Entrar →</Link>
+        ) : (
+          <span className="invisible inline-flex min-h-11 min-w-24 items-center px-2">Mi perfil</span>
         )}
       </div>
     </nav>
