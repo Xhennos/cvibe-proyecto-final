@@ -1,9 +1,8 @@
 import type { Oferta } from "@/lib/ofertas";
 import type { Guia } from "@/lib/guia";
+import { getSiteUrl } from "@/lib/site";
 
-const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://ats-cv-optimizer.vercel.app";
+const SITE_URL = getSiteUrl();
 
 export const siteFaqItems: { q: string; a: string }[] = [
   {
