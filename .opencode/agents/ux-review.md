@@ -1,6 +1,7 @@
 ---
 description: Audita UX y diseño visual de la app con técnicas basadas en evidencia (heurísticas NN/g, leyes de percepción, patrones de conversión, WCAG) y entrega un reporte priorizado sin tocar código.
 mode: subagent
+model: opencode-go/kimi-k3
 permission:
   edit: deny
   bash: deny
