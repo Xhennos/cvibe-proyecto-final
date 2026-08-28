@@ -8,7 +8,7 @@ export default function SiteHeader({ active }: { active?: ActivePage }) {
   return (
     <nav className="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333]">
       <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 text-[#e30613] focus-visible:underline focus-visible:decoration-2">
-        CVibe
+        LimeCV
       </Link>
       <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-1">
         <Link href="/vacantes" className={linkClass("vacantes")}>Buscar vacantes</Link>

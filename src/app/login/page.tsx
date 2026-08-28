@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Entrar",
-  description: "Accede a tu perfil CVibe para recuperar tu CV y tus créditos.",
+  description: "Accede a tu perfil LimeCV para recuperar tu CV y tus créditos.",
 };
 
 export default function LoginPage() {
@@ -12,7 +12,7 @@ export default function LoginPage() {
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col px-6 py-8">
         <Link href="/" className="inline-flex min-h-11 items-center text-[11px] font-semibold uppercase tracking-widest hover:text-[#b0000a] focus-visible:outline-2 focus-visible:outline-[#e30613]">
-          CVibe
+          LimeCV
         </Link>
         <section className="my-auto border-t-2 border-black pt-8 dark:border-[#737373]">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[#b0000a] dark:text-[#ff3b30]">Tu perfil</p>
@@ -28,7 +28,7 @@ export default function LoginPage() {
       <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#e30613] opacity-10 blur-3xl dark:opacity-20" />
       <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl items-center gap-8 lg:grid-cols-[1fr_440px] lg:gap-20">
         <section className="hidden lg:block">
-          <Link href="/" className="text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">CVibe</Link>
+          <Link href="/" className="text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">LimeCV</Link>
           <p className="mt-16 max-w-xl text-[clamp(3.5rem,7vw,6.8rem)] font-black leading-[0.86] tracking-[-0.08em] text-[#111111] dark:text-[#f5f5f5]">
             Tu mejor CV empieza aquí.
           </p>
@@ -48,7 +48,7 @@ export default function LoginPage() {
 
         <section className="mx-auto w-full max-w-md">
           <div className="mb-6 flex items-center justify-between lg:hidden">
-            <Link href="/" className="text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">CVibe</Link>
+          <Link href="/" className="text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">LimeCV</Link>
             <span className="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">Tu espacio de trabajo</span>
           </div>
           <div className="border border-black bg-white p-5 shadow-[10px_10px_0_#e30613] dark:border-[#737373] dark:bg-[#111111] dark:shadow-[10px_10px_0_#7f1d1d] sm:p-8">

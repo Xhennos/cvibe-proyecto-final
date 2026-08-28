@@ -1,4 +1,4 @@
-const APP_URL = "https://ats-cv-optimizer-isrv.vercel.app";
+const APP_URL = "https://cvibe.online";
 
 const jobTitleEl = document.getElementById("job-title");
 const jobHostEl = document.getElementById("job-host");

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Adapta tu CV a cada oferta con IA — CV optimizado por vacante",
-    template: "%s · CVibe",
+    template: "%s · LimeCV",
   },
   manifest: "/manifest.webmanifest",
   verification: {

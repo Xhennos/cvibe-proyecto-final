@@ -116,7 +116,7 @@ export default function AccountClient({ email }: AccountClientProps) {
           )}
           {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && (
             <section>
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Cuenta CVibe</p>
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Cuenta LimeCV</p>
               <div className="border border-black bg-[#f4f1ed] p-6 dark:border-[#737373] dark:bg-[#111111]">
                 <div className="flex items-center gap-4">
                   <span className="inline-flex size-14 items-center justify-center rounded-full border-2 border-black bg-white p-1 dark:border-[#737373] dark:bg-[#0a0a0a]">

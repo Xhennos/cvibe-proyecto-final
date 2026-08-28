@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Lee la vacante de la pestaña activa y la envía al optimizador; copia tu último CV adaptado para completar postulaciones.",
   "permissions": ["storage", "clipboardWrite"],
-  "host_permissions": ["https://ats-cv-optimizer-isrv.vercel.app/*"],
+  "host_permissions": ["https://cvibe.online/*"],
   "background": {
     "service_worker": "background.js"
   },
@@ -19,7 +19,7 @@
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://ats-cv-optimizer-isrv.vercel.app/*"],
+      "matches": ["https://cvibe.online/*"],
       "js": ["content-ats.js"],
       "run_at": "document_start"
     }

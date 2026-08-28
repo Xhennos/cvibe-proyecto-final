@@ -28,7 +28,7 @@ export function orgJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "CVibe",
+    name: "LimeCV",
     url: SITE_URL,
     description:
       "Optimizador de CV para sistemas ATS con IA: score de afinidad, changelog de cambios y PDF descargable.",
@@ -39,7 +39,7 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "CVibe",
+    name: "LimeCV",
     url: SITE_URL,
     description:
       "Optimiza tu CV para pasar filtros ATS. Score de afinidad, CV reescrito con palabras clave y PDF listo para enviar.",
@@ -122,12 +122,12 @@ export function articleJsonLd(g: Guia) {
     inLanguage: "es",
     author: {
       "@type": "Organization",
-      name: "CVibe",
+      name: "LimeCV",
       url: SITE_URL,
     },
     publisher: {
       "@type": "Organization",
-      name: "CVibe",
+      name: "LimeCV",
       url: SITE_URL,
     },
   };

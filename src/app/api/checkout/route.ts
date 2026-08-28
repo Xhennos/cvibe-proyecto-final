@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
                 interval: SUBSCRIPTION_INTERVAL,
               },
               product_data: {
-                name: "CVibe — Suscripción mensual ilimitada",
+                name: "LimeCV — Suscripción mensual ilimitada",
                 description: "Optimizaciones ilimitadas, PDF y carta de presentación.",
               },
             },
