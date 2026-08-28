@@ -611,7 +611,7 @@ export default function HomeClient({
       </section>
 
       <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between dark:border-[#333]">
-        <span>LimeCV</span>
+        <span>CVibe</span>
         <Link href="/guia" className="hover:text-[#e30613] focus-visible:underline">
           Guías ATS
         </Link>

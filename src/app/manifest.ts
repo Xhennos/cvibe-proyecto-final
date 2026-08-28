@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "LimeCV",
-    short_name: "LimeCV",
+    name: "CVibe",
+    short_name: "CVibe",
     description:
       "Optimiza tu CV para pasar filtros ATS: score de afinidad, CV reescrito con palabras clave y PDF descargable.",
     start_url: "/",

@@ -99,7 +99,7 @@ export default function GuiaIndex() {
       </section>
 
       <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between dark:border-[#333]">
-        <span>LimeCV</span>
+        <span>CVibe</span>
         <span className="text-neutral-500 dark:text-neutral-400">Hecho con IA · Sin datos personales almacenados</span>
       </footer>
     </main>

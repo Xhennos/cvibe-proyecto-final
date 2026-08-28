@@ -688,7 +688,7 @@ function askJob(reason: string, after: IntentId | null) {
         {conversationStarted && (
           <div className="mb-5 flex items-baseline justify-between gap-4 px-1">
             <div>
-              <p className="text-base font-bold tracking-tight">LimeCV</p>
+              <p className="text-base font-bold tracking-tight">CVibe</p>
               <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
                 Tu asistente para adaptar el CV a cada oportunidad.
               </p>
@@ -897,7 +897,7 @@ function MessageItem({
     >
       {!isUser && (
           <span className="text-[10px] font-semibold uppercase tracking-widest text-[#e30613]">
-            LimeCV
+            CVibe
         </span>
       )}
       {msg.kind === "text" && (
