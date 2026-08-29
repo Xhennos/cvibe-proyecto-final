@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUrlAllowed, BLOCKED_HOSTS } from "../security";
+import { isUrlAllowed, BLOCKED_HOSTS, isPrivateIp } from "../security";
 
 describe("isUrlAllowed", () => {
   it("accepts public https/http URLs", () => {
@@ -45,5 +45,12 @@ describe("isUrlAllowed", () => {
   it("does not block public 172.x/192.x-like domains", () => {
     expect(isUrlAllowed("http://172.32.0.1")).toBe(true);
     expect(isUrlAllowed("http://192.169.1.1")).toBe(true);
+  });
+
+  it("blocks private IPv6 and IPv4 representations", () => {
+    expect(isUrlAllowed("http://[fd00::1]/")).toBe(false);
+    expect(isPrivateIp("::1")).toBe(true);
+    expect(isPrivateIp("fc00::1")).toBe(true);
+    expect(isUrlAllowed("http://2130706433/")).toBe(false);
   });
 });

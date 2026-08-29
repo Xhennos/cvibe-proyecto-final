@@ -351,7 +351,7 @@ export default function HomeClient({
                   <circle cx="12" cy="12" r="9" className="opacity-25" />
                   <path d="M21 12a9 9 0 0 0-9-9" />
                 </svg>
-                Procesando…
+                {mode === "scan" ? "Analizar mi CV" : "Optimizar mi CV"} · Procesando…
               </span>
             ) : mode === "scan" ? (
               "Analizar mi CV →"

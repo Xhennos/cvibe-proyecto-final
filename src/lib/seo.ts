@@ -6,16 +6,20 @@ const SITE_URL = getSiteUrl();
 
 export const siteFaqItems: { q: string; a: string }[] = [
   {
-    q: "¿Qué es un ATS?",
-    a: "Un Applicant Tracking System es el software que filtra currículums antes de llegar a un humano: analiza palabras clave, formato y coincidencia con la vacante.",
+    q: "¿Por qué no vale un solo CV para todas las ofertas?",
+    a: "Cada vacante pide un perfil distinto: las palabras clave, el orden de la experiencia y el énfasis cambian según el puesto. Enviar el mismo CV a todas partes hace que el tuyo no se parezca a lo que cada empresa busca.",
   },
   {
-    q: "¿Optimizar mi CV cambia mi experiencia real?",
+    q: "¿Adaptar mi CV cambia mi experiencia real?",
     a: "No. La IA reformula tus logros existentes con el lenguaje y las palabras clave de la vacante. Nunca inventa tecnologías o puestos que no estén en tu CV.",
   },
   {
     q: "¿Es gratis?",
-    a: "Sí: 5 optimizaciones gratuitas sin cuentas ni tarjetas. Para más, elige un plan desde $5.",
+    a: "Sí: 5 CVs adaptados gratis sin cuentas ni tarjetas. Para más, elige un plan desde $5.",
+  },
+  {
+    q: "¿De verdad ayuda el filtro de las empresas?",
+    a: "Muchas empresas usan un filtro ATS que lee tu CV antes que una persona. Adaptarlo a las palabras clave de la oferta es lo que evita que ese filtro te descarte automáticamente.",
   },
   {
     q: "¿Funciona para LinkedIn?",
@@ -129,6 +133,7 @@ export function articleJsonLd(g: Guia) {
       name: "CVibe",
       url: SITE_URL,
     },
+    image: `${SITE_URL}/opengraph-image`,
   };
 }
 

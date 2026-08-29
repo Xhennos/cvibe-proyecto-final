@@ -3,9 +3,10 @@ import { optimizeCv } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { OptimizeRequest } from "@/lib/types";
 import { checkUsage, cookieHeader, getUsageState, incrementToken } from "@/lib/usage";
-import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed } from "@/lib/creditsDb";
+import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed, refundCredit } from "@/lib/creditsDb";
 import { buildCvProfile } from "@/lib/cvProfile";
 import { normalizeText } from "@/lib/text";
+import { isBodyTooLarge } from "@/lib/request";
 
 function getIp(req: NextRequest): string {
   return (
@@ -16,34 +17,15 @@ function getIp(req: NextRequest): string {
 }
 
 export async function POST(request: NextRequest) {
+  if (isBodyTooLarge(request, 1_000_000)) {
+    return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
+  }
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
   const usageCheck = checkUsage(usage);
 
   const subscribed = await isSubscribed(usage.uid);
   const usingFree = usageCheck.allowed && !subscribed;
   let usingPaid = false;
-
-  if (!usingFree && !subscribed) {
-    const paidCredits = await getCredits(usage.uid);
-    if (paidCredits > 0) {
-      const consumed = await consumeCredit(usage.uid);
-      if (consumed) usingPaid = true;
-    }
-  }
-
-  if (!usingFree && !usingPaid && !subscribed) {
-    return Response.json(
-      {
-        error: "Has agotado tus optimizaciones gratuitas.",
-        remaining: 0,
-        purchasable: Boolean(process.env.STRIPE_SECRET_KEY),
-      },
-      {
-        status: 402,
-        headers: { "Set-Cookie": cookieHeader(usage.token) },
-      }
-    );
-  }
 
   const rlKey = usingFree
     ? getIp(request)
@@ -80,6 +62,25 @@ export async function POST(request: NextRequest) {
 
   const profile = buildCvProfile(cvText);
 
+  if (!usingFree && !subscribed) {
+    const paidCredits = await getCredits(usage.uid);
+    if (paidCredits > 0) {
+      const consumed = await consumeCredit(usage.uid);
+      if (consumed) usingPaid = true;
+    }
+  }
+
+  if (!usingFree && !usingPaid && !subscribed) {
+    return Response.json(
+      {
+        error: "Has agotado tus optimizaciones gratuitas.",
+        remaining: 0,
+        purchasable: Boolean(process.env.STRIPE_SECRET_KEY),
+      },
+      { status: 402, headers: { "Set-Cookie": cookieHeader(usage.token) } }
+    );
+  }
+
   try {
     const result = await optimizeCv(profile.promptText, jobText);
     let nextRemaining: number;
@@ -113,6 +114,13 @@ export async function POST(request: NextRequest) {
     for (const [k, v] of Object.entries(headers)) response.headers.set(k, v);
     return response;
   } catch (err) {
+    if (usingPaid) {
+      try {
+        await refundCredit(usage.uid);
+      } catch {
+        console.error("[optimize] failed to refund credit");
+      }
+    }
     const msg = err instanceof Error ? err.message : String(err);
     console.error("[optimize] error:", msg);
     const saturated = /UNAVAILABLE|429|503|saturad/i.test(msg);

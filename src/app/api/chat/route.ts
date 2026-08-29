@@ -3,6 +3,7 @@ import { callGemini } from "@/lib/gemini";
 import { CHAT_SYSTEM_PROMPT, buildChatUserPrompt } from "@/lib/prompt";
 import { consumeRateLimit } from "@/lib/rateLimit";
 import { parseChatMessages, CHAT_FREE_PER_HOUR } from "@/lib/chat";
+import { isBodyTooLarge } from "@/lib/request";
 
 function getIp(req: NextRequest): string {
   return (
@@ -13,6 +14,9 @@ function getIp(req: NextRequest): string {
 }
 
 export async function POST(request: NextRequest) {
+  if (isBodyTooLarge(request, 64_000)) {
+    return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
+  }
   const ip = getIp(request);
 
   let body: { messages?: unknown };

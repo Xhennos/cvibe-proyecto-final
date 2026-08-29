@@ -9,10 +9,14 @@ import {
   SUBSCRIPTION_INTERVAL,
 } from "@/lib/credits";
 import { getSiteUrl } from "@/lib/site";
+import { isBodyTooLarge } from "@/lib/request";
 
 type Product = "basic" | "premium" | "subscription";
 
 export async function POST(request: NextRequest) {
+  if (isBodyTooLarge(request, 16_000)) {
+    return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
+  }
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key || !key.startsWith("sk_")) {
     return Response.json(

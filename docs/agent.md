@@ -6,6 +6,8 @@
 > **Modo:** Serverless Stateless (Vercel Edge Function)  
 > **Output:** JSON estricto (sin markdown envolvente)
 
+> **Nota de mantenimiento (agosto de 2026):** la implementación actual usa Next.js App Router con runtime Node, Gemini con fallback de modelos, Neon/Postgres, Stripe, Clerk opcional y créditos persistidos. Este documento conserva el contrato funcional del agente; los valores históricos de Gemini 1.5 Flash, Edge stateless y 4096 tokens no describen necesariamente la configuración actual.
+
 ---
 
 ## 1. Identidad y Rol

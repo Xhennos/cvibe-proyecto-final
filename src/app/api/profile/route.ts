@@ -4,6 +4,7 @@ import { cookieHeader, getUsageState } from "@/lib/usage";
 import { deleteProfile, getProfile, saveProfile } from "@/lib/profileDb";
 import { normalizeText } from "@/lib/text";
 import { getClerkIdentity } from "@/lib/clerk";
+import { isBodyTooLarge } from "@/lib/request";
 
 const MAX_PROFILE_TEXT = 15_000;
 
@@ -21,6 +22,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (isBodyTooLarge(request, 1_000_000)) {
+    return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
+  }
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
   const user = await getClerkIdentity();
   let body: { source_text?: unknown };

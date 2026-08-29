@@ -1,4 +1,6 @@
 export default function AtsScore({ score }: { score: number }) {
+  const label = score >= 75 ? "Alta" : score >= 50 ? "Media" : "Baja";
+
   return (
     <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12 dark:border-[#333]">
       <div className="col-span-12 md:col-span-3">
@@ -10,6 +12,7 @@ export default function AtsScore({ score }: { score: number }) {
         <div
           role="progressbar"
           aria-label="Índice de afinidad ATS"
+          aria-valuetext={`${score} de 100, afinidad ${label.toLowerCase()}`}
           aria-valuenow={score}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -19,6 +22,9 @@ export default function AtsScore({ score }: { score: number }) {
             {score}
           </span>
           <span className="text-2xl text-neutral-500 dark:text-neutral-400">/100</span>
+          <span className="text-sm font-semibold uppercase tracking-widest text-[#b0000a] dark:text-[#ff3b30]">
+            Afinidad {label}
+          </span>
         </div>
         <div className="mt-8 h-2.5 w-full max-w-md bg-neutral-200 dark:bg-neutral-800">
           <div

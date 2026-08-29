@@ -32,7 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    { url: `${base}/tablero`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: `${base}/guia`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     ...guias,
     ...ofertas,

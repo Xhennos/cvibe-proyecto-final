@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { addCredits, claimStripeEvent, setBuyerEmail, setPremium, setSubscription } from "@/lib/creditsDb";
+import { addCredits, claimStripeEvent, completeStripeEvent, failStripeEvent, setBuyerEmail, setPremium, setSubscription } from "@/lib/creditsDb";
 
 export async function POST(request: NextRequest) {
   const sig = request.headers.get("stripe-signature");
@@ -31,13 +31,24 @@ export async function POST(request: NextRequest) {
 
   if (event.type === "checkout.session.completed") {
     const session = event.data.object as Stripe.Checkout.Session;
-    if (session.mode === "payment" && session.payment_status !== "paid") {
+    if (session.payment_status !== "paid") {
+      await completeStripeEvent(event.id);
       return Response.json({ received: true });
     }
     const uid = session.client_reference_id;
     if (!uid) {
       console.error("[webhook] no client_reference_id in session", session.id);
+      await failStripeEvent(event.id);
       return Response.json({ error: "Missing uid" }, { status: 400 });
+    }
+    const product = session.metadata?.product;
+    if (!["basic", "premium", "subscription"].includes(product ?? "")) {
+      await failStripeEvent(event.id);
+      return Response.json({ error: "Invalid product" }, { status: 400 });
+    }
+    if ((session.mode === "subscription") !== (product === "subscription")) {
+      await failStripeEvent(event.id);
+      return Response.json({ error: "Product and payment mode mismatch" }, { status: 400 });
     }
     const email = session.customer_details?.email;
     if (email) {
@@ -51,11 +62,11 @@ export async function POST(request: NextRequest) {
     try {
       if (session.mode === "subscription") {
         await setSubscription(uid, "active", new Date(Date.now() + 30 * 86400000));
-        await setPremium(uid, true);
+        await setPremium(uid, true, "subscription");
         console.log("[webhook] subscription activated:", { uid, sessionId: session.id });
       } else {
         await addCredits(uid, 20);
-        const productName = session.metadata?.product || "basic";
+        const productName = product;
         if (productName === "premium") {
           await setPremium(uid, true);
         }
@@ -64,6 +75,7 @@ export async function POST(request: NextRequest) {
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error("[webhook] failed:", msg);
+      await failStripeEvent(event.id);
       return Response.json({ error: "Failed to process" }, { status: 500 });
     }
   }
@@ -75,10 +87,17 @@ export async function POST(request: NextRequest) {
       const status = event.type === "customer.subscription.deleted" ? "canceled" : sub.status;
       const periodEnd = sub.items?.data?.[0]?.current_period_end;
       const endDate = periodEnd ? new Date(periodEnd * 1000) : null;
-      await setSubscription(uid, status, endDate);
-      console.log("[webhook] subscription updated:", { uid, status });
+      try {
+        await setSubscription(uid, status, endDate);
+        console.log("[webhook] subscription updated:", { uid, status });
+      } catch (err) {
+        await failStripeEvent(event.id);
+        console.error("[webhook] subscription update failed:", err);
+        return Response.json({ error: "Failed to process" }, { status: 500 });
+      }
     }
   }
 
+  await completeStripeEvent(event.id);
   return Response.json({ received: true });
 }

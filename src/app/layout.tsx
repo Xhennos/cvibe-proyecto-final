@@ -69,9 +69,17 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
-          <ClerkProvider>{children}</ClerkProvider>
-        ) : children}
+        <a
+          href="#main-content"
+          className="sr-only z-50 bg-white px-4 py-3 text-sm font-semibold text-black focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:outline-2 focus:outline-[#e30613]"
+        >
+          Saltar al contenido
+        </a>
+        <div id="main-content" className="contents">
+          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
+            <ClerkProvider>{children}</ClerkProvider>
+          ) : children}
+        </div>
         <ThemeToggle />
         <Analytics />
       </body>

@@ -91,11 +91,11 @@ export default function CvUploadButton({ onText, onError, compact = false }: Pro
         type="button"
         onClick={() => fileRef.current?.click()}
         disabled={busy}
-        className={`${compact ? "min-h-9 shrink-0 px-2 text-[10px]" : "min-h-11 w-full px-4 py-2 text-sm"} border border-black font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]`}
+        className={`${compact ? "min-h-11 shrink-0 px-3 text-xs" : "min-h-11 w-full px-4 py-2 text-sm"} border border-black font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]`}
       >
           {busy ? <span role="status">Leyendo…</span> : fileName ? "Cambiar archivo" : "Adjuntar CV"}
         </button>
-      <p className={`${compact ? "text-[10px]" : "mt-3 text-center text-sm"} text-neutral-600 dark:text-neutral-400`}>
+      <p className={`${compact ? "text-xs" : "mt-3 text-center text-sm"} text-neutral-600 dark:text-neutral-400`}>
         {compact ? "o arrástralo aquí · PDF/DOCX · 10 MB" : "Arrastra aquí tu archivo o selecciónalo. PDF o DOCX, máximo 10 MB."}
       </p>
       {fileName && (

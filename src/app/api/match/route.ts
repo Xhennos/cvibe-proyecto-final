@@ -6,10 +6,14 @@ import { MATCH_LIMIT, MatchRow, OfertaRow } from "@/lib/matchTypes";
 import { computeAffinity, countOverlappingSkills } from "@/lib/match";
 import { buildCvProfile } from "@/lib/cvProfile";
 import { normalizeText } from "@/lib/text";
+import { isBodyTooLarge } from "@/lib/request";
 
 const VECTOR_CANDIDATES = 60;
 
 export async function POST(request: NextRequest) {
+  if (isBodyTooLarge(request, 1_000_000)) {
+    return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
+  }
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   const rl = checkRateLimit(`match:${ip}`);
   if (!rl.allowed) {

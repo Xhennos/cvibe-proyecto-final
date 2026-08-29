@@ -316,7 +316,7 @@ function Column({
         <span className="text-sm font-bold tabular-nums">{items.length}</span>
       </header>
       {items.length === 0 ? (
-        <div className="mt-3 flex h-24 flex-col items-center justify-center gap-1 border border-dashed border-neutral-300 p-3 text-[11px] uppercase tracking-widest text-neutral-400 dark:border-neutral-700 dark:text-neutral-400">
+        <div className="mt-3 flex h-24 flex-col items-center justify-center gap-1 border border-dashed border-neutral-400 p-3 text-[11px] uppercase tracking-widest text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
           Suelta ofertas aquí
         </div>
       ) : (

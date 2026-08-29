@@ -157,7 +157,7 @@ export default function PlanesClient() {
           </p>
         ) : subscribed ? (
           <div className="mt-8 flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10 dark:border-[#333] dark:bg-[#f5f5f5]">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#f87171]">
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#f87171] dark:text-[#b0000a]">
               Suscripción activa
             </p>
             <h3 className="text-xl font-bold tracking-tight text-white dark:text-[#0a0a0a]">
@@ -210,10 +210,11 @@ export default function PlanesClient() {
                 <button
                   onClick={() => handlePurchase("basic")}
                   disabled={checkoutLoading}
+                  aria-busy={checkoutLoading}
                   aria-label="Comprar plan Básico"
                   className="btn btn--outline mt-auto"
                 >
-                  {checkoutLoading ? "Redirigiendo…" : "Comprar ahora"}
+                  {checkoutLoading ? "Comprar ahora · Redirigiendo…" : "Comprar ahora"}
                 </button>
               </article>
 
@@ -253,10 +254,11 @@ export default function PlanesClient() {
                 <button
                   onClick={() => handlePurchase("premium")}
                   disabled={checkoutLoading}
+                  aria-busy={checkoutLoading}
                   aria-label="Comprar plan Premium"
                   className="btn btn--primary mt-auto shadow-md"
                 >
-                  {checkoutLoading ? "Redirigiendo…" : "Comprar ahora"}
+                  {checkoutLoading ? "Comprar ahora · Redirigiendo…" : "Comprar ahora"}
                 </button>
               </article>
 
@@ -293,11 +295,12 @@ export default function PlanesClient() {
                 <button
                   onClick={() => handlePurchase("subscription")}
                   disabled={checkoutLoading}
+                  aria-busy={checkoutLoading}
                   aria-label="Suscribirse al plan Suscripción"
                   className="btn btn--outline mt-auto"
                 >
                   {checkoutLoading
-                    ? "Redirigiendo…"
+                     ? "Suscribirme · Redirigiendo…"
                     : "Suscribirme"}
                 </button>
               </article>

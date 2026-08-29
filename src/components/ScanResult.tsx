@@ -2,6 +2,8 @@ import { ScanResponse } from "@/lib/types";
 import ChangelogTable from "@/components/ChangelogTable";
 
 export default function ScanResult({ result }: { result: ScanResponse }) {
+  const scoreLabel = result.ats_score >= 75 ? "Alta" : result.ats_score >= 50 ? "Media" : "Baja";
+
   return (
     <>
       <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12 dark:border-[#333]">
@@ -14,6 +16,7 @@ export default function ScanResult({ result }: { result: ScanResponse }) {
           <div
             role="progressbar"
             aria-label="Compatibilidad ATS del CV"
+            aria-valuetext={`${result.ats_score} de 100, compatibilidad ${scoreLabel.toLowerCase()}`}
             aria-valuenow={result.ats_score}
             aria-valuemin={0}
             aria-valuemax={100}
@@ -23,6 +26,9 @@ export default function ScanResult({ result }: { result: ScanResponse }) {
               {result.ats_score}
             </span>
             <span className="text-2xl text-neutral-500 dark:text-neutral-400">/100</span>
+            <span className="text-sm font-semibold uppercase tracking-widest text-[#b0000a] dark:text-[#ff3b30]">
+              Compatibilidad {scoreLabel}
+            </span>
           </div>
           <div className="mt-8 h-2.5 w-full max-w-md bg-neutral-200 dark:bg-neutral-800">
             <div
@@ -64,7 +70,7 @@ export default function ScanResult({ result }: { result: ScanResponse }) {
           <div className="col-span-12 md:col-span-9 flex flex-col gap-3">
             {result.parse_warnings.map((w) => (
               <p key={w} className="flex items-start gap-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                <span aria-hidden="true" className="mt-2px size-2 shrink-0 border border-black dark:border-[#999]" />
+                <span aria-hidden="true" className="mt-0.5 size-2 shrink-0 border border-black dark:border-[#999]" />
                 {w}
               </p>
             ))}
@@ -104,7 +110,7 @@ export default function ScanResult({ result }: { result: ScanResponse }) {
           <div className="col-span-12 md:col-span-9 flex flex-col gap-3">
             {result.strengths.map((s) => (
               <p key={s} className="flex items-start gap-3 text-sm leading-relaxed">
-                <span aria-hidden="true" className="mt-2px size-2 shrink-0 bg-black dark:bg-[#f5f5f5]" />
+                <span aria-hidden="true" className="mt-0.5 size-2 shrink-0 bg-black dark:bg-[#f5f5f5]" />
                 {s}
               </p>
             ))}

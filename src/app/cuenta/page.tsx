@@ -6,6 +6,7 @@ import AccountClient from "@/components/AccountClient";
 export const metadata: Metadata = {
   title: "Mi cuenta",
   description: "Gestiona tu cuenta, tu CV guardado y tus créditos en CVibe.",
+  robots: { index: false, follow: false },
 };
 
 export default async function AccountPage() {

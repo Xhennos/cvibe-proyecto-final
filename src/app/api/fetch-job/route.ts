@@ -1,12 +1,61 @@
 import { NextRequest } from "next/server";
+import { lookup } from "node:dns/promises";
 import { parse } from "node-html-parser";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { isUrlAllowed } from "@/lib/security";
+import { isPrivateIp, isUrlAllowed } from "@/lib/security";
+import { isBodyTooLarge } from "@/lib/request";
 
 // Anti-SSRF: bloqueo de hosts internos en src/lib/security.ts (testeado)
 
 const MAX_HTML = 500_000;
 const MAX_TEXT = 12_000;
+const MAX_REDIRECTS = 3;
+
+async function assertPublicAddress(url: string): Promise<void> {
+  const hostname = new URL(url).hostname;
+  if (isPrivateIp(hostname)) throw new Error("private address");
+  const addresses = await lookup(hostname, { all: true, verbatim: true });
+  if (addresses.some(({ address }) => isPrivateIp(address))) throw new Error("private address");
+}
+
+async function fetchHtml(url: string): Promise<string> {
+  let currentUrl = url;
+  for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects += 1) {
+    if (!isUrlAllowed(currentUrl)) throw new Error("invalid redirect");
+    await assertPublicAddress(currentUrl);
+    const res = await fetch(currentUrl, {
+      signal: AbortSignal.timeout(12_000),
+      redirect: "manual",
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        Accept: "text/html,application/xhtml+xml",
+        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
+      },
+    });
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get("location");
+      if (!location || redirects === MAX_REDIRECTS) throw new Error("too many redirects");
+      currentUrl = new URL(location, currentUrl).toString();
+      continue;
+    }
+    if (!res.ok) throw new Error(`http ${res.status}`);
+    const ct = res.headers.get("content-type") ?? "";
+    if (!ct.includes("text/html") && !ct.includes("application/xhtml")) throw new Error("not html");
+    if (!res.body) throw new Error("empty body");
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let html = "";
+    while (html.length < MAX_HTML) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      html += decoder.decode(value, { stream: true });
+      if (html.length >= MAX_HTML) await reader.cancel();
+    }
+    return html.slice(0, MAX_HTML);
+  }
+  throw new Error("too many redirects");
+}
 
 function getIp(req: NextRequest): string {
   return (
@@ -17,6 +66,9 @@ function getIp(req: NextRequest): string {
 }
 
 export async function POST(request: NextRequest) {
+  if (isBodyTooLarge(request, 16_000)) {
+    return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
+  }
   const { allowed, retryAfterSec } = checkRateLimit(`fetch:${getIp(request)}`);
   if (!allowed) {
     return Response.json(
@@ -38,28 +90,12 @@ export async function POST(request: NextRequest) {
 
   let html: string;
   try {
-    const res = await fetch(url, {
-      signal: AbortSignal.timeout(12_000),
-      redirect: "follow",
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-        Accept: "text/html,application/xhtml+xml",
-        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
-      },
-    });
-    if (!res.ok) {
-      return Response.json(
-        { error: `La página respondió con error (${res.status}). Posible bloqueo anti-bot.` },
-        { status: 502 }
-      );
-    }
-    const ct = res.headers.get("content-type") ?? "";
-    if (!ct.includes("text/html") && !ct.includes("application/xhtml")) {
+    html = await fetchHtml(url);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "";
+    if (message === "not html") {
       return Response.json({ error: "La URL no devuelve una página HTML" }, { status: 400 });
     }
-    html = (await res.text()).slice(0, MAX_HTML);
-  } catch {
     return Response.json(
       { error: "No se pudo acceder a la URL (timeout o red)" },
       { status: 502 }

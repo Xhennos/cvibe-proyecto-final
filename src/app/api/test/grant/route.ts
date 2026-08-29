@@ -2,9 +2,13 @@ import { NextRequest } from "next/server";
 import { getUsageState } from "@/lib/usage";
 import { addCredits, setPremium, setSubscription } from "@/lib/creditsDb";
 import { CREDITS_PER_PURCHASE } from "@/lib/credits";
+import { isBodyTooLarge } from "@/lib/request";
 
 export async function POST(request: NextRequest) {
-  if (process.env.VERCEL_ENV === "production") {
+  if (isBodyTooLarge(request, 16_000)) {
+    return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
+  }
+  if (process.env.VERCEL_ENV === "production" || process.env.ALLOW_TEST_GRANT !== "true") {
     return Response.json({ error: "Not found" }, { status: 404 });
   }
   const secret = process.env.TEST_GRANT_KEY;

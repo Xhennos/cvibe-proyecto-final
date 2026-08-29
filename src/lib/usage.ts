@@ -9,7 +9,12 @@ type UsageToken = {
 };
 
 function getSecret(): string {
-  return process.env.GEMINI_API_KEY ?? "dev-fallback-secret";
+  const secret = process.env.USAGE_COOKIE_SECRET ?? process.env.GEMINI_API_KEY;
+  if (secret) return secret;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("USAGE_COOKIE_SECRET no configurado");
+  }
+  return "dev-fallback-secret";
 }
 
 function sign(payload: string): string {
@@ -32,7 +37,13 @@ export function decodeToken(raw: string): UsageToken | null {
   }
   try {
     const parsed = JSON.parse(Buffer.from(payload, "base64url").toString());
-    if (typeof parsed.uid !== "string" || typeof parsed.count !== "number") return null;
+    if (
+      typeof parsed.uid !== "string" ||
+      !parsed.uid ||
+      typeof parsed.count !== "number" ||
+      !Number.isInteger(parsed.count) ||
+      parsed.count < 0
+    ) return null;
     return parsed as UsageToken;
   } catch {
     return null;
@@ -65,5 +76,5 @@ export function incrementToken(state: UsageState): string {
 }
 
 export function cookieHeader(token: string): string {
-  return `${USAGE_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000`;
+  return `${USAGE_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000`;
 }

@@ -3,6 +3,8 @@ import { callGemini } from "@/lib/gemini";
 import { COVER_LETTER_SYSTEM_PROMPT, buildCoverLetterUserPrompt } from "@/lib/prompt";
 import { getUsageState, cookieHeader } from "@/lib/usage";
 import { hasPremium, isSubscribed } from "@/lib/creditsDb";
+import { checkRateLimit } from "@/lib/rateLimit";
+import { isBodyTooLarge } from "@/lib/request";
 
 const MAX_LEN = 15_000;
 
@@ -17,7 +19,17 @@ function normalizeText(t: unknown): string {
 }
 
 export async function POST(request: NextRequest) {
+  if (isBodyTooLarge(request, 1_000_000)) {
+    return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
+  }
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
+  const { allowed, retryAfterSec } = checkRateLimit(`cover-letter:${usage.uid}`, 10);
+  if (!allowed) {
+    return Response.json(
+      { error: "Límite de solicitudes alcanzado. Intenta más tarde." },
+      { status: 429, headers: { "Retry-After": String(retryAfterSec ?? 3600) } }
+    );
+  }
   const subscribed = await isSubscribed(usage.uid);
   const premium = await hasPremium(usage.uid);
 

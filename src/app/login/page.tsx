@@ -5,6 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Entrar",
   description: "Accede a tu perfil CVibe para recuperar tu CV y tus créditos.",
+  robots: { index: false, follow: false },
 };
 
 export default function LoginPage() {
