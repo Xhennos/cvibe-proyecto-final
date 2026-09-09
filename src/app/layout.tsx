@@ -77,7 +77,24 @@ export default function RootLayout({
         </a>
         <div id="main-content" className="contents">
           {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
-            <ClerkProvider>{children}</ClerkProvider>
+            <ClerkProvider
+              appearance={{
+                variables: {
+                  colorPrimary: "#E30613",
+                  fontFamily: "var(--font-inter)",
+                  borderRadius: "0px",
+                },
+                elements: {
+                  card: "rounded-none border border-black shadow-[10px_10px_0_#e30613]",
+                  modalContent: "rounded-none",
+                  formButtonPrimary: "rounded-none bg-black hover:bg-[#E30613]",
+                  formFieldInput: "rounded-none border-black focus:border-[#E30613] focus:ring-[#E30613]",
+                  socialButtonsBlockButton: "rounded-none border-black",
+                  footerActionLink: "text-[#b0000a] hover:text-[#E30613]",
+                  userButtonPopoverCard: "rounded-none border border-black shadow-[8px_8px_0_#e30613]",
+                },
+              }}
+            >{children}</ClerkProvider>
           ) : children}
         </div>
         <ThemeToggle />

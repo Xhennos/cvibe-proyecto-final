@@ -9,7 +9,7 @@ export default function TableroClient() {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
-      <SiteHeader active="embudo" />
+      <SiteHeader active="postulaciones" />
 
       <header className="grid grid-cols-12 gap-6 py-16">
         <div className="col-span-12 md:col-span-8">

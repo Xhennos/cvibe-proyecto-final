@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import TableroClient from "@/components/TableroClient";
 
 export const metadata: Metadata = {
-  title: "Mi embudo de contratación",
+  title: "Seguimiento de postulaciones",
   description:
-    "Tablero Kanban para seguir tus ofertas: Guardado, CV Optimizado, Postulado, Entrevista y Rechazado. Arrastra y suelta. Se guarda en tu navegador.",
+    "Organiza tus postulaciones: Guardado, CV Optimizado, Postulado, Entrevista y Rechazado. Se guarda en tu navegador.",
   robots: { index: false, follow: false },
 };
 
