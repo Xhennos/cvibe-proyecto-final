@@ -29,7 +29,7 @@ export default function AccountClient({ email }: AccountClientProps) {
   useEffect(() => {
     Promise.all([
       fetch("/api/profile").then((response) => response.json()),
-      fetch("/api/usage").then((response) => response.json()),
+      fetch("/api/usage", { cache: "no-store" }).then((response) => response.json()),
     ])
       .then(([profileData, usageData]) => {
         if (profileData.exists) setProfile(profileData);

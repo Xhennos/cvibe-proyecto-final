@@ -25,6 +25,7 @@ export async function GET(request: NextRequest) {
     cover_letter_unlocked: premium || subscribed,
     purchasable: Boolean(process.env.STRIPE_SECRET_KEY),
   });
+  response.headers.set("Cache-Control", "no-store, max-age=0");
   if (usage.token) {
     response.headers.set("Set-Cookie", cookieHeader(usage.token));
   }
