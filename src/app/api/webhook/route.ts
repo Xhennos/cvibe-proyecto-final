@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { addCredits, claimStripeEvent, completeStripeEvent, failStripeEvent, setBuyerEmail, setPremium, setSubscription } from "@/lib/creditsDb";
+import { applyStripeCheckout, claimStripeEvent, completeStripeEvent, failStripeEvent, setSubscription } from "@/lib/creditsDb";
 
 export async function POST(request: NextRequest) {
   const sig = request.headers.get("stripe-signature");
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "Database unavailable" }, { status: 503 });
   }
 
-  if (event.type === "checkout.session.completed") {
+  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const session = event.data.object as Stripe.Checkout.Session;
     if (session.payment_status !== "paid") {
       await completeStripeEvent(event.id);
@@ -50,28 +50,18 @@ export async function POST(request: NextRequest) {
       await failStripeEvent(event.id);
       return Response.json({ error: "Product and payment mode mismatch" }, { status: 400 });
     }
-    const email = session.customer_details?.email;
-    if (email) {
-      try {
-        await setBuyerEmail(uid, email);
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        console.error("[webhook] failed to store buyer email:", msg);
-      }
-    }
     try {
-      if (session.mode === "subscription") {
-        await setSubscription(uid, "active", new Date(Date.now() + 30 * 86400000));
-        await setPremium(uid, true, "subscription");
-        console.log("[webhook] subscription activated:", { uid, sessionId: session.id });
-      } else {
-        await addCredits(uid, 20);
-        const productName = product;
-        if (productName === "premium") {
-          await setPremium(uid, true);
-        }
-        console.log("[webhook] credits added:", { uid, sessionId: session.id, product: productName });
-      }
+      const subscription = session.subscription ? await client.subscriptions.retrieve(String(session.subscription)) : null;
+      const periodEnd = subscription?.items.data[0]?.current_period_end;
+      await applyStripeCheckout(
+        event.id,
+        uid,
+        product as "basic" | "premium" | "subscription",
+        session.customer_details?.email ?? undefined,
+        periodEnd ? new Date(periodEnd * 1000) : null,
+        event.created,
+      );
+      console.log("[webhook] checkout processed:", { uid, sessionId: session.id, product });
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error("[webhook] failed:", msg);
@@ -88,7 +78,7 @@ export async function POST(request: NextRequest) {
       const periodEnd = sub.items?.data?.[0]?.current_period_end;
       const endDate = periodEnd ? new Date(periodEnd * 1000) : null;
       try {
-        await setSubscription(uid, status, endDate);
+        await setSubscription(uid, status, endDate, event.created);
         console.log("[webhook] subscription updated:", { uid, status });
       } catch (err) {
         await failStripeEvent(event.id);

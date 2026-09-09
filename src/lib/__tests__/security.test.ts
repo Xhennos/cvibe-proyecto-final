@@ -52,5 +52,8 @@ describe("isUrlAllowed", () => {
     expect(isPrivateIp("::1")).toBe(true);
     expect(isPrivateIp("fc00::1")).toBe(true);
     expect(isUrlAllowed("http://2130706433/")).toBe(false);
+    expect(isPrivateIp("::ffff:127.0.0.1")).toBe(true);
+    expect(isPrivateIp("::ffff:169.254.169.254")).toBe(true);
+    expect(isUrlAllowed("http://[::ffff:127.0.0.1]/")).toBe(false);
   });
 });

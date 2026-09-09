@@ -11,6 +11,8 @@ type AccountClientProps = {
 };
 
 type Usage = {
+  count: number;
+  limit: number;
   remaining: number;
   paidCredits: number;
   subscribed: boolean;
@@ -107,12 +109,40 @@ export default function AccountClient({ email }: AccountClientProps) {
 
         <aside className="col-span-12 space-y-8 lg:col-span-5">
           {usage && (
-            <section className="border border-black bg-black p-6 text-white dark:border-[#737373] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]">
-              <p className="text-[11px] font-bold uppercase tracking-widest text-[#f87171] dark:text-[#b0000a]">Tu plan</p>
-              <h2 className="mt-3 text-3xl font-black tracking-tight">{usage.subscribed ? "PRO" : usage.pdf_unlocked ? "Plan activo" : "Plan gratuito"}</h2>
-              <p className="mt-3 text-sm leading-relaxed opacity-70">{usage.subscribed ? "Optimizaciones ilimitadas y carta de presentación." : `${usage.remaining} usos disponibles para seguir adaptando tu CV.`}</p>
-              <Link href="/planes" className="mt-6 inline-flex border border-white px-5 py-3 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black dark:border-black dark:hover:bg-black dark:hover:text-white">Ver planes →</Link>
-            </section>
+            <>
+              <section className="border border-black bg-black p-6 text-white dark:border-[#737373] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#f87171] dark:text-[#b0000a]">Tu plan</p>
+                <h2 className="mt-3 text-3xl font-black tracking-tight">{usage.subscribed ? "PRO" : usage.pdf_unlocked ? "Plan activo" : "Plan gratuito"}</h2>
+                <p className="mt-3 text-sm leading-relaxed opacity-70">{usage.subscribed ? "Optimizaciones ilimitadas y carta de presentación." : `${usage.remaining} usos disponibles para seguir adaptando tu CV.`}</p>
+                <Link href="/planes" className="mt-6 inline-flex border border-white px-5 py-3 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black dark:border-black dark:hover:bg-black dark:hover:text-white">Ver planes →</Link>
+              </section>
+
+              <section className="border border-black p-6 dark:border-[#737373]">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-[#e30613]">Inventario</p>
+                <h2 className="mt-3 text-2xl font-black tracking-tight">Lo que tienes ahora</h2>
+                <div className="mt-6 grid grid-cols-2 gap-px border border-black bg-black dark:border-[#737373] dark:bg-[#737373]">
+                  <div className="bg-white p-4 dark:bg-[#111111]">
+                    <p className="text-2xl font-black text-[#e30613]">{usage.paidCredits}</p>
+                    <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-neutral-500">Créditos comprados</p>
+                  </div>
+                  <div className="bg-white p-4 dark:bg-[#111111]">
+                    <p className="text-2xl font-black text-[#e30613]">{Math.max(0, usage.limit - usage.count)}</p>
+                    <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-neutral-500">Usos gratis</p>
+                  </div>
+                  <div className="bg-white p-4 dark:bg-[#111111]">
+                    <p className="text-sm font-black uppercase">{usage.pdf_unlocked ? "Desbloqueado" : "Bloqueado"}</p>
+                    <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-neutral-500">PDF permanente</p>
+                  </div>
+                  <div className="bg-white p-4 dark:bg-[#111111]">
+                    <p className="text-sm font-black uppercase">{usage.cover_letter_unlocked ? "Desbloqueada" : "Bloqueada"}</p>
+                    <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-neutral-500">Carta de presentación</p>
+                  </div>
+                </div>
+                <p className="mt-4 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                  {usage.subscribed ? "Tu suscripción PRO está activa y te da optimizaciones ilimitadas." : "Los créditos comprados no caducan y se conservan en este navegador."}
+                </p>
+              </section>
+            </>
           )}
           {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && (
             <section>

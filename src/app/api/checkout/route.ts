@@ -10,6 +10,8 @@ import {
 } from "@/lib/credits";
 import { getSiteUrl } from "@/lib/site";
 import { isBodyTooLarge } from "@/lib/request";
+import { getClerkIdentity } from "@/lib/clerk";
+import { resolveCreditUid } from "@/lib/creditsDb";
 
 type Product = "basic" | "premium" | "subscription";
 
@@ -32,6 +34,8 @@ export async function POST(request: NextRequest) {
   };
 
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
+  const identity = await getClerkIdentity();
+  const creditUid = await resolveCreditUid(usage.uid, identity?.id, identity?.email);
   const siteUrl = getSiteUrl();
 
   let product: Product = "basic";
@@ -44,7 +48,7 @@ export async function POST(request: NextRequest) {
     // body vacío → default basic
   }
 
-  console.log("[checkout] product:", product, "uid:", usage.uid);
+  console.log("[checkout] product:", product, "uid:", creditUid);
 
   const stripe = (await import("stripe")).default;
   const client = new stripe(key);
@@ -52,7 +56,7 @@ export async function POST(request: NextRequest) {
   let session: Stripe.Checkout.Session;
   try {
     const commonParams = {
-      client_reference_id: usage.uid,
+      client_reference_id: creditUid,
       success_url: `${siteUrl}/?purchased=1&product=${product}`,
       cancel_url: `${siteUrl}/?canceled=1`,
       metadata: { product },
@@ -77,7 +81,7 @@ export async function POST(request: NextRequest) {
             },
           },
         ],
-        subscription_data: { metadata: { uid: usage.uid, product } },
+        subscription_data: { metadata: { uid: creditUid, product } },
         ...commonParams,
       });
     } else if (product === "premium") {

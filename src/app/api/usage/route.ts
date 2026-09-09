@@ -1,14 +1,17 @@
 import { NextRequest } from "next/server";
 import { FREE_LIMIT, checkUsage, cookieHeader, getUsageState } from "@/lib/usage";
-import { getCredits, hasPurchased, hasPremium, isSubscribed } from "@/lib/creditsDb";
+import { getCredits, hasPurchased, hasPremium, isSubscribed, resolveCreditUid } from "@/lib/creditsDb";
+import { getClerkIdentity } from "@/lib/clerk";
 
 export async function GET(request: NextRequest) {
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
+  const identity = await getClerkIdentity();
+  const creditUid = await resolveCreditUid(usage.uid, identity?.id, identity?.email);
   const { remaining: freeRemaining } = checkUsage(usage);
-  const paidCredits = await getCredits(usage.uid);
-  const subscribed = await isSubscribed(usage.uid);
-  const purchased = await hasPurchased(usage.uid);
-  const premium = await hasPremium(usage.uid);
+  const paidCredits = await getCredits(creditUid);
+  const subscribed = await isSubscribed(creditUid);
+  const purchased = await hasPurchased(creditUid);
+  const premium = await hasPremium(creditUid);
 
   const remaining = subscribed ? -1 : freeRemaining + paidCredits;
 

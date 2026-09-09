@@ -1,5 +1,7 @@
 import { NextRequest } from "next/server";
 import { lookup } from "node:dns/promises";
+import { request as httpRequest } from "node:http";
+import { request as httpsRequest } from "node:https";
 import { parse } from "node-html-parser";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { isPrivateIp, isUrlAllowed } from "@/lib/security";
@@ -11,48 +13,72 @@ const MAX_HTML = 500_000;
 const MAX_TEXT = 12_000;
 const MAX_REDIRECTS = 3;
 
-async function assertPublicAddress(url: string): Promise<void> {
-  const hostname = new URL(url).hostname;
-  if (isPrivateIp(hostname)) throw new Error("private address");
-  const addresses = await lookup(hostname, { all: true, verbatim: true });
-  if (addresses.some(({ address }) => isPrivateIp(address))) throw new Error("private address");
+async function requestHtml(url: string): Promise<{ status: number; location: string | null; contentType: string; body: string }> {
+  const parsed = new URL(url);
+  const addresses = await lookup(parsed.hostname, { all: true, verbatim: true });
+  if (addresses.length === 0 || addresses.some(({ address }) => isPrivateIp(address))) {
+    throw new Error("private address");
+  }
+  const address = addresses[0];
+  const request = parsed.protocol === "https:" ? httpsRequest : httpRequest;
+
+  return new Promise((resolve, reject) => {
+    const req = request(
+      {
+        protocol: parsed.protocol,
+        hostname: address.address,
+        port: parsed.port || undefined,
+        path: `${parsed.pathname}${parsed.search}`,
+        method: "GET",
+        headers: {
+          Host: parsed.host,
+          Accept: "text/html,application/xhtml+xml",
+          "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0 Safari/537.36",
+          "Accept-Encoding": "identity",
+        },
+        ...(parsed.protocol === "https:"
+          ? { servername: parsed.hostname.replace(/^\[|\]$/g, "") }
+          : {}),
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        let size = 0;
+        res.on("data", (chunk: Buffer) => {
+          size += chunk.length;
+          if (size <= MAX_HTML) chunks.push(chunk);
+          else req.destroy(new Error("response too large"));
+        });
+        res.on("end", () => resolve({
+          status: res.statusCode ?? 0,
+          location: res.headers.location ?? null,
+          contentType: res.headers["content-type"] ?? "",
+          body: Buffer.concat(chunks).toString("utf8").slice(0, MAX_HTML),
+        }));
+        res.on("error", reject);
+      },
+    );
+    req.setTimeout(12_000, () => req.destroy(new Error("timeout")));
+    req.on("error", reject);
+    req.end();
+  });
 }
 
 async function fetchHtml(url: string): Promise<string> {
   let currentUrl = url;
   for (let redirects = 0; redirects <= MAX_REDIRECTS; redirects += 1) {
     if (!isUrlAllowed(currentUrl)) throw new Error("invalid redirect");
-    await assertPublicAddress(currentUrl);
-    const res = await fetch(currentUrl, {
-      signal: AbortSignal.timeout(12_000),
-      redirect: "manual",
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-        Accept: "text/html,application/xhtml+xml",
-        "Accept-Language": "es-ES,es;q=0.9,en;q=0.8",
-      },
-    });
+    const res = await requestHtml(currentUrl);
     if (res.status >= 300 && res.status < 400) {
-      const location = res.headers.get("location");
+      const location = res.location;
       if (!location || redirects === MAX_REDIRECTS) throw new Error("too many redirects");
       currentUrl = new URL(location, currentUrl).toString();
       continue;
     }
-    if (!res.ok) throw new Error(`http ${res.status}`);
-    const ct = res.headers.get("content-type") ?? "";
+    if (res.status < 200 || res.status >= 300) throw new Error(`http ${res.status}`);
+    const ct = res.contentType;
     if (!ct.includes("text/html") && !ct.includes("application/xhtml")) throw new Error("not html");
-    if (!res.body) throw new Error("empty body");
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let html = "";
-    while (html.length < MAX_HTML) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      html += decoder.decode(value, { stream: true });
-      if (html.length >= MAX_HTML) await reader.cancel();
-    }
-    return html.slice(0, MAX_HTML);
+    return res.body;
   }
   throw new Error("too many redirects");
 }

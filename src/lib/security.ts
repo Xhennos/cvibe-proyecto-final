@@ -17,7 +17,14 @@ export function isPrivateIp(hostname: string): boolean {
     );
   }
   if (isIP(host) === 6) {
-    return host === "::" || host === "::1" || /^(fc|fd|fe[89ab])/.test(host);
+    if (host === "::" || host === "::1" || /^(fc|fd|fe[89ab])/.test(host)) return true;
+    const mappedIpv4 = host.match(/^::ffff:(\d+\.\d+\.\d+\.\d+)$/);
+    if (mappedIpv4) return isPrivateIp(mappedIpv4[1]);
+    const mappedHex = host.match(/^::ffff:([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+    if (!mappedHex) return false;
+    const first = Number.parseInt(mappedHex[1], 16);
+    const second = Number.parseInt(mappedHex[2], 16);
+    return isPrivateIp(`${first >> 8}.${first & 255}.${second >> 8}.${second & 255}`);
   }
   return false;
 }

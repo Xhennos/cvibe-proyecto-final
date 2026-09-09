@@ -1,9 +1,12 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 
-const { queryMock } = vi.hoisted(() => ({ queryMock: vi.fn() }));
+const { queryMock, connectMock } = vi.hoisted(() => ({
+  queryMock: vi.fn(),
+  connectMock: vi.fn(),
+}));
 
 vi.mock("@/lib/db", () => ({
-  getPool: () => ({ query: queryMock }),
+  getPool: () => ({ query: queryMock, connect: connectMock }),
 }));
 
 import {
@@ -14,6 +17,7 @@ import {
 } from "../credits";
 import {
   addCredits,
+  applyStripeCheckout,
   consumeCredit,
   getCredits,
   hasPremium,
@@ -196,5 +200,52 @@ describe("setSubscription", () => {
   it("resolves with null date", async () => {
     queryMock.mockResolvedValue({ rows: [] });
     await expect(setSubscription("uid-x", "canceled", null)).resolves.toBeUndefined();
+  });
+});
+
+describe("applyStripeCheckout", () => {
+  beforeEach(() => {
+    queryMock.mockReset();
+    connectMock.mockReset();
+    _resetForTesting();
+  });
+
+  it("applies a grant inside a transaction", async () => {
+    const clientQuery = vi.fn()
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ event_id: "evt-1" }] })
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] });
+    const release = vi.fn();
+    connectMock.mockResolvedValue({ query: clientQuery, release });
+    queryMock.mockResolvedValue({ rows: [] });
+
+    await applyStripeCheckout("evt-1", "uid-x", "basic", "buyer@example.com", null, 123);
+
+    expect(clientQuery).toHaveBeenNthCalledWith(1, "BEGIN");
+    expect(clientQuery).toHaveBeenLastCalledWith("COMMIT");
+    expect(release).toHaveBeenCalledOnce();
+  });
+});
+
+describe("resolveCreditUid", () => {
+  beforeEach(() => {
+    queryMock.mockReset();
+    _resetForTesting();
+  });
+
+  it("returns the linked account uid when a user signs in on a new device", async () => {
+    queryMock
+      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ uid: "original-uid" }] });
+
+    const { resolveCreditUid } = await import("../creditsDb");
+    await expect(resolveCreditUid("new-device-uid", "clerk-user", "buyer@example.com")).resolves.toBe("original-uid");
+  });
+
+  it("keeps anonymous users on their cookie uid", async () => {
+    const { resolveCreditUid } = await import("../creditsDb");
+    await expect(resolveCreditUid("anonymous-uid")).resolves.toBe("anonymous-uid");
+    expect(queryMock).not.toHaveBeenCalled();
   });
 });

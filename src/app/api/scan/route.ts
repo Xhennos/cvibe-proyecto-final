@@ -3,10 +3,11 @@ import { scanCv } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { ScanRequest } from "@/lib/types";
 import { checkUsage, cookieHeader, getUsageState, incrementToken } from "@/lib/usage";
-import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed, refundCredit } from "@/lib/creditsDb";
+import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed, refundCredit, resolveCreditUid } from "@/lib/creditsDb";
 import { buildCvProfile } from "@/lib/cvProfile";
 import { normalizeText } from "@/lib/text";
 import { isBodyTooLarge } from "@/lib/request";
+import { getClerkIdentity } from "@/lib/clerk";
 
 function getIp(req: NextRequest): string {
   return (
@@ -21,16 +22,18 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
   }
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
+  const identity = await getClerkIdentity();
+  const creditUid = await resolveCreditUid(usage.uid, identity?.id, identity?.email);
   const usageCheck = checkUsage(usage);
 
-  const subscribed = await isSubscribed(usage.uid);
+  const subscribed = await isSubscribed(creditUid);
   const usingFree = usageCheck.allowed && !subscribed;
   let usingPaid = false;
 
   const rlKey = usingFree
     ? getIp(request)
     : subscribed
-      ? `sub:${usage.uid}`
+      ? `sub:${creditUid}`
       : null;
   if (rlKey) {
     const rlMax = subscribed ? 60 : 10;
@@ -62,9 +65,9 @@ export async function POST(request: NextRequest) {
   const profile = buildCvProfile(cvText);
 
   if (!usingFree && !subscribed) {
-    const paidCredits = await getCredits(usage.uid);
+    const paidCredits = await getCredits(creditUid);
     if (paidCredits > 0) {
-      const consumed = await consumeCredit(usage.uid);
+      const consumed = await consumeCredit(creditUid);
       if (consumed) usingPaid = true;
     }
   }
@@ -93,13 +96,13 @@ export async function POST(request: NextRequest) {
       headers["Set-Cookie"] = cookieHeader(nextToken);
       nextRemaining = usageCheck.remaining - 1;
     } else {
-      const paidCredits = await getCredits(usage.uid);
+      const paidCredits = await getCredits(creditUid);
       nextRemaining = paidCredits;
       headers["Set-Cookie"] = cookieHeader(usage.token);
     }
 
-    const purchased = await hasPurchased(usage.uid);
-    const premium = await hasPremium(usage.uid);
+    const purchased = await hasPurchased(creditUid);
+    const premium = await hasPremium(creditUid);
     const pdfAllowed = nextRemaining > 0 || purchased || subscribed;
     const coverLetterAvailable = premium || subscribed;
 
@@ -115,7 +118,7 @@ export async function POST(request: NextRequest) {
   } catch (err) {
     if (usingPaid) {
       try {
-        await refundCredit(usage.uid);
+        await refundCredit(creditUid);
       } catch {
         console.error("[scan] failed to refund credit");
       }
