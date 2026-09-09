@@ -153,6 +153,14 @@ body {
   }
 }
 
+.site-header {
+  box-shadow: 0 1px 0 rgb(17 17 17 / 0.08), 0 10px 32px rgb(227 6 19 / 0.035);
+}
+
+.dark .site-header {
+  box-shadow: 0 1px 0 rgb(245 245 245 / 0.12), 0 10px 32px rgb(255 59 48 / 0.08);
+}
+
 .dark [class*="dark:border-[#333]"],
 .dark [class*="dark:border-neutral-800"] {
   border-color: #737373;

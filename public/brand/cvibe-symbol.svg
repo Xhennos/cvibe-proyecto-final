@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-labelledby="title">
+  <title id="title">CVibe</title>
+  <rect width="300" height="300" fill="#F4F1ED"/>
+  <path d="M50 50h140v34H84v132h106v34H50z" fill="#0A0A0A"/>
+  <path d="m190 84 80 66-80 66" fill="none" stroke="#E30613" stroke-width="34" stroke-linejoin="miter" stroke-linecap="square"/>
+</svg>
