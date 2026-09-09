@@ -40,6 +40,7 @@ yarn-error.log*
 # vercel
 .vercel
 /.vscode/
+/LogoCVibe/
 
 # typescript
 *.tsbuildinfo
