@@ -122,8 +122,8 @@ export default function AccountClient({ email }: AccountClientProps) {
                 <h2 className="mt-3 text-2xl font-black tracking-tight">Lo que tienes ahora</h2>
                 <div className="mt-6 grid grid-cols-2 gap-px border border-black bg-black dark:border-[#737373] dark:bg-[#737373]">
                   <div className="bg-white p-4 dark:bg-[#111111]">
-                    <p className="text-2xl font-black text-[#e30613]">{usage.paidCredits}</p>
-                    <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-neutral-500">Créditos comprados</p>
+                    <p className="text-2xl font-black text-[#e30613]">{usage.subscribed ? "∞" : usage.paidCredits}</p>
+                    <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-neutral-500">{usage.subscribed ? "Optimizaciones PRO" : "Créditos comprados"}</p>
                   </div>
                   <div className="bg-white p-4 dark:bg-[#111111]">
                     <p className="text-2xl font-black text-[#e30613]">{Math.max(0, usage.limit - usage.count)}</p>
