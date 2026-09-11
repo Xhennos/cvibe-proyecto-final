@@ -219,7 +219,7 @@ export default function PlanesClient() {
               </article>
 
               <article className="relative flex flex-col lg:min-h-[36rem] rounded-xl border-2 border-[var(--pricing-accent)] bg-[var(--pricing-bg)] p-8 shadow-lg motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-2xl">
-                <span className="absolute -top-3 right-5 rounded-[10px] bg-[var(--pricing-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-md">
+                <span className="absolute -top-3 right-5 rounded-[10px] bg-[var(--pricing-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-md dark:text-[#0a0a0a]">
                   Recomendado
                 </span>
                 <h3 className="text-lg font-bold text-[var(--pricing-text)] md:text-xl">

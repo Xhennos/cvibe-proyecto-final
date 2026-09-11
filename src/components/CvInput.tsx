@@ -33,7 +33,7 @@ export default function CvInput({ value, onChange, wide }: Props) {
         </p>
       )}
       <details className="border-b border-black pb-3 dark:border-[#737373]">
-        <summary className="cursor-pointer pt-2 text-[11px] font-semibold uppercase tracking-widest focus-visible:outline-2 focus-visible:outline-[#e30613]">
+        <summary className="flex min-h-11 cursor-pointer items-center pt-2 text-[11px] font-semibold uppercase tracking-widest focus-visible:outline-2 focus-visible:outline-[#e30613]">
           {value ? "Editar texto del CV" : "Pegar texto manualmente"}
         </summary>
         <textarea

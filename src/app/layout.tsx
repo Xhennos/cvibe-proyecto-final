@@ -91,7 +91,7 @@ export default function RootLayout({
                   formFieldInput: "rounded-none border-black focus:border-[#E30613] focus:ring-[#E30613]",
                   socialButtonsBlockButton: "rounded-none border-black",
                   footerActionLink: "text-[#b0000a] hover:text-[#E30613]",
-                  userButtonPopoverCard: "rounded-none border border-black shadow-[8px_8px_0_#e30613]",
+                  userButtonPopoverCard: "rounded-none border border-black bg-white shadow-[8px_8px_0_#e30613] dark:border-[#737373] dark:bg-[#111111] dark:shadow-[8px_8px_0_#ff3b30]",
                 },
               }}
             >{children}</ClerkProvider>

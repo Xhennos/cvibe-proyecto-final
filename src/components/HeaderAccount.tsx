@@ -22,8 +22,7 @@ export default function HeaderAccount({ active }: HeaderAccountProps) {
           <UserButton
             appearance={{
               elements: {
-                avatarBox: "size-8 rounded-full border border-black dark:border-[#737373]",
-                userButtonPopoverCard: "rounded-none border border-black bg-white shadow-[8px_8px_0_#e30613] dark:border-[#737373] dark:bg-[#111111] dark:shadow-[8px_8px_0_#7f1d1d]",
+                 avatarBox: "size-11 rounded-full border border-black dark:border-[#737373]",
                 userPreviewMainIdentifier: "font-semibold",
                 userPreviewSecondaryIdentifier: "text-neutral-500",
               },

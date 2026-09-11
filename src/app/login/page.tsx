@@ -29,7 +29,7 @@ export default function LoginPage() {
       <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#e30613] opacity-10 blur-3xl dark:opacity-20" />
       <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl items-center gap-8 lg:grid-cols-[1fr_440px] lg:gap-20">
         <section className="hidden lg:block">
-          <Link href="/" className="text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">CVibe</Link>
+           <Link href="/" className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">CVibe</Link>
           <p className="mt-16 max-w-xl text-[clamp(3.5rem,7vw,6.8rem)] font-black leading-[0.86] tracking-[-0.08em] text-[#111111] dark:text-[#f5f5f5]">
             Tu mejor CV empieza aquí.
           </p>

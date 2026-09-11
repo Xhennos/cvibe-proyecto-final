@@ -308,7 +308,7 @@ export default function HomeClient({
         </p>
       </header>
 
-      <div className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12 dark:border-[#333]">
+       <div id="optimizador" className="scroll-mt-24 grid grid-cols-12 gap-6 border-t-2 border-black pt-12 dark:border-[#333]">
         <div className="col-span-12 flex flex-wrap gap-6">
           <button
             type="button"
@@ -423,7 +423,7 @@ export default function HomeClient({
       </div>
 
       {mode === "scan" && scanResult && (
-        <div ref={resultRef} tabIndex={-1} className="mt-24 space-y-20">
+        <div ref={resultRef} tabIndex={-1} className="mt-24 scroll-mt-24 space-y-20">
           <span className="sr-only" role="status" aria-live="polite">
             El análisis de tu CV está listo
           </span>
@@ -432,7 +432,7 @@ export default function HomeClient({
       )}
 
       {mode === "optimize" && result && (
-        <div ref={resultRef} tabIndex={-1} className="mt-24 space-y-20">
+        <div ref={resultRef} tabIndex={-1} className="mt-24 scroll-mt-24 space-y-20">
           <span className="sr-only" role="status" aria-live="polite">
             Tu CV optimizado está listo
           </span>
@@ -612,7 +612,7 @@ export default function HomeClient({
 
       <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between dark:border-[#333]">
         <span>CVibe</span>
-        <Link href="/guia" className="hover:text-[#e30613] focus-visible:underline">
+        <Link href="/guia" className="inline-flex min-h-11 items-center hover:text-[#e30613] focus-visible:underline">
           Guías ATS
         </Link>
         <span className="text-neutral-500 dark:text-neutral-400">Hecho con IA · Sin datos personales almacenados</span>

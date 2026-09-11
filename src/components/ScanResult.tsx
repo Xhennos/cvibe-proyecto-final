@@ -20,13 +20,13 @@ export default function ScanResult({ result }: { result: ScanResponse }) {
             aria-valuenow={result.ats_score}
             aria-valuemin={0}
             aria-valuemax={100}
-            className="flex items-baseline gap-3"
+            className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1"
           >
             <span className="text-8xl font-black leading-none tracking-tighter tabular-nums motion-safe:animate-[score-in_450ms_ease-out]">
               {result.ats_score}
             </span>
             <span className="text-2xl text-neutral-500 dark:text-neutral-400">/100</span>
-            <span className="text-sm font-semibold uppercase tracking-widest text-[#b0000a] dark:text-[#ff3b30]">
+            <span className="basis-full text-sm font-semibold uppercase tracking-widest text-[#b0000a] dark:text-[#ff3b30] sm:basis-auto">
               Compatibilidad {scoreLabel}
             </span>
           </div>

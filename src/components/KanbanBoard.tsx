@@ -110,7 +110,7 @@ export default function KanbanBoard({
             value={titulo}
             onChange={(e) => setTitulo(e.target.value)}
             placeholder="p. ej. Backend Engineer (Python)"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
+            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
           />
         </Field>
         <Field className="col-span-12 bg-white p-4 md:col-span-3 dark:bg-neutral-900">
@@ -125,7 +125,7 @@ export default function KanbanBoard({
             value={empresa}
             onChange={(e) => setEmpresa(e.target.value)}
             placeholder="p. ej. Nube Corp"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
+            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
           />
         </Field>
         <Field className="col-span-12 bg-white p-4 md:col-span-2 dark:bg-neutral-900">
@@ -140,7 +140,7 @@ export default function KanbanBoard({
             value={slug}
             onChange={(e) => setSlug(e.target.value)}
             placeholder="ver-vacante"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
+            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
           />
         </Field>
         <Field className="col-span-12 bg-white p-4 md:col-span-3 dark:bg-neutral-900">
@@ -156,7 +156,7 @@ export default function KanbanBoard({
             value={affinity}
             onChange={(e) => setAffinity(e.target.value.replace(/[^0-9]/g, ""))}
             placeholder="0–100"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm tabular-nums outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
+            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm tabular-nums outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
           />
         </Field>
         <Field className="col-span-12 bg-white p-4 dark:bg-neutral-900">
@@ -171,7 +171,7 @@ export default function KanbanBoard({
             value={notas}
             onChange={(e) => setNotas(e.target.value)}
             placeholder="Contacto, fecha, recordatorio…"
-            className="mt-2 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
+            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
           />
         </Field>
         <div className="col-span-12 flex items-center gap-6 bg-white p-4 dark:bg-neutral-900">

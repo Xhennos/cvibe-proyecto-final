@@ -121,7 +121,7 @@ export default async function GuiaPage({
       <header className="py-16 md:py-24">
         <Link
           href="/guia"
-          className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613] hover:underline"
+          className="inline-flex min-h-11 items-center text-[11px] font-semibold uppercase tracking-widest text-[#e30613] hover:underline"
         >
           ← Guías
         </Link>

@@ -100,7 +100,7 @@ export default function AccountClient({ email }: AccountClientProps) {
               </div>
               <div className="flex flex-wrap items-center gap-5 border-t-2 border-black pt-6 dark:border-[#333]">
                 <Link href="/" className="bg-black px-5 py-3 text-xs font-bold uppercase tracking-widest text-white hover:bg-[#e30613] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]">Editar CV →</Link>
-                <button type="button" onClick={deleteProfile} className="text-xs font-bold uppercase tracking-widest text-[#b0000a] underline underline-offset-4 hover:text-[#e30613]">Borrar CV guardado</button>
+                 <button type="button" onClick={deleteProfile} className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-widest text-[#b0000a] underline underline-offset-4 hover:text-[#e30613] dark:text-[#ff3b30] dark:hover:text-[#ff3b30]">Borrar CV guardado</button>
               </div>
             </>
           )}
@@ -110,11 +110,11 @@ export default function AccountClient({ email }: AccountClientProps) {
         <aside className="col-span-12 space-y-8 lg:col-span-5">
           {usage && (
             <>
-              <section className="border border-black bg-black p-6 text-white dark:border-[#737373] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]">
+              <section className="brand-panel border border-black bg-black p-6 text-white dark:border-[#737373] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#f87171] dark:text-[#b0000a]">Tu plan</p>
                 <h2 className="mt-3 text-3xl font-black tracking-tight">{usage.subscribed ? "PRO" : usage.pdf_unlocked ? "Plan activo" : "Plan gratuito"}</h2>
                 <p className="mt-3 text-sm leading-relaxed opacity-70">{usage.subscribed ? "Optimizaciones ilimitadas y carta de presentación." : `${usage.remaining} usos disponibles para seguir adaptando tu CV.`}</p>
-                <Link href="/planes" className="mt-6 inline-flex border border-white px-5 py-3 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black dark:border-black dark:hover:bg-black dark:hover:text-white">Ver planes →</Link>
+               <Link href="/planes" className="mt-6 inline-flex min-h-11 items-center border border-white px-5 py-3 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black dark:border-black dark:hover:bg-black dark:hover:text-white">Ver planes →</Link>
               </section>
 
               <section className="border border-black p-6 dark:border-[#737373]">
@@ -154,7 +154,6 @@ export default function AccountClient({ email }: AccountClientProps) {
                       appearance={{
                         elements: {
                           avatarBox: "size-10",
-                          userButtonPopoverCard: "rounded-none border border-black shadow-xl dark:border-[#737373] dark:bg-[#111111]",
                         },
                       }}
                     />

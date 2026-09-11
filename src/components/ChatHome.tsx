@@ -922,7 +922,7 @@ function MessageItem({
                   href={opt.href}
                   className={
                     opt.primary
-                      ? "inline-flex min-h-11 items-center border-2 border-black bg-black px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:border-[#e30613] hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:bg-[#f5f5f5] dark:text-[#0a0a0a] dark:hover:border-[#ff3b30] dark:hover:bg-[#ff3b30] dark:hover:text-white"
+                      ? "inline-flex min-h-11 items-center border-2 border-black bg-black px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:border-[#e30613] hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
                       : "inline-flex min-h-11 items-center border-2 border-black bg-white px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:bg-black dark:text-[#f5f5f5] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
                   }
                 >
@@ -935,7 +935,7 @@ function MessageItem({
                   onClick={() => onOption(opt)}
                   className={
                     opt.primary
-                      ? "inline-flex min-h-11 items-center border-2 border-black bg-black px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:border-[#e30613] hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:bg-[#f5f5f5] dark:text-[#0a0a0a] dark:hover:border-[#ff3b30] dark:hover:bg-[#ff3b30] dark:hover:text-white"
+                      ? "inline-flex min-h-11 items-center border-2 border-black bg-black px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:border-[#e30613] hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
                       : "inline-flex min-h-11 items-center border-2 border-black bg-white px-3 py-1.5 text-sm font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:bg-black dark:text-[#f5f5f5] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
                   }
                 >

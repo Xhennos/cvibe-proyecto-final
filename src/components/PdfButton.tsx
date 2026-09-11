@@ -28,7 +28,7 @@ export default function PdfButton({
         </button>
         <p className={`text-sm ${invert ? "text-neutral-400 dark:text-neutral-600" : "text-neutral-600 dark:text-neutral-400"}`}>
           El PDF se desbloquea al comprar cualquier plan.{" "}
-          <a href="/planes" className="font-semibold text-[#e30613] underline">
+          <a href="/planes" className={`font-semibold underline ${invert ? "text-[#ff5a52]" : "text-[#b0000a] dark:text-[#ff3b30]"}`}>
             Ver planes →
           </a>
         </p>

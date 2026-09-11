@@ -84,9 +84,9 @@ export default function MatchJobs() {
       {results && results.length > 0 && (
         <div className="mt-10 grid grid-cols-12 gap-px border border-black bg-black dark:border-neutral-800 dark:bg-neutral-800">
           {results.map((o) => (
-            <div key={o.id} className="col-span-12 bg-white p-6 md:col-span-6 dark:bg-neutral-900">
+             <div key={o.id} className="col-span-12 min-w-0 bg-white p-6 md:col-span-6 dark:bg-neutral-900">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-lg font-bold tracking-tight">{o.titulo}</h3>
+                 <h3 className="min-w-0 break-words text-lg font-bold tracking-tight">{o.titulo}</h3>
                 <span className="shrink-0 text-2xl font-bold tabular-nums text-[#e30613]">
                   {Math.round(o.affinity ?? 0)}%
                 </span>
@@ -99,7 +99,7 @@ export default function MatchJobs() {
                 {o.requisitos.slice(0, 5).map((r) => (
                   <span
                     key={r}
-                    className="border border-black px-3 py-1 text-sm font-medium dark:border-[#333]"
+                     className="break-words border border-black px-3 py-1 text-sm font-medium dark:border-[#333]"
                   >
                     {r}
                   </span>

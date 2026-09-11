@@ -27,7 +27,7 @@ export default function ThemeToggle() {
       onClick={() => setDark((d) => !d)}
       aria-label={dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       aria-pressed={dark ?? false}
-      className="fixed bottom-4 right-4 z-50 inline-flex size-11 items-center justify-center border-2 border-black bg-white text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e30613] dark:border-white dark:bg-black dark:text-white dark:hover:bg-white dark:hover:text-black"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] z-50 inline-flex size-11 items-center justify-center border-2 border-black bg-white text-black transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e30613] dark:border-white dark:bg-black dark:text-white dark:hover:bg-white dark:hover:text-black"
     >
       {dark ? (
         <svg
