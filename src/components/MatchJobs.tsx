@@ -118,7 +118,7 @@ export default function MatchJobs() {
                   disabled={tracked.has(o.id)}
                   className="min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a] dark:disabled:hover:bg-transparent dark:disabled:hover:text-[#f5f5f5]"
                 >
-                  {tracked.has(o.id) ? "En embudo" : "Seguir"}
+                  {tracked.has(o.id) ? "En postulaciones" : "Seguir"}
                 </button>
               </div>
             </div>

@@ -17,10 +17,10 @@ export default function TableroClient() {
             Tablero
           </p>
           <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl text-balance">
-            Tu embudo de contratación
+             Seguimiento de tus postulaciones
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-            Arrastra las ofertas entre columnas para moverlas por el embudo, o usa
+             Arrastra las ofertas entre columnas para actualizar su etapa, o usa
             las flechas. Todo se guarda en este navegador — sin cuentas, sin
             servidores.
           </p>

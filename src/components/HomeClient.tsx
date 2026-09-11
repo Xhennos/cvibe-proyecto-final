@@ -557,9 +557,9 @@ export default function HomeClient({
             href="/tablero"
             className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
           >
-            <h2 className="text-xl font-bold tracking-tight">Tu embudo →</h2>
+             <h2 className="text-xl font-bold tracking-tight">Mis postulaciones →</h2>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600 group-hover:text-neutral-300 dark:text-neutral-400 dark:group-hover:text-[#0a0a0a]">
-              Guarda cada oferta y muévela por las etapas de tu búsqueda: Guardado, CV
+               Guarda cada oferta y muévela por las etapas de tu búsqueda: Guardado, CV
               Optimizado, Postulado, Entrevista y Rechazado.
             </p>
           </Link>

@@ -74,16 +74,16 @@ export default function KanbanBoard({
   return (
     <section
       id="embudo"
-      aria-label="Embudo de búsqueda"
+       aria-label="Seguimiento de postulaciones"
       className="mt-24 border-t-2 border-black pt-12 dark:border-[#333]"
     >
       <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-        Embudo de búsqueda
+         Seguimiento de postulaciones
       </p>
       <div className="mt-4 grid grid-cols-12 gap-6">
         <div className="col-span-12 md:col-span-8">
           <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-            Tu tablero de embudo de contratación
+             Organiza tus postulaciones
           </h2>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
             Mueve cada oferta por las etapas — Guardado, CV Optimizado, Postulado,
@@ -96,7 +96,7 @@ export default function KanbanBoard({
       <form
         onSubmit={handleSubmit}
         className="mt-10 grid grid-cols-12 gap-px border border-black bg-black dark:border-neutral-800 dark:bg-neutral-800"
-        aria-label="Añadir oferta al embudo"
+         aria-label="Añadir oferta al seguimiento"
       >
         <Field className="col-span-12 bg-white p-4 md:col-span-4 dark:bg-neutral-900">
           <label
@@ -179,14 +179,14 @@ export default function KanbanBoard({
             type="submit"
             className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
           >
-            Añadir al embudo →
+             Añadir a postulaciones →
           </button>
           {error && <p role="alert" className="text-sm font-medium text-[#e30613]">{error}</p>}
         </div>
       </form>
 
       {!hydrated ? (
-        <p role="status" className="mt-12 text-sm text-neutral-500 dark:text-neutral-400">Cargando tu embudo…</p>
+           <p role="status" className="mt-12 text-sm text-neutral-500 dark:text-neutral-400">Cargando tus postulaciones…</p>
       ) : items.length === 0 ? (
         <p className="mt-12 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
           Aún no tienes ofertas en seguimiento. Añade una arriba o pulsa{" "}
@@ -240,14 +240,14 @@ export default function KanbanBoard({
             onClick={() => {
               if (
                 typeof window !== "undefined" &&
-                window.confirm("¿Vaciar el embudo? No se puede deshacer.")
+                window.confirm("¿Vaciar el seguimiento? No se puede deshacer.")
               ) {
                 onReset();
               }
             }}
             className="min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
           >
-            Vaciar embudo
+             Vaciar seguimiento
           </button>
         </div>
       )}
@@ -511,7 +511,7 @@ function Card({
         <button
           type="button"
           onClick={() => onRemove(item.id)}
-          aria-label={`Eliminar "${item.titulo}" del embudo`}
+           aria-label={`Eliminar "${item.titulo}" del seguimiento`}
           className="ml-auto min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-[#e30613] hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333]"
         >
           Quitar

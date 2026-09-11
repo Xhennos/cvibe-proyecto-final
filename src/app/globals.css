@@ -187,7 +187,7 @@ body {
 }
 
 .site-header {
-  box-shadow: 0 1px 0 rgb(17 17 17 / 0.08), 0 10px 32px rgb(227 6 19 / 0.035);
+  box-shadow: 0 1px 0 rgb(17 17 17 / 0.08), 0 10px 32px rgb(227 6 19 / 0.1);
 }
 
 .brand-panel {
@@ -232,7 +232,17 @@ body {
 }
 
 .dark .site-header {
-  box-shadow: 0 1px 0 rgb(245 245 245 / 0.12), 0 10px 32px rgb(255 59 48 / 0.08);
+  box-shadow: 0 1px 0 rgb(245 245 245 / 0.12), 0 10px 32px rgb(255 59 48 / 0.14);
+}
+
+@media (max-width: 767px) {
+  .site-header {
+    box-shadow: 0 1px 0 rgb(17 17 17 / 0.12), 0 8px 24px rgb(227 6 19 / 0.12);
+  }
+
+  .dark .site-header {
+    box-shadow: 0 1px 0 rgb(245 245 245 / 0.14), 0 8px 24px rgb(255 59 48 / 0.16);
+  }
 }
 
 .dark [class*="dark:border-[#333]"],

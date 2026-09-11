@@ -6,7 +6,7 @@ import { getAllOfertas } from "@/lib/data";
 export const metadata: Metadata = {
   title: "Buscar vacantes para tu CV",
   description:
-    "La IA compara tu CV con las ofertas activas en Panamá y te muestra las más afines con un score de compatibilidad. Busca vacantes gratis y llévalas a tu embudo.",
+    "La IA compara tu CV con las ofertas activas en Panamá y te muestra las más afines con un score de compatibilidad. Busca vacantes gratis y guárdalas para darles seguimiento.",
   robots: { index: true, follow: true },
 };
 
