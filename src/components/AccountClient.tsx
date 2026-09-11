@@ -68,12 +68,12 @@ export default function AccountClient({ email }: AccountClientProps) {
 
       <div className="grid grid-cols-12 gap-10 pt-12">
         <section className="col-span-12 space-y-8 lg:col-span-7">
-          <div className="flex items-end justify-between gap-4 border-b border-black pb-4 dark:border-[#333]">
+          <div className="flex flex-col items-start gap-3 border-b border-black pb-4 sm:flex-row sm:items-end sm:justify-between sm:gap-4 dark:border-[#333]">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Perfil profesional</p>
               <h2 className="mt-2 text-2xl font-black tracking-tight">Tu CV guardado</h2>
             </div>
-            {profile && <span className="text-xs text-neutral-500">Se guarda automáticamente</span>}
+            {profile && <span className="max-w-full break-words text-xs text-neutral-500">Se guarda automáticamente</span>}
           </div>
 
           {loading && <p className="text-sm text-neutral-500">Cargando tu perfil…</p>}
