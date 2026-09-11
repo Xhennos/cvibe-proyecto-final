@@ -4,7 +4,7 @@ import HeaderAccount from "@/components/HeaderAccount";
 
 type ActivePage = "vacantes" | "postulaciones" | "planes" | "guia" | "cuenta";
 
-export default function SiteHeader({ active }: { active?: ActivePage }) {
+export default function SiteHeader({ active, variant = "public" }: { active?: ActivePage; variant?: "public" | "private" }) {
   const linkClass = (page: ActivePage) => `relative -mx-2 inline-flex min-h-11 items-center px-2 transition-colors hover:text-[var(--accent)] focus-visible:underline focus-visible:decoration-2 ${active === page ? "text-[var(--accent)] after:absolute after:bottom-1 after:left-2 after:right-2 after:h-0.5 after:bg-[var(--accent)]" : ""}`;
 
   return (
@@ -19,7 +19,7 @@ export default function SiteHeader({ active }: { active?: ActivePage }) {
           {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <HeaderAccount active={active === "cuenta"} /> : <GuestProfileLink active={active === "cuenta"} />}
         </div>
       </div>
-      <div className="flex w-full items-center gap-x-5 overflow-x-auto border-t border-black/20 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:w-auto md:justify-end md:overflow-visible md:border-t-0 md:pt-0">
+      <div className={`${variant === "private" ? "hidden" : "flex"} w-full items-center gap-x-5 overflow-x-auto border-t border-black/20 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:w-auto md:justify-end md:overflow-visible md:border-t-0 md:pt-0`}>
         <Link href="/vacantes" className={`${linkClass("vacantes")} shrink-0`}>Buscar vacantes</Link>
         <Link href="/tablero" className={`${linkClass("postulaciones")} shrink-0`}>Postulaciones</Link>
         <Link href="/planes" className={`${linkClass("planes")} shrink-0`}>Planes</Link>
