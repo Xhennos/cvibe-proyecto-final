@@ -4,7 +4,7 @@ import { UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { CvProfile } from "@/lib/cvProfile";
-import PrivateShell from "@/components/PrivateShell";
+import SiteHeader from "@/components/SiteHeader";
 
 type AccountClientProps = {
   email: string;
@@ -52,8 +52,8 @@ export default function AccountClient({ email }: AccountClientProps) {
   }
 
   return (
-    <PrivateShell active="cuenta">
-      <main>
+    <main className="mx-auto w-full max-w-6xl px-6 pb-24">
+      <SiteHeader active="cuenta" />
 
       <section className="grid grid-cols-12 gap-6 border-b-2 border-black py-14 dark:border-[#333] md:py-20">
         <div className="col-span-12 md:col-span-8">
@@ -86,7 +86,7 @@ export default function AccountClient({ email }: AccountClientProps) {
           )}
           {!loading && profile && (
             <>
-              <div className="grid grid-cols-1 gap-px border border-black bg-black dark:border-[#737373] dark:bg-[#737373] sm:grid-cols-2">
+              <div className="grid grid-cols-2 gap-px border border-black bg-black dark:border-[#737373] dark:bg-[#737373]">
                 <div className="bg-white p-5 dark:bg-[#111111]"><span className="text-3xl font-black text-[#e30613]">{profile.profile.experienceYears || "—"}</span><p className="mt-2 text-[11px] font-semibold uppercase tracking-widest text-neutral-500">Años estimados</p></div>
                 <div className="bg-white p-5 dark:bg-[#111111]"><span className="text-3xl font-black text-[#e30613]">{profile.profile.sections.length}</span><p className="mt-2 text-[11px] font-semibold uppercase tracking-widest text-neutral-500">Secciones detectadas</p></div>
               </div>
@@ -120,7 +120,7 @@ export default function AccountClient({ email }: AccountClientProps) {
               <section className="border border-black p-6 dark:border-[#737373]">
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#e30613]">Inventario</p>
                 <h2 className="mt-3 text-2xl font-black tracking-tight">Lo que tienes ahora</h2>
-                <div className="mt-6 grid grid-cols-1 gap-px border border-black bg-black dark:border-[#737373] dark:bg-[#737373] sm:grid-cols-2">
+                <div className="mt-6 grid grid-cols-2 gap-px border border-black bg-black dark:border-[#737373] dark:bg-[#737373]">
                   <div className="bg-white p-4 dark:bg-[#111111]">
                     <p className="text-2xl font-black text-[#e30613]">{usage.subscribed ? "∞" : usage.paidCredits}</p>
                     <p className="mt-1 text-[10px] font-bold uppercase tracking-widest text-neutral-500">{usage.subscribed ? "Optimizaciones PRO" : "Créditos comprados"}</p>
@@ -169,7 +169,6 @@ export default function AccountClient({ email }: AccountClientProps) {
           )}
         </aside>
       </div>
-      </main>
-    </PrivateShell>
+    </main>
   );
 }
