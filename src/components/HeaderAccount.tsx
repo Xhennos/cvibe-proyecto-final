@@ -7,40 +7,35 @@ type HeaderAccountProps = {
   active: boolean;
 };
 
-const baseClass = "relative -mx-2 inline-flex min-h-11 items-center px-2 transition-colors hover:text-[#e30613] focus-visible:underline focus-visible:decoration-2";
-
 export default function HeaderAccount({ active }: HeaderAccountProps) {
-  const activeClass = active ? "text-[#e30613] after:absolute after:bottom-1 after:left-2 after:right-2 after:h-0.5 after:bg-[#e30613]" : "";
   const { isLoaded, isSignedIn } = useUser();
 
   if (isLoaded && isSignedIn) {
     return (
-        <div className="flex items-center gap-1">
-          <Link href="/cuenta" className={`${baseClass} ${activeClass} gap-2`} title="Mi perfil">
-            Mi perfil
-          </Link>
-          <UserButton
-            appearance={{
-              elements: {
-                 avatarBox: "size-11 rounded-full border border-black dark:border-[#737373]",
-                userPreviewMainIdentifier: "font-semibold",
-                userPreviewSecondaryIdentifier: "text-neutral-500",
-              },
-            }}
-          />
-        </div>
+      <UserButton
+        appearance={{
+          elements: {
+            avatarBox: `size-11 rounded-full border ${active ? "border-[#e30613]" : "border-black"} dark:border-[#737373]`,
+            userPreviewMainIdentifier: "font-semibold",
+            userPreviewSecondaryIdentifier: "text-neutral-500",
+          },
+        }}
+      />
     );
   }
 
   return (
-        <Link href="/login" className={`${baseClass} ${activeClass} gap-2`} title="Entrar a mi perfil">
-          Mi perfil
-          <span className="inline-flex size-8 items-center justify-center rounded-full border border-black bg-white dark:border-[#737373] dark:bg-[#111111]">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="size-4">
-              <circle cx="12" cy="8" r="3.25" />
-              <path d="M5.5 19c.7-3.1 3-4.75 6.5-4.75s5.8 1.65 6.5 4.75" />
-            </svg>
-          </span>
-        </Link>
+    <Link
+      href="/login"
+      aria-label="Iniciar sesión o registrarte"
+      title="Iniciar sesión o registrarte"
+      data-tooltip="Iniciar sesión o registrarte"
+      className={`profile-trigger inline-flex size-11 items-center justify-center rounded-full border-2 bg-white transition-colors hover:border-[#e30613] hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#737373] dark:bg-[#111111] dark:hover:border-[#ff3b30] dark:hover:text-[#ff3b30] ${active ? "border-[#e30613] text-[#e30613] dark:border-[#ff3b30] dark:text-[#ff3b30]" : "border-black"}`}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="size-5">
+        <circle cx="12" cy="8" r="3.25" />
+        <path d="M5.5 19c.7-3.1 3-4.75 6.5-4.75s5.8 1.65 6.5 4.75" />
+      </svg>
+    </Link>
   );
 }
