@@ -16,7 +16,7 @@ export default function SiteHeader({ active }: { active?: ActivePage }) {
           <span className="text-[var(--accent)]">CVibe</span>
         </Link>
         <div className="md:hidden">
-          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <HeaderAccount active={active === "cuenta"} /> : <Link href="/login" className={linkClass("cuenta")}>Mi perfil</Link>}
+          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <HeaderAccount active={active === "cuenta"} /> : <GuestProfileLink active={active === "cuenta"} />}
         </div>
       </div>
       <div className="flex w-full items-center gap-x-5 overflow-x-auto border-t border-black/20 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:w-auto md:justify-end md:overflow-visible md:border-t-0 md:pt-0">
@@ -24,9 +24,26 @@ export default function SiteHeader({ active }: { active?: ActivePage }) {
         <Link href="/tablero" className={`${linkClass("postulaciones")} shrink-0`}>Postulaciones</Link>
         <Link href="/planes" className={`${linkClass("planes")} shrink-0`}>Planes</Link>
         <div className="hidden md:block">
-          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <HeaderAccount active={active === "cuenta"} /> : <Link href="/login" className={linkClass("cuenta")}>Mi perfil</Link>}
+          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <HeaderAccount active={active === "cuenta"} /> : <GuestProfileLink active={active === "cuenta"} />}
         </div>
       </div>
     </nav>
+  );
+}
+
+function GuestProfileLink({ active }: { active: boolean }) {
+  return (
+    <Link
+      href="/login"
+      aria-label="Iniciar sesión o registrarte"
+      title="Iniciar sesión o registrarte"
+      data-tooltip="Iniciar sesión o registrarte"
+      className={`profile-trigger inline-flex size-11 items-center justify-center rounded-full border-2 bg-white transition-colors hover:border-[#e30613] hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#737373] dark:bg-[#111111] dark:hover:border-[#ff3b30] dark:hover:text-[#ff3b30] ${active ? "border-[#e30613] text-[#e30613] dark:border-[#ff3b30] dark:text-[#ff3b30]" : "border-black"}`}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="size-5">
+        <circle cx="12" cy="8" r="3.25" />
+        <path d="M5.5 19c.7-3.1 3-4.75 6.5-4.75s5.8 1.65 6.5 4.75" />
+      </svg>
+    </Link>
   );
 }
