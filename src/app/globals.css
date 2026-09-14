@@ -17,23 +17,35 @@
 }
 
 :root.dark {
-  --background: #090a0c;
+  --background: #090A0C;
   --foreground: #ffffff;
-  --accent: #ff3b30;
+  --accent: #FF3B30;
   --surface-alt: #101114;
-  --border-strong: #23252c;
-  --pricing-bg: #111111;
-  --pricing-text: #f5f5f5;
-  --pricing-accent: #ff3b30;
-  --pricing-cta: #f5f5f5;
-  --pricing-muted: #a3a3a3;
-  --pricing-border: #737373;
+  --border-strong: #23252C;
+  --pricing-bg: #141519;
+  --pricing-text: #ffffff;
+  --pricing-accent: #FF3B30;
+  --pricing-cta: #ffffff;
+  --pricing-muted: #8D909D;
+  --pricing-border: #23252C;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), Helvetica, Arial, sans-serif;
+
+  --color-brand-black: #090A0C;
+  --color-brand-surface: #101114;
+  --color-brand-card: #141519;
+  --color-brand-cardLight: #1B1C22;
+  --color-brand-border: #23252C;
+  --color-brand-borderHover: #353842;
+  --color-brand-textMuted: #8D909D;
+  --color-brand-textSubtle: #626470;
+  --color-brand-accent: #FF3B30;
+  --color-brand-accentHover: #E02E24;
+  --font-mono: var(--font-jetbrains), monospace;
 }
 
 body {
@@ -41,8 +53,6 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-  overscroll-behavior: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -189,30 +199,7 @@ body {
 }
 
 .site-header {
-  box-shadow: none;
-}
-
-.stitch-shell {
-  background: #090a0c;
-  color: #ffffff;
-}
-
-.stitch-surface {
-  background: #101114;
-  border-color: #23252c;
-}
-
-.stitch-card {
-  background: #141519;
-  border-color: #23252c;
-}
-
-.stitch-muted {
-  color: #8d909d;
-}
-
-.stitch-mono {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  box-shadow: 0 1px 0 rgb(17 17 17 / 0.08), 0 10px 32px rgb(227 6 19 / 0.1);
 }
 
 .profile-trigger[data-tooltip] {
@@ -291,7 +278,9 @@ body {
   }
 }
 
-.dark .site-header { box-shadow: none; }
+.dark .site-header {
+  box-shadow: 0 1px 0 rgb(245 245 245 / 0.12), 0 10px 32px rgb(255 59 48 / 0.14);
+}
 
 @media (max-width: 767px) {
   .site-header {

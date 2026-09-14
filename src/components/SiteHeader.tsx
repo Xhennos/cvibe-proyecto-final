@@ -4,44 +4,41 @@ import HeaderAccount from "@/components/HeaderAccount";
 type ActivePage = "vacantes" | "postulaciones" | "planes" | "guia" | "cuenta";
 
 export default function SiteHeader({ active }: { active?: ActivePage }) {
-  const linkClass = (page: ActivePage) => `relative -mx-2 inline-flex min-h-11 items-center px-2 transition-colors hover:text-[var(--accent)] focus-visible:underline focus-visible:decoration-2 ${active === page ? "text-[var(--accent)] after:absolute after:bottom-1 after:left-2 after:right-2 after:h-0.5 after:bg-[var(--accent)]" : ""}`;
-
   return (
-    <nav className="site-header relative z-40 flex flex-col items-stretch gap-2 border-b border-[#23252c] bg-[#090a0c]/95 py-3 text-[11px] font-semibold uppercase tracking-widest backdrop-blur-md md:sticky md:top-0 md:flex-row md:items-center md:justify-between md:gap-x-6 md:px-6 lg:px-12">
-      <div className="flex w-full items-center justify-between">
-        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center gap-2 px-2 text-xl font-extrabold tracking-tight text-white focus-visible:underline focus-visible:decoration-2">
-          <span aria-hidden="true" className="size-3 bg-[#ff3b30]" />
-          <span>CVibe</span>
+    <header className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-brand-border bg-brand-black/90 px-6 backdrop-blur-md lg:px-12">
+      <div className="flex items-center gap-8">
+        <Link href="/" className="group flex items-center gap-2 text-xl font-extrabold uppercase tracking-tighter">
+          <span className="inline-block h-3 w-3 bg-brand-accent transition-transform group-hover:scale-110" />
+          <span className="tracking-tight text-white">CVIBE</span>
         </Link>
-        <div className="md:hidden">
-          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <HeaderAccount active={active === "cuenta"} /> : <GuestProfileLink active={active === "cuenta"} />}
+        <nav className="hidden items-center gap-6 text-xs font-semibold uppercase tracking-wider text-brand-textMuted md:flex">
+          <Link href="/" className={`border-b-2 border-brand-accent py-5 text-white transition-colors`}>Optimizar CV</Link>
+          <Link href="/vacantes" className="py-5 transition-colors hover:text-white">Buscar Vacantes</Link>
+          <Link href="/tablero" className="py-5 transition-colors hover:text-white">Postulaciones</Link>
+          <Link href="/planes" className="py-5 transition-colors hover:text-white">Planes</Link>
+        </nav>
+      </div>
+      <div className="flex items-center gap-4">
+        <div className="hidden items-center gap-2 rounded border border-brand-border bg-brand-surface px-3 py-1 sm:flex">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-accent" />
+          <span className="font-mono text-[11px] font-medium text-white">5 USOS GRATIS</span>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link href="/planes" className="hidden rounded border border-brand-border bg-brand-card px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-cardLight sm:inline-block">
+            Mejorar Plan
+          </Link>
+          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
+            <HeaderAccount active={active === "cuenta"} />
+          ) : (
+            <Link href="/login" className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-accent/40 bg-brand-surface text-white transition-colors hover:border-brand-accent" title="Mi Perfil">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-[18px] w-[18px]">
+                <circle cx="12" cy="8" r="3.25" />
+                <path d="M5.5 19c.7-3.1 3-4.75 6.5-4.75s5.8 1.65 6.5 4.75" />
+              </svg>
+            </Link>
+          )}
         </div>
       </div>
-      <div className="flex w-full items-center gap-x-5 overflow-x-auto border-t border-black/20 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:w-auto md:justify-end md:overflow-visible md:border-t-0 md:pt-0">
-        <Link href="/vacantes" className={`${linkClass("vacantes")} shrink-0`}>Buscar vacantes</Link>
-        <Link href="/tablero" className={`${linkClass("postulaciones")} shrink-0`}>Postulaciones</Link>
-        <Link href="/planes" className={`${linkClass("planes")} shrink-0`}>Planes</Link>
-        <div className="hidden md:block">
-          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <HeaderAccount active={active === "cuenta"} /> : <GuestProfileLink active={active === "cuenta"} />}
-        </div>
-      </div>
-    </nav>
-  );
-}
-
-function GuestProfileLink({ active }: { active: boolean }) {
-  return (
-    <Link
-      href="/login"
-      aria-label="Iniciar sesión o registrarte"
-      title="Iniciar sesión o registrarte"
-      data-tooltip="Iniciar sesión o registrarte"
-      className={`profile-trigger inline-flex size-11 items-center justify-center rounded-full border-2 bg-white transition-colors hover:border-[#e30613] hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#737373] dark:bg-[#111111] dark:hover:border-[#ff3b30] dark:hover:text-[#ff3b30] ${active ? "border-[#e30613] text-[#e30613] dark:border-[#ff3b30] dark:text-[#ff3b30]" : "border-black"}`}
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="size-5">
-        <circle cx="12" cy="8" r="3.25" />
-        <path d="M5.5 19c.7-3.1 3-4.75 6.5-4.75s5.8 1.65 6.5 4.75" />
-      </svg>
-    </Link>
+    </header>
   );
 }
