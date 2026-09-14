@@ -226,9 +226,6 @@ export default function HomeClient({
   const canSubmit = mode === "scan"
     ? cvText.trim().length > 0 && !loading
     : cvText.trim().length > 0 && jobText.trim().length > 0 && !loading;
-  const cvEmpty = cvText.trim().length === 0;
-  const jobEmpty = jobText.trim().length === 0;
-  const needsInput = mode === "scan" ? cvEmpty : cvEmpty || jobEmpty;
   const pdfLocked = result ? !result.pdf_allowed : false;
   const coverLetterUnlocked = result ? result.cover_letter_available : false;
   const showPricing = usage?.purchasable && !usage.subscribed;
@@ -291,52 +288,67 @@ export default function HomeClient({
   }
 
   return (
-    <main aria-busy={loading} className="mx-auto w-full max-w-6xl px-6 pb-24">
+    <main aria-busy={loading} className="stitch-shell min-h-screen w-full pb-24">
       <SiteHeader />
 
-      <header className="grid grid-cols-12 gap-6 py-16 md:py-24">
-        <p className="col-span-12 text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-          Cada oferta, un CV distinto
-        </p>
-        <h1 className="col-span-12 md:col-span-8 text-4xl md:text-7xl font-bold leading-[0.95] tracking-tighter text-balance">
-          Un currículum hecho para cada postulación, en 30 segundos.
-        </h1>
-        <p className="col-span-12 md:col-span-3 md:col-start-10 self-end text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
-          Pega tu CV y la oferta: reescribimos tu currículum con las palabras
-          clave de esa vacante concreta, te explicamos cada cambio y te damos
-          tu score de afinidad. Gratis y sin cuenta.
-        </p>
-      </header>
-
-       <div id="optimizador" className="scroll-mt-24 grid grid-cols-12 gap-6 border-t-2 border-black pt-12 dark:border-[#333]">
-        <div className="col-span-12 flex flex-wrap gap-6">
-          <button
-            type="button"
-            onClick={() => switchMode("optimize")}
-            aria-pressed={mode === "optimize"}
-            className="min-h-11 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:text-[#e30613] focus-visible:underline [aria-pressed='true']:text-[#e30613] [aria-pressed='true']:underline [aria-pressed='true']:decoration-2"
-          >
-             Optimizar mi CV
-          </button>
-          <button
-            type="button"
-            onClick={() => switchMode("scan")}
-            aria-pressed={mode === "scan"}
-            className="min-h-11 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:text-[#e30613] focus-visible:underline [aria-pressed='true']:text-[#e30613] [aria-pressed='true']:underline [aria-pressed='true']:decoration-2"
-          >
-            Solo mi CV
-          </button>
+      <div className="stitch-surface stitch-mono flex flex-wrap items-center justify-between gap-3 border-b px-4 py-1.5 text-[11px] text-[#8d909d] sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2.5">
+          <span className="font-bold text-[#ff3b30]">● Engine V2.4 Dark</span>
+          <span className="hidden text-[#626470] sm:inline">|</span>
+          <span className="hidden sm:inline">Swiss-ATS-Strict Specification</span>
         </div>
-       <CvInput value={cvText} onChange={handleCvChange} wide={mode === "scan"} />
-        {mode === "optimize" && <JobInput value={jobText} onChange={setJobText} />}
+        <div className="flex items-center gap-4">
+          <span className="font-medium text-emerald-400">Shield check Zero-hallucination lock</span>
+          <span className="hidden text-[#626470] md:inline">Latency: ~380ms</span>
+        </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-6 border-t border-black pt-8 dark:border-[#333]">
-        <div className="flex flex-col items-start gap-2">
+      <header className="mx-auto max-w-6xl px-4 pb-8 pt-10 text-center sm:px-6 lg:px-8">
+        <p className="stitch-mono mx-auto mb-6 inline-flex rounded-full border border-[#23252c] bg-[#101114] px-3 py-1 text-[10px] font-medium uppercase tracking-widest text-[#8d909d]">
+          <span className="mr-2 size-2 rounded-full bg-[#ff3b30]" /> Motor de adaptación semántica ATS
+        </p>
+        <h1 className="mx-auto mb-5 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-6xl">
+          Un currículum hecho para cada postulación, <span className="text-[#ff3b30] underline decoration-[#23252c] underline-offset-8">en 30 segundos.</span>
+        </h1>
+        <p className="stitch-muted mx-auto mb-8 max-w-2xl text-base leading-relaxed sm:text-lg">
+          Pega tu CV y la oferta: reescribimos tu currículum con las palabras
+          clave de esa vacante concreta, te explicamos cada cambio y te damos
+          tu score de afinidad. <strong className="font-medium text-white">Gratis y sin inventar experiencia falsa.</strong>
+        </p>
+        <div className="stitch-surface inline-flex rounded-lg border p-1">
+          <button type="button" onClick={() => switchMode("optimize")} aria-pressed={mode === "optimize"} className="stitch-mono rounded px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors aria-pressed:bg-white aria-pressed:text-[#090a0c] aria-pressed:shadow-sm">
+            Optimizar mi CV (CV + oferta)
+          </button>
+          <button type="button" onClick={() => switchMode("scan")} aria-pressed={mode === "scan"} className="stitch-mono rounded px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#8d909d] transition-colors aria-pressed:bg-white aria-pressed:text-[#090a0c] aria-pressed:shadow-sm">
+            Auditoría solo CV
+          </button>
+        </div>
+      </header>
+
+       <div id="optimizador" className="stitch-surface mx-auto max-w-6xl scroll-mt-24 overflow-hidden rounded-xl border shadow-2xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#23252c]">
+        <CvInput value={cvText} onChange={handleCvChange} wide={mode === "scan"} />
+        {mode === "optimize" && <JobInput value={jobText} onChange={setJobText} />}
+        </div>
+       </div>
+
+       <div className="stitch-surface mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-[#23252c] p-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3 text-left">
+          <span className="size-3 shrink-0 rounded-full bg-[#ff3b30]" />
+          <div>
+            <p className="stitch-mono text-xs font-bold uppercase tracking-wider text-white">Garantía de cero alucinaciones</p>
+            <p className="text-[12px] text-[#8d909d]">Adaptamos tu vocabulario exacto. Si no dominas una tecnología, la señalamos como brecha sin mentir.</p>
+          </div>
+        </div>
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center w-full sm:w-auto">
+          <div className="hidden text-center sm:block sm:text-right">
+            <span className="stitch-mono block text-[11px] uppercase text-[#626470]">5 de 5 créditos gratuitos</span>
+            <span className="stitch-mono text-xs font-bold text-white">Sin registro obligatorio</span>
+          </div>
           <button
             onClick={() => (mode === "scan" ? handleScan() : handleOptimize())}
             disabled={!canSubmit}
-            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors enabled:hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-30 enabled:active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
+            className="stitch-mono w-full rounded-lg bg-[#ff3b30] px-6 py-3.5 text-xs font-extrabold uppercase tracking-widest text-white shadow-lg shadow-[#ff3b30]/20 transition-all hover:scale-[1.02] hover:bg-[#e02e24] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-30 sm:w-auto sm:items-center sm:justify-center sm:flex sm:gap-2"
           >
             {loading ? (
                 <span role="status" aria-live="polite" className="inline-flex items-center gap-2">
@@ -358,69 +370,53 @@ export default function HomeClient({
             ) : (
               "Optimizar mi CV →"
             )}
-          </button>
-          {needsInput && (
-            <p className="max-w-xs text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-              {mode === "scan"
-                ? "Pega tu CV para activar el análisis de compatibilidad ATS."
-                : "Pega tu CV y la vacante para activar la optimización."}
-            </p>
-          )}
-          <button
-            type="button"
-            onClick={useExample}
-            className="min-h-11 text-left text-[11px] font-semibold uppercase tracking-widest text-[#e30613] hover:underline focus-visible:underline"
-          >
-            ¿Sin CV a mano? Pruébalo con un ejemplo →
-          </button>
+           </button>
         </div>
+        </div>
+
+       <div className="mx-auto mt-4 max-w-6xl text-center">
+         <button
+           type="button"
+           onClick={useExample}
+           className="stitch-mono text-xs text-[#8d909d] underline underline-offset-4 transition-colors hover:text-[#ff3b30]"
+         >
+           ¿Sin CV a mano? Pruébalo con un ejemplo →
+         </button>
+       </div>
+
+       {(usage || flash || error) && (
+       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 sm:px-6 lg:px-8 pt-4">
+        {usage?.pdf_unlocked && (
+          <span className="rounded bg-[#ff3b30] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
+            {usage.subscribed
+              ? "PRO · suscripción activa"
+              : usage.cover_letter_unlocked
+                ? "Premium activo · PDF + carta"
+                : "Plan activo · PDF desbloqueado"}
+          </span>
+        )}
         {usage && (
-          <div className="flex flex-wrap items-center gap-3">
-            {usage.pdf_unlocked && (
-              <span className="bg-[#e30613] px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
-                {usage.subscribed
-                  ? "PRO · suscripción activa"
-                  : usage.cover_letter_unlocked
-                    ? "Premium activo · PDF + carta"
-                    : "Plan activo · PDF desbloqueado"}
-              </span>
-            )}
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400">
-              {remainingText()}
-            </span>
-          </div>
+          <span className="stitch-mono text-[11px] uppercase text-[#8d909d]">
+            {remainingText()}
+          </span>
         )}
         {flash && (
-          <div className="flex flex-wrap items-center gap-3">
-            <span role="status" aria-live="polite" className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-              {flash}
-            </span>
-            {flash === "Pago cancelado." && (
-              <a
-                href="/planes"
-                className="inline-block bg-black px-5 py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
-              >
-                Reintentar compra →
-              </a>
-            )}
-          </div>
+          <span role="status" aria-live="polite" className="stitch-mono text-[11px] font-semibold uppercase text-[#ff3b30]">
+            {flash}
+          </span>
         )}
         {error && (
-          <div className="flex flex-col items-start gap-2">
-            <p role="alert" className="text-sm font-medium text-[#e30613]">
-              {error}
-            </p>
-            {showUpgrade && (
-              <a
-                href="/planes"
-                className="mt-2 inline-block bg-black px-5 py-3 text-xs font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
-              >
-                Ver planes →
-              </a>
-            )}
-          </div>
+          <p role="alert" className="text-sm font-medium text-[#ff3b30]">
+            {error}
+          </p>
         )}
-      </div>
+        {showUpgrade && (
+          <a href="/planes" className="stitch-mono rounded-lg bg-[#ff3b30] px-5 py-3 text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-[#e02e24]">
+            Ver planes →
+          </a>
+        )}
+       </div>
+       )}
 
       {mode === "scan" && scanResult && (
         <div ref={resultRef} tabIndex={-1} className="mt-24 scroll-mt-24 space-y-20">
@@ -610,12 +606,17 @@ export default function HomeClient({
         </div>
       </section>
 
-      <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between dark:border-[#333]">
-        <span>CVibe</span>
-        <Link href="/guia" className="inline-flex min-h-11 items-center hover:text-[#e30613] focus-visible:underline">
-          Guías ATS
-        </Link>
-        <span className="text-neutral-500 dark:text-neutral-400">Hecho con IA · Sin datos personales almacenados</span>
+      <footer className="stitch-surface mt-24 flex flex-col gap-4 border-t border-[#23252c] px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-12">
+        <div className="flex items-center gap-3">
+          <span className="size-2 bg-[#ff3b30]" />
+          <span className="font-bold tracking-tight text-white">CVibe Systems</span>
+          <span>© 2025 Swiss Grid Spec</span>
+        </div>
+        <div className="flex items-center gap-6 text-[11px] uppercase">
+          <Link href="/guia" className="transition-colors hover:text-white">Guía ATS</Link>
+          <span className="transition-colors hover:text-white">Privacidad Cifrada</span>
+          <Link href="/planes" className="transition-colors hover:text-white">Precios</Link>
+        </div>
       </footer>
     </main>
   );

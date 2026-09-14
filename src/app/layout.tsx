@@ -66,7 +66,7 @@ export default function RootLayout({
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("atscv_theme");if(t==="dark"||(t!="light"&&matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})();`,
+           __html: `(function(){try{var t=localStorage.getItem("atscv_theme");if(t!=="light"){document.documentElement.classList.add("dark")}}catch(e){}})();`,
           }}
         />
       </head>

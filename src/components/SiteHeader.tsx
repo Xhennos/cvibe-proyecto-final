@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import HeaderAccount from "@/components/HeaderAccount";
 
 type ActivePage = "vacantes" | "postulaciones" | "planes" | "guia" | "cuenta";
@@ -8,12 +7,11 @@ export default function SiteHeader({ active }: { active?: ActivePage }) {
   const linkClass = (page: ActivePage) => `relative -mx-2 inline-flex min-h-11 items-center px-2 transition-colors hover:text-[var(--accent)] focus-visible:underline focus-visible:decoration-2 ${active === page ? "text-[var(--accent)] after:absolute after:bottom-1 after:left-2 after:right-2 after:h-0.5 after:bg-[var(--accent)]" : ""}`;
 
   return (
-    <nav className="site-header relative isolate z-40 flex flex-col items-stretch gap-2 overflow-hidden border-b border-black bg-[var(--background)] py-3 text-[11px] font-semibold uppercase tracking-widest dark:border-[#333] md:sticky md:top-0 md:flex-row md:items-center md:justify-between md:gap-x-6">
-      <span aria-hidden="true" className="brand-halo absolute left-[42%] top-[-5rem] -z-10 size-36 rounded-full bg-[#e30613]/10 blur-3xl dark:bg-[#ff3b30]/15" />
+    <nav className="site-header relative z-40 flex flex-col items-stretch gap-2 border-b border-[#23252c] bg-[#090a0c]/95 py-3 text-[11px] font-semibold uppercase tracking-widest backdrop-blur-md md:sticky md:top-0 md:flex-row md:items-center md:justify-between md:gap-x-6 md:px-6 lg:px-12">
       <div className="flex w-full items-center justify-between">
-        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center gap-2 px-2 focus-visible:underline focus-visible:decoration-2">
-          <Image src="/brand/cvibe-symbol.svg" alt="" width={24} height={24} className="size-6" priority />
-          <span className="text-[var(--accent)]">CVibe</span>
+        <Link href="/" className="-mx-2 inline-flex min-h-11 items-center gap-2 px-2 text-xl font-extrabold tracking-tight text-white focus-visible:underline focus-visible:decoration-2">
+          <span aria-hidden="true" className="size-3 bg-[#ff3b30]" />
+          <span>CVibe</span>
         </Link>
         <div className="md:hidden">
           {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <HeaderAccount active={active === "cuenta"} /> : <GuestProfileLink active={active === "cuenta"} />}
