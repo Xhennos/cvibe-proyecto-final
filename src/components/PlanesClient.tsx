@@ -51,14 +51,7 @@ const PAYMENT_FAQ: [string, string][] = [
 ];
 
 export default function PlanesClient() {
-  const [usage, setUsage] = useState<{
-    remaining: number;
-    paidCredits: number;
-    subscribed: boolean;
-    pdf_unlocked: boolean;
-    cover_letter_unlocked: boolean;
-    purchasable: boolean;
-  } | null>(null);
+  const [usage, setUsage] = useState<UsageData | null>(null);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -108,19 +101,27 @@ export default function PlanesClient() {
     <main className="mx-auto w-full max-w-6xl px-6 pb-24">
       <SiteHeader active="planes" />
 
-      <header className="grid grid-cols-12 gap-6 py-16">
-        <div className="col-span-12 md:col-span-8">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-            Planes
-          </p>
-          <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl text-balance">
-            Planes y beneficios
-          </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
-            Empezaste con {FREE_LIMIT} optimizaciones gratis, sin cuenta ni tarjeta.
-            Cuando las agotes, un pago único te desbloquea todo el flujo. Elige el
-            plan que se ajuste a tu búsqueda.
-          </p>
+      <header className="border-b-2 border-black pb-12">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
+              Planes
+            </p>
+            <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl text-balance">
+              Planes y beneficios
+            </h1>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
+              Empezaste con {FREE_LIMIT} optimizaciones gratis, sin cuenta ni tarjeta.
+              Cuando las agotes, un pago único te desbloquea todo el flujo. Elige el
+              plan que se ajuste a tu búsqueda.
+            </p>
+          </div>
+          <Link
+            href="/"
+            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
+          >
+            Volver al optimizador →
+          </Link>
         </div>
       </header>
 
@@ -128,9 +129,9 @@ export default function PlanesClient() {
         <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
           Qué obtienes
         </p>
-        <div className="mt-8 grid grid-cols-12 gap-x-6 gap-y-8">
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           {BENEFITS.map(([title, text]) => (
-            <div key={title} className="col-span-12 md:col-span-6 lg:col-span-4">
+            <div key={title} className="border border-black bg-white p-6 rounded-none shadow-none">
               <h2 className="text-base font-bold tracking-tight">{title}</h2>
               <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">{text}</p>
             </div>
@@ -156,7 +157,7 @@ export default function PlanesClient() {
             Los pagos no están disponibles en este momento. Vuelve más tarde.
           </p>
         ) : subscribed ? (
-          <div className="mt-8 flex flex-col items-start gap-4 border-2 border-black bg-black px-6 py-10 dark:border-[#333] dark:bg-[#f5f5f5]">
+          <div className="mt-8 border-t-2 border-black bg-black px-8 py-6 rounded-none shadow-none">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#f87171] dark:text-[#b0000a]">
               Suscripción activa
             </p>
@@ -175,36 +176,69 @@ export default function PlanesClient() {
             <div
               role="group"
               aria-label="Planes de optimización"
-              className="mt-8 grid gap-5 grid-cols-1 lg:grid-cols-3"
+              className="mt-8 grid gap-6"
             >
-              <article className="flex flex-col lg:min-h-[36rem] rounded-xl border border-[var(--pricing-border)] bg-[var(--pricing-bg)] p-8 shadow-sm motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-xl">
-                <h3 className="text-lg font-bold text-[var(--pricing-text)] md:text-xl">
+              <article className="border border-black bg-white p-6 rounded-none shadow-none">
+                <h3 className="text-lg font-bold text-black md:text-xl">
                   Básico
                 </h3>
-                <p className="mt-2 min-h-11 text-sm text-[var(--pricing-muted)]">
+                <p className="mt-2 text-sm text-neutral-600">
                   Optimizaciones + PDF, sin compromisos
                 </p>
-                <p className="mt-9 text-[1.75rem] font-bold leading-none tracking-tight tabular-nums text-[var(--pricing-text)] md:text-[2.25rem]">
+                <p className="mt-4 text-3xl font-bold leading-none tracking-tight tabular-nums text-black md:text-[2.25rem]">
                   {formatPrice(BASIC_PRICE_CENTS)}
-                  <span className="mt-1 block text-sm font-medium text-[var(--pricing-muted)]">
+                  <span className="mt-1 block text-sm text-neutral-500">
                     pago único
                   </span>
                 </p>
-                <ul className="mt-9 flex flex-col gap-3 text-sm text-[var(--pricing-text)]">
+                <ul className="mt-6 flex flex-col gap-3 text-sm text-black">
                   <li className="flex items-center gap-2.5">
-                    <CheckIcon className="size-4 shrink-0 text-[var(--pricing-accent)]" />
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="M16.7 5.3 8.5 13.5l-5-5" />
+                    </svg>
                     {CREDITS_PER_PURCHASE} optimizaciones
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <CheckIcon className="size-4 shrink-0 text-[var(--pricing-accent)]" />
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="M16.7 5.3 8.5 13.5l-5-5" />
+                    </svg>
                     PDF desbloqueado permanente
                   </li>
-                  <li className="flex items-center gap-2.5 text-[var(--pricing-muted)]">
-                    <MinusIcon className="size-4 shrink-0" />
+                  <li className="flex items-center gap-2.5 text-neutral-500">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="M4 10h12" />
+                    </svg>
                     Carta de presentación
                   </li>
                 </ul>
-                <p className="mt-10 text-xs text-[var(--pricing-muted)]">
+                <p className="mt-4 text-xs text-neutral-500">
                   Ideal para probar sin pagar mensualidad.
                 </p>
                 <button
@@ -218,37 +252,70 @@ export default function PlanesClient() {
                 </button>
               </article>
 
-              <article className="relative flex flex-col lg:min-h-[36rem] rounded-xl border-2 border-[var(--pricing-accent)] bg-[var(--pricing-bg)] p-8 shadow-lg motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-2xl">
-                <span className="absolute -top-3 right-5 rounded-[10px] bg-[var(--pricing-accent)] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-md dark:text-[#0a0a0a]">
-                  Recomendado
-                </span>
-                <h3 className="text-lg font-bold text-[var(--pricing-text)] md:text-xl">
+              <article
+                className="relative border border-brand-accent bg-brand-surface p-8 rounded-none shadow-none"
+              >
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-brand-accent">RECOMENDADO</span>
+                <h3 className="text-lg font-bold text-black md:text-xl">
                   Premium
                 </h3>
-                <p className="mt-2 min-h-11 text-sm text-[var(--pricing-muted)]">
+                <p className="mt-2 text-sm text-neutral-600">
                   Carta de presentación lista para cada vacante
                 </p>
-                <p className="mt-9 text-[1.75rem] font-bold leading-none tracking-tight tabular-nums text-[var(--pricing-text)] md:text-[2.25rem]">
+                <p className="mt-4 text-3xl font-bold leading-none tracking-tight tabular-nums text-black md:text-[2.25rem]">
                   {formatPrice(PREMIUM_PRICE_CENTS)}
-                  <span className="mt-1 block text-sm font-medium text-[var(--pricing-muted)]">
+                  <span className="mt-1 block text-sm text-neutral-500">
                     pago único
                   </span>
                 </p>
-                <ul className="mt-9 flex flex-col gap-3 text-sm text-[var(--pricing-text)]">
+                <ul className="mt-6 flex flex-col gap-3 text-sm text-black">
                   <li className="flex items-center gap-2.5">
-                    <CheckIcon className="size-4 shrink-0 text-[var(--pricing-accent)]" />
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="M16.7 5.3 8.5 13.5l-5-5" />
+                    </svg>
                     {CREDITS_PER_PURCHASE} optimizaciones
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <CheckIcon className="size-4 shrink-0 text-[var(--pricing-accent)]" />
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="M16.7 5.3 8.5 13.5l-5-5" />
+                    </svg>
                     PDF desbloqueado permanente
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckIcon className="size-4 shrink-0 text-[var(--pricing-accent)]" />
+                  <li className="flex items-center gap-2.5 text-neutral-500">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="M4 10h12" />
+                    </svg>
                     Carta de presentación
                   </li>
                 </ul>
-                <p className="mt-10 text-xs text-[var(--pricing-muted)]">
+                <p className="mt-4 text-xs text-neutral-500">
                   Carta de presentación IA para cada vacante, lista para postular.
                 </p>
                 <button
@@ -256,40 +323,73 @@ export default function PlanesClient() {
                   disabled={checkoutLoading}
                   aria-busy={checkoutLoading}
                   aria-label="Comprar plan Premium"
-                  className="btn btn--primary mt-auto shadow-md"
+                  className="btn btn--primary mt-auto"
                 >
                   {checkoutLoading ? "Comprar ahora · Redirigiendo…" : "Comprar ahora"}
                 </button>
               </article>
 
-              <article className="flex flex-col lg:min-h-[36rem] rounded-xl border border-[var(--pricing-border)] bg-[var(--pricing-bg)] p-8 shadow-sm motion-safe:transition-all motion-safe:duration-150 motion-safe:ease-out motion-safe:hover:-translate-y-2 motion-safe:hover:shadow-xl">
-                <h3 className="text-lg font-bold text-[var(--pricing-text)] md:text-xl">
+              <article className="border border-black bg-white p-6 rounded-none shadow-none">
+                <h3 className="text-lg font-bold text-black md:text-xl">
                   Suscripción
                 </h3>
-                <p className="mt-2 min-h-11 text-sm text-[var(--pricing-muted)]">
+                <p className="mt-2 text-sm text-neutral-600">
                   Para uso continuo, sin techo
                 </p>
-                <p className="mt-9 text-[1.75rem] font-bold leading-none tracking-tight tabular-nums text-[var(--pricing-text)] md:text-[2.25rem]">
+                <p className="mt-4 text-3xl font-bold leading-none tracking-tight tabular-nums text-black md:text-[2.25rem]">
                   {formatPrice(SUBSCRIPTION_PRICE_CENTS)}
-                  <span className="mt-1 block text-sm font-medium text-[var(--pricing-muted)]">
+                  <span className="mt-1 block text-sm text-neutral-500">
                     cada mes
                   </span>
                 </p>
-                <ul className="mt-9 flex flex-col gap-3 text-sm text-[var(--pricing-text)]">
+                <ul className="mt-6 flex flex-col gap-3 text-sm text-black">
                   <li className="flex items-center gap-2.5">
-                    <CheckIcon className="size-4 shrink-0 text-[var(--pricing-accent)]" />
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="M16.7 5.3 8.5 13.5l-5-5" />
+                    </svg>
                     Optimizaciones ilimitadas
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <CheckIcon className="size-4 shrink-0 text-[var(--pricing-accent)]" />
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="M16.7 5.3 8.5 13.5l-5-5" />
+                    </svg>
                     PDF desbloqueado permanente
                   </li>
-                  <li className="flex items-center gap-2.5">
-                    <CheckIcon className="size-4 shrink-0 text-[var(--pricing-accent)]" />
+                  <li className="flex items-center gap-2.5 text-neutral-500">
+                    <svg
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="size-4 shrink-0"
+                    >
+                      <path d="M4 10h12" />
+                    </svg>
                     Carta de presentación
                   </li>
                 </ul>
-                <p className="mt-10 text-xs text-[var(--pricing-muted)]">
+                <p className="mt-4 text-xs text-neutral-500">
                   Pago mensual · cancela cuando quieras.
                 </p>
                 <button
@@ -300,12 +400,12 @@ export default function PlanesClient() {
                   className="btn btn--outline mt-auto"
                 >
                   {checkoutLoading
-                     ? "Suscribirme · Redirigiendo…"
+                    ? "Suscribirme · Redirigiendo…"
                     : "Suscribirme"}
                 </button>
               </article>
             </div>
-            <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-semibold uppercase tracking-widest text-[var(--pricing-muted)]">
+            <p className="mt-6 text-[11px] font-semibold uppercase tracking-widest text-neutral-500">
               <span>Pago seguro con Stripe</span>
               <span aria-hidden="true">·</span>
               <span>Reembolso dentro de 30 días si no te sirve</span>
@@ -404,6 +504,7 @@ function MinusIcon({ className }: { className?: string }) {
       stroke="currentColor"
       strokeWidth="2.5"
       strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       className={className}
     >
