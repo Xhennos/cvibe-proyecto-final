@@ -300,7 +300,7 @@ export default function HomeClient({
           <span className="hidden uppercase sm:inline">SWISS-ATS-STRICT SPECIFICATION</span>
         </div>
         <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1 font-medium text-emerald-400">
+          <span className="flex items-center gap-1 font-medium text-white">
             <span className="material-symbols-outlined text-[14px]">shield_check</span> ZERO-HALLUCINATION LOCK
           </span>
           <span className="hidden text-brand-textSubtle md:inline">LATENCY: ~380ms</span>
@@ -309,8 +309,8 @@ export default function HomeClient({
 
       {/* Hero Section */}
       <section className="w-full px-4 pb-8 pt-10 text-center sm:px-6 lg:px-8">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-surface px-3 py-1">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-brand-accent" />
+        <div className="mb-6 inline-flex items-center gap-2 rounded-none border border-brand-border bg-brand-surface px-3 py-1">
+          <span className="h-2 w-2 animate-pulse rounded-none bg-brand-accent" />
           <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-brand-textMuted">[ MOTOR DE ADAPTACIÓN SEMÁNTICA ATS ]</span>
         </div>
         <h1 className="mx-auto mb-5 max-w-4xl text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -321,11 +321,11 @@ export default function HomeClient({
         </p>
 
         {/* Mode Tabs */}
-        <div className="mb-8 inline-flex rounded-lg border border-brand-border bg-brand-surface p-1">
-          <button type="button" onClick={() => switchMode("optimize")} className={`rounded px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${mode === "optimize" ? "bg-white text-brand-black shadow-sm" : "text-brand-textMuted hover:text-white"}`}>
+        <div className="mb-8 inline-flex rounded-none border border-brand-border bg-brand-surface p-1">
+          <button type="button" onClick={() => switchMode("optimize")} className={`rounded-none px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${mode === "optimize" ? "bg-white text-brand-black shadow-none" : "text-brand-textMuted hover:text-white"}`}>
             Optimizar mi CV (CV + Oferta)
           </button>
-          <button type="button" onClick={() => switchMode("scan")} className={`rounded px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${mode === "scan" ? "bg-white text-brand-black shadow-sm" : "text-brand-textMuted hover:text-white"}`}>
+          <button type="button" onClick={() => switchMode("scan")} className={`rounded-none px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${mode === "scan" ? "bg-white text-brand-black shadow-none" : "text-brand-textMuted hover:text-white"}`}>
             Auditoría Solo CV
           </button>
         </div>
@@ -333,7 +333,7 @@ export default function HomeClient({
 
       {/* Input Console */}
       <section className="w-full px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-surface shadow-2xl">
+        <div className="overflow-hidden rounded-none border border-brand-border bg-brand-surface shadow-none">
           <div className="grid grid-cols-1 divide-y lg:grid-cols-2 lg:divide-y-0 lg:divide-x divide-brand-border">
             <CvInput value={cvText} onChange={handleCvChange} onSample={useExample} />
             {mode === "optimize" && <JobInput value={jobText} onChange={setJobText} />}
@@ -342,7 +342,7 @@ export default function HomeClient({
           {/* CTA Bar */}
           <div className="flex flex-col items-center justify-between gap-4 border-t border-brand-border bg-brand-surface p-4 sm:px-6 lg:px-8 md:flex-row">
             <div className="flex items-start gap-3 text-left">
-              <span className="h-3 w-3 shrink-0 rounded-full bg-brand-accent" />
+              <span className="h-3 w-3 shrink-0 rounded-none bg-brand-accent" />
               <div>
                 <p className="font-mono text-xs font-bold uppercase tracking-wider text-white">GARANTÍA DE CERO ALUCINACIONES</p>
                 <p className="text-[12px] text-brand-textMuted">Adaptamos tu vocabulario exacto. Si no dominas una tecnología, la señalamos como brecha sin mentir.</p>
@@ -357,11 +357,11 @@ export default function HomeClient({
                 type="button"
                 onClick={() => (mode === "scan" ? handleScan() : handleOptimize())}
                 disabled={!canSubmit}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-accent px-6 py-3.5 font-mono text-xs font-extrabold uppercase tracking-widest text-white shadow-lg shadow-brand-accent/20 transition-all hover:bg-brand-accentHover hover:scale-[1.02] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-30 sm:w-auto"
+                className="flex w-full items-center justify-center gap-2 rounded-none bg-brand-accent px-6 py-3.5 font-mono text-xs font-extrabold uppercase tracking-widest text-white shadow-none transition-colors hover:bg-brand-accentHover disabled:cursor-not-allowed disabled:opacity-30 sm:w-auto"
               >
                 {loading ? (
                   <span role="status" aria-live="polite" className="inline-flex items-center gap-2">
-                    <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                    <span className="h-3.5 w-3.5 animate-spin rounded-none border-2 border-white border-t-transparent" />
                     <span>{mode === "scan" ? "ANALIZANDO" : "OPTIMIZANDO CV"} · Procesando…</span>
                   </span>
                 ) : (
@@ -377,7 +377,7 @@ export default function HomeClient({
 
         {/* Sample trigger */}
         <div className="mt-4 text-center">
-          <button type="button" onClick={useExample} className="font-mono text-xs text-brand-textMuted underline decoration-4 underline-offset-4 transition-colors hover:text-brand-accent">
+          <button type="button" onClick={useExample} className="font-mono text-xs text-brand-textMuted underline decoration-2 underline-offset-4 transition-colors hover:text-brand-accent">
             ¿Sin CV a mano? Haz una prueba instantánea con un perfil Senior →
           </button>
         </div>
@@ -387,7 +387,7 @@ export default function HomeClient({
           <div className="mt-6 flex flex-col items-start gap-2">
             {error && <p role="alert" className="text-sm font-medium text-brand-accent">{error}</p>}
             {showUpgrade && (
-              <Link href="/planes" className="mt-2 inline-block rounded bg-brand-accent px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-accentHover">
+              <Link href="/planes" className="mt-2 inline-block rounded-none bg-brand-accent px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-accentHover">
                 Ver planes →
               </Link>
             )}
@@ -411,7 +411,7 @@ export default function HomeClient({
         <div ref={resultRef} tabIndex={-1} className="scroll-mt-24 space-y-20 px-4 pb-20 sm:px-6 lg:px-8">
           <span className="sr-only" role="status" aria-live="polite">Tu CV optimizado está listo</span>
           <AtsScore score={result.ats_affinity_score} />
-          <div className="rounded-xl border border-brand-border bg-brand-surface px-6 py-6">
+          <div className="rounded-none border border-brand-border bg-brand-surface px-6 py-6">
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-accent">Perfil analizado</p>
@@ -451,9 +451,9 @@ export default function HomeClient({
               ["02", "link", "Pega la Oferta Objetivo", "Ingresa el link de LinkedIn/Greenhouse o el texto de la vacante. El motor extrae los filtros obligatorios del reclutador."],
               ["03", "bolt", "Optimiza y Postula", "Recibe en segundos tu score ATS, justificación de cambios y un PDF pulido listo para enviar sin inventar nada."],
             ].map(([num, icon, title, text]) => (
-              <div key={num} className="relative rounded-xl border border-brand-border bg-brand-card p-6">
+              <div key={num} className="relative rounded-none border border-brand-border bg-brand-card p-6">
                 <span className="absolute right-5 top-4 text-4xl font-black font-mono text-brand-border">{num}</span>
-                <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-brand-border bg-brand-surface ${icon === "bolt" ? "text-brand-accent" : "text-white"}`}>
+                <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-none border border-brand-border bg-brand-surface ${icon === "bolt" ? "text-brand-accent" : "text-white"}`}>
                   <span className="material-symbols-outlined text-[20px]">{icon}</span>
                 </div>
                 <h3 className="mb-2 font-mono text-base font-bold uppercase text-white">{title}</h3>
@@ -474,7 +474,7 @@ export default function HomeClient({
               <p className="text-sm leading-relaxed text-brand-textMuted">Sin suscripciones trampa. Paga sólo cuando estés aplicando activamente o desbloquea optimizaciones ilimitadas.</p>
             </div>
             <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-              <div className="flex flex-col justify-between rounded-xl border border-brand-border bg-brand-card p-6 sm:p-8">
+              <div className="flex flex-col justify-between rounded-none border border-brand-border bg-brand-card p-6 sm:p-8">
                 <div>
                   <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-brand-textSubtle">01 / INDIVIDUAL</span>
                   <h3 className="font-mono text-lg font-bold uppercase text-white">Pack Básico</h3>
@@ -484,12 +484,12 @@ export default function HomeClient({
                   </div>
                   <p className="mb-6 text-xs text-brand-textMuted">Ideal para adaptar tu CV a 1 o 2 vacantes inmediatas de alta prioridad.</p>
                 </div>
-                <Link href="/planes" className="mt-6 w-full rounded-lg border border-brand-border bg-brand-surface py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-cardLight">
+                <Link href="/planes" className="mt-6 w-full rounded-none border border-brand-border bg-brand-surface py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-cardLight">
                   Elegir Básico ($5)
                 </Link>
               </div>
-              <div className="relative flex flex-col justify-between rounded-xl border-2 border-brand-accent bg-brand-card p-6 shadow-xl shadow-brand-accent/10 sm:p-8">
-                <div className="absolute -top-3 right-6 rounded bg-brand-accent px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-white">RECOMENDADO</div>
+              <div className="relative flex flex-col justify-between rounded-none border-2 border-brand-accent bg-brand-card p-6 shadow-none sm:p-8">
+                <div className="absolute -top-3 right-6 rounded-none bg-brand-accent px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-white">RECOMENDADO</div>
                 <div>
                   <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-brand-accent">02 / ENTREVISTAS ACTIVAS</span>
                   <h3 className="font-mono text-lg font-bold uppercase text-white">Pack Premium</h3>
@@ -499,11 +499,11 @@ export default function HomeClient({
                   </div>
                   <p className="mb-6 text-xs text-brand-textMuted">El balance perfecto para postular a un lote de 5 a 10 empresas la misma semana.</p>
                 </div>
-                <Link href="/planes" className="mt-6 w-full rounded-lg bg-brand-accent py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white shadow-md transition-colors hover:bg-brand-accentHover">
+                <Link href="/planes" className="mt-6 w-full rounded-none bg-brand-accent py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white shadow-none transition-colors hover:bg-brand-accentHover">
                   Adquirir Premium ($7)
                 </Link>
               </div>
-              <div className="flex flex-col justify-between rounded-xl border border-brand-border bg-brand-card p-6 sm:p-8">
+              <div className="flex flex-col justify-between rounded-none border border-brand-border bg-brand-card p-6 sm:p-8">
                 <div>
                   <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-brand-textSubtle">03 / BÚSQUEDA MASIVA</span>
                   <h3 className="font-mono text-lg font-bold uppercase text-white">Suscripción Pro</h3>
@@ -513,7 +513,7 @@ export default function HomeClient({
                   </div>
                   <p className="mb-6 text-xs text-brand-textMuted">Para ingenieros aplicando intensivamente a vacantes remotas en el exterior.</p>
                 </div>
-                <Link href="/planes" className="mt-6 w-full rounded-lg border border-brand-border bg-brand-surface py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-cardLight">
+                <Link href="/planes" className="mt-6 w-full rounded-none border border-brand-border bg-brand-surface py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-cardLight">
                   Suscribirme por $9/mes
                 </Link>
               </div>
@@ -534,7 +534,7 @@ export default function HomeClient({
               ["¿De verdad ayuda el filtro de las empresas?", "Muchas empresas usan un filtro ATS que lee tu CV antes que una persona. Adaptarlo a las palabras clave de la oferta es lo que evita que ese filtro te descarte automáticamente."],
               ["¿Funciona para LinkedIn?", "Sí: puedes pegar la URL de una vacante de LinkedIn y la herramienta extrae la descripción automáticamente."],
             ] as const).map(([q, a]) => (
-              <details key={q} className="group rounded-xl border border-brand-border transition-colors">
+              <details key={q} className="group rounded-none border border-brand-border transition-colors">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-brand-card px-6 py-4 font-mono text-xs font-bold uppercase tracking-widest transition-colors hover:bg-brand-cardLight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
                   <span>{q}</span>
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-90">
