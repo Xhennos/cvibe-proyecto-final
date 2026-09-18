@@ -14,6 +14,7 @@ import CvInput from "@/components/CvInput";
 import JobInput from "@/components/JobInput";
 import ScanResult from "@/components/ScanResult";
 import SiteHeader from "@/components/SiteHeader";
+import Icon, { type IconName } from "@/components/Icon";
 import Link from "next/link";
 
 
@@ -301,7 +302,7 @@ export default function HomeClient({
         </div>
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1 font-medium text-white">
-            <span className="material-symbols-outlined text-[14px]">shield_check</span> ZERO-HALLUCINATION LOCK
+            <Icon name="shield" className="size-3.5" /> ZERO-HALLUCINATION LOCK
           </span>
           <span className="hidden text-brand-textSubtle md:inline">LATENCY: ~380ms</span>
         </div>
@@ -367,7 +368,7 @@ export default function HomeClient({
                 ) : (
                   <>
                     <span>{mode === "scan" ? "ANALIZAR MI CV" : "OPTIMIZAR MI CV AHORA"}</span>
-                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    <Icon name="arrowRight" className="size-[18px]" />
                   </>
                 )}
               </button>
@@ -446,15 +447,15 @@ export default function HomeClient({
             <p className="text-sm leading-relaxed text-brand-textMuted">Sin formularios interminables. Diseñado como una navaja suiza de alta precisión para acelerar tus postulaciones técnicas.</p>
           </div>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {[
-              ["01", "description", "Ingresa tu Experiencia", "Sube tu PDF o pega el texto de tu currículum base. El parser extrae tus métricas reales y tecnologías dominadas."],
+            {([
+              ["01", "file", "Ingresa tu Experiencia", "Sube tu PDF o pega el texto de tu currículum base. El parser extrae tus métricas reales y tecnologías dominadas."],
               ["02", "link", "Pega la Oferta Objetivo", "Ingresa el link de LinkedIn/Greenhouse o el texto de la vacante. El motor extrae los filtros obligatorios del reclutador."],
-              ["03", "bolt", "Optimiza y Postula", "Recibe en segundos tu score ATS, justificación de cambios y un PDF pulido listo para enviar sin inventar nada."],
-            ].map(([num, icon, title, text]) => (
+              ["03", "zap", "Optimiza y Postula", "Recibe en segundos tu score ATS, justificación de cambios y un PDF pulido listo para enviar sin inventar nada."],
+            ] as [string, IconName, string, string][]).map(([num, icon, title, text]) => (
               <div key={num} className="relative rounded-none border border-brand-border bg-brand-card p-6">
                 <span className="absolute right-5 top-4 text-4xl font-black font-mono text-brand-border">{num}</span>
-                <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-none border border-brand-border bg-brand-surface ${icon === "bolt" ? "text-brand-accent" : "text-white"}`}>
-                  <span className="material-symbols-outlined text-[20px]">{icon}</span>
+                <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-none border border-brand-border bg-brand-surface ${icon === "zap" ? "text-brand-accent" : "text-white"}`}>
+                  <Icon name={icon} className="size-5" />
                 </div>
                 <h3 className="mb-2 font-mono text-base font-bold uppercase text-white">{title}</h3>
                 <p className="text-xs leading-relaxed text-brand-textMuted">{text}</p>

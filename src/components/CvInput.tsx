@@ -43,7 +43,7 @@ export default function CvInput({ value, onChange, wide, onSample }: Props) {
     <div className={`flex flex-col bg-brand-card/70 ${wide ? "col-span-12" : "col-span-12 lg:col-span-1"}`}>
       <div className="flex items-center justify-between border-b border-brand-border bg-brand-surface px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2">
-          <span className="mr-1 flex h-[22px] w-[22px] items-center justify-center rounded bg-brand-accent font-mono text-[10px] font-bold text-white">01</span>
+          <span className="mr-1 flex h-[22px] w-[22px] items-center justify-center rounded-none bg-brand-accent font-mono text-[10px] font-bold text-white">01</span>
           <div>
             <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-white">Tu Currículum Actual</h2>
             <p className="text-[11px] text-brand-textSubtle">Pega texto o importa un PDF/Word</p>
@@ -52,7 +52,7 @@ export default function CvInput({ value, onChange, wide, onSample }: Props) {
         <div className="flex items-center gap-2">
           <CvUploadButton onText={onChange} onError={setError} compact />
           {onSample && (
-            <button type="button" onClick={onSample} className="rounded border border-brand-border bg-brand-border/60 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-textMuted transition-colors hover:bg-brand-border hover:text-white">
+            <button type="button" onClick={onSample} className="rounded-none border border-brand-border bg-brand-border/60 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase text-brand-textMuted transition-colors hover:bg-brand-border hover:text-white">
               Ejemplo
             </button>
           )}
@@ -66,14 +66,14 @@ export default function CvInput({ value, onChange, wide, onSample }: Props) {
             aria-label="Contenido de tu CV"
             placeholder="Pega aquí el contenido de tu currículum..."
             rows={14}
-            className="w-full resize-none rounded-lg border border-brand-border bg-brand-black/60 p-4 font-mono text-xs leading-relaxed text-white placeholder:text-brand-textSubtle transition-colors focus:border-brand-accent focus:ring-1 focus:ring-brand-accent focus:outline-none"
+            className="w-full resize-none rounded-none border border-brand-border bg-brand-black/60 p-4 font-mono text-xs leading-relaxed text-white placeholder:text-brand-textSubtle transition-colors focus:border-brand-accent focus:ring-1 focus:ring-brand-accent focus:outline-none"
           />
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-brand-border/70 pt-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-1 font-mono text-[10px] uppercase text-brand-textSubtle">Detectado:</span>
             {skills.length > 0 ? skills.map((s) => (
-              <span key={s} className="rounded border border-brand-border bg-brand-surface px-2 py-0.5 font-mono text-[10px] text-brand-textMuted">{s}</span>
+              <span key={s} className="rounded-none border border-brand-border bg-brand-surface px-2 py-0.5 font-mono text-[10px] text-brand-textMuted">{s}</span>
             )) : (
               <span className="font-mono text-[10px] text-brand-textSubtle">—</span>
             )}
