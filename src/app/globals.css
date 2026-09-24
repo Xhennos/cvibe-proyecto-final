@@ -17,17 +17,17 @@
 }
 
 :root.dark {
-  --background: #090A0C;
-  --foreground: #ffffff;
+  --background: #0A0A0A;
+  --foreground: #FFFFFF;
   --accent: #FF3B30;
-  --surface-alt: #101114;
-  --border-strong: #23252C;
-  --pricing-bg: #141519;
-  --pricing-text: #ffffff;
+  --surface-alt: #141414;
+  --border-strong: #262626;
+  --pricing-bg: #141414;
+  --pricing-text: #FFFFFF;
   --pricing-accent: #FF3B30;
-  --pricing-cta: #ffffff;
-  --pricing-muted: #8D909D;
-  --pricing-border: #23252C;
+  --pricing-cta: #FFFFFF;
+  --pricing-muted: #8E8E8E;
+  --pricing-border: #262626;
 }
 
 @theme inline {

@@ -527,7 +527,7 @@ export default function HomeClient({
       <section className="border-t border-brand-border px-6 py-20 lg:px-12">
         <div className="mx-auto max-w-6xl">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-accent">Preguntas frecuentes</p>
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 items-start gap-6 md:grid-cols-2">
             {([
               ["¿Por qué no vale un solo CV para todas las ofertas?", "Cada vacante pide un perfil distinto: las palabras clave, el orden de la experiencia y el énfasis cambian según el puesto. Enviar el mismo CV a todas partes hace que el tuyo no se parezca a lo que cada empresa busca."],
               ["¿Adaptar mi CV cambia mi experiencia real?", "No. La IA reformula tus logros existentes con el lenguaje y las palabras clave de cada vacante. Nunca inventa experiencia, tecnologías o puestos que no estén en tu CV."],
