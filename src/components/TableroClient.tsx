@@ -1,32 +1,36 @@
 "use client";
 
-import { useKanban } from "@/hooks/useKanban";
 import KanbanBoard from "@/components/KanbanBoard";
 import SiteHeader from "@/components/SiteHeader";
+import { useKanban } from "@/hooks/useKanban";
 
 export default function TableroClient() {
   const kanban = useKanban();
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 pb-24">
+    <main className="min-h-screen bg-canvas text-content">
       <SiteHeader active="postulaciones" />
-
-      <header className="grid grid-cols-12 gap-6 py-16">
-        <div className="col-span-12 md:col-span-8">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-            Tablero
+      <div className="border-y border-ui-border bg-surface px-4 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-content-muted sm:px-6 lg:px-10">
+        <span className="inline-flex items-center gap-2 text-content">
+          <span className="h-1.5 w-1.5 bg-accent" />
+          Tablero local activo
+        </span>
+        <span className="mx-3 text-content-subtle">/</span>
+        Los cambios se guardan en este navegador
+      </div>
+      <section className="border-b border-ui-border bg-surface px-4 py-7 sm:px-6 lg:px-10 lg:py-10">
+        <div className="flex max-w-4xl flex-col gap-3">
+          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+            Gestión privada de candidaturas
           </p>
-          <h1 className="mt-4 text-5xl font-bold leading-[0.95] tracking-tighter md:text-7xl text-balance">
-             Seguimiento de tus postulaciones
+          <h1 className="max-w-3xl text-3xl font-extrabold uppercase leading-[0.95] tracking-[-0.045em] sm:text-5xl lg:text-[40px]">
+            Seguimiento de tus postulaciones
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-             Arrastra las ofertas entre columnas para actualizar su etapa, o usa
-            las flechas. Todo se guarda en este navegador — sin cuentas, sin
-            servidores.
+          <p className="max-w-2xl border border-ui-border bg-surface-raised p-3 text-xs leading-relaxed text-content-muted sm:border-0 sm:bg-transparent sm:p-0 sm:text-sm">
+            Organiza tus ofertas en cinco etapas. El tablero se guarda solo en este navegador y no se sincroniza con otros dispositivos.
           </p>
         </div>
-      </header>
-
+      </section>
       <KanbanBoard
         items={kanban.items}
         hydrated={kanban.hydrated}

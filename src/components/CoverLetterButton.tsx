@@ -72,26 +72,26 @@ export default function CoverLetterButton({
         onClick={handleGenerate}
         disabled={loading}
         aria-busy={loading}
-        className="border border-black px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:opacity-30 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
+        className="border border-ui-border-strong px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-content hover:text-canvas disabled:opacity-30"
       >
         {loading ? <span role="status">Generando…</span> : "Generar carta de presentación →"}
       </button>
-      {error && <p role="alert" className="text-sm font-medium text-[#e30613]">{error}</p>}
+      {error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
       {letter && (
         <div className="space-y-3">
-          <div className="border border-black p-6 dark:border-[#333]">
-            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+          <div className="border border-ui-border-strong p-6">
+            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-content-muted">
               {letter}
             </pre>
           </div>
           <button
             onClick={handleCopy}
-            className="min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
+            className="min-h-11 border border-ui-border-strong px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-content hover:text-canvas"
           >
             Copiar texto
           </button>
           {copied && (
-            <span role="status" aria-live="polite" className="text-sm font-medium text-[#e30613]">
+            <span role="status" aria-live="polite" className="text-sm font-medium text-success">
               ¡Copiado!
             </span>
           )}

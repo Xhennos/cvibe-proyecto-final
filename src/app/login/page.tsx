@@ -9,7 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function LoginPage() {
-  if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || !process.env.CLERK_SECRET_KEY) {
+  const clerkKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+  const clerkEnabled = Boolean(clerkKey && process.env.CLERK_SECRET_KEY) && (process.env.NODE_ENV === "production" || !clerkKey?.startsWith("pk_live_"));
+
+  if (!clerkEnabled) {
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col px-6 py-8">
         <Link href="/" className="inline-flex min-h-11 items-center text-[11px] font-semibold uppercase tracking-widest hover:text-[#b0000a] focus-visible:outline-2 focus-visible:outline-[#e30613]">
@@ -17,8 +20,8 @@ export default function LoginPage() {
         </Link>
         <section className="my-auto border-t-2 border-black pt-8 dark:border-[#737373]">
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[#b0000a] dark:text-[#ff3b30]">Tu perfil</p>
-          <h1 className="mt-4 text-4xl font-bold leading-none tracking-tighter">Acceso en preparación.</h1>
-          <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">El acceso estará disponible cuando terminemos de configurar la cuenta.</p>
+          <h1 className="mt-4 text-4xl font-bold leading-none tracking-tighter">Acceso disponible en CVibe.</h1>
+          <p className="mt-4 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">El entorno local usa claves de producción. Para iniciar sesión, abre cvibe.online o configura claves de desarrollo de Clerk en .env.local.</p>
         </section>
       </main>
     );

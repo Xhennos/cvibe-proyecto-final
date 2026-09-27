@@ -22,13 +22,13 @@ export default function PdfButton({
       <div className="flex flex-col gap-3">
         <button
           disabled
-          className="cursor-not-allowed border border-neutral-500 px-8 py-3 text-sm font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400"
+          className="cursor-not-allowed border border-ui-border-strong px-8 py-3 text-sm font-semibold uppercase tracking-widest text-content-muted"
         >
           Descargar PDF ↓ (bloqueado)
         </button>
-        <p className={`text-sm ${invert ? "text-neutral-400 dark:text-neutral-600" : "text-neutral-600 dark:text-neutral-400"}`}>
+        <p className={`text-sm ${invert ? "text-content-subtle" : "text-content-muted"}`}>
           El PDF se desbloquea al comprar cualquier plan.{" "}
-          <a href="/planes" className={`font-semibold underline ${invert ? "text-[#ff5a52]" : "text-[#b0000a] dark:text-[#ff3b30]"}`}>
+          <a href="/planes" className="font-semibold text-accent underline">
             Ver planes →
           </a>
         </p>
@@ -64,10 +64,10 @@ export default function PdfButton({
         onClick={handleDownload}
         disabled={generating}
         aria-busy={generating}
-        className={`px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-30 enabled:active:translate-y-px ${
+        className={`px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-30 enabled:active:translate-y-px ${
           invert
-            ? "bg-white text-black enabled:hover:bg-[#e30613] enabled:hover:text-white dark:bg-black dark:text-[#f5f5f5]"
-            : "bg-black text-white enabled:hover:bg-[#e30613] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
+            ? "bg-surface text-content enabled:hover:bg-accent enabled:hover:text-on-accent"
+            : "bg-content text-canvas enabled:hover:bg-accent enabled:hover:text-on-accent"
         }`}
       >
           {generating ? (
@@ -90,7 +90,7 @@ export default function PdfButton({
         )}
       </button>
       {error && (
-        <p role="alert" className="text-sm font-medium text-[#e30613]">
+        <p role="alert" className="text-sm font-medium text-danger">
           {error}
         </p>
       )}

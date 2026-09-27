@@ -28,8 +28,9 @@ export const metadata: Metadata = {
 
 export default function GuiaIndex() {
   const url = `${getSiteUrl()}/guia`;
+
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 pb-24">
+    <main className="min-h-screen bg-canvas text-content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -43,64 +44,93 @@ export default function GuiaIndex() {
       />
       <SiteHeader active="guia" />
 
-      <header className="py-16 md:py-24">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-          Guías
-        </p>
-        <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-[0.95] tracking-tighter text-balance md:text-6xl">
-          Un CV para cada oferta: deja de enviar el mismo a todas partes.
-        </h1>
-        <p className="mt-6 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
-          Las empresas buscan perfiles concretos y muchas usan filtros que
-          comparan tu CV con la vacante. Estas guías te enseñan a adaptar tu
-          hoja de vida a cada postulación.
-        </p>
-      </header>
+      <section className="border-b-2 border-ui-border-strong bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+          <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-content-muted sm:text-[11px]">
+            <span className="size-2 bg-accent" aria-hidden="true" />
+            <span>Guías ATS</span>
+          </div>
+          <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
+            <div className="lg:col-span-8">
+              <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-[-0.045em] text-balance sm:text-5xl lg:text-7xl">
+                Un CV para cada oferta.
+              </h1>
+            </div>
+            <p className="max-w-xl text-base leading-relaxed text-content-muted lg:col-span-4 lg:pb-1">
+              Aprende a adaptar tu experiencia, usar las palabras clave de cada
+              vacante y presentar un CV claro para los sistemas ATS y las
+              personas que reclutan.
+            </p>
+          </div>
+        </div>
+      </section>
 
-      <section className="border-t-2 border-black pt-12 dark:border-[#333]">
-        <div className="grid grid-cols-12 gap-6">
-          {GUIAS.map((g, i) => (
-            <Link
-              key={g.slug}
-              href={`/guia/${g.slug}`}
-              className="group col-span-12 border border-black p-6 transition-colors hover:bg-black hover:text-white md:col-span-6 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
-            >
-              <span className="text-2xl font-black leading-none tabular-nums text-[#e30613]">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <h2 className="mt-3 text-xl font-bold tracking-tight">{g.titulo}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 group-hover:text-neutral-300 dark:group-hover:text-[#0a0a0a]">
-                {g.descripcion}
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-16" aria-labelledby="guides-heading">
+        <div className="flex items-center justify-between border-b border-ui-border-strong pb-3">
+          <h2 id="guides-heading" className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] sm:text-[11px]">
+            Biblioteca de guías
+          </h2>
+          <span className="font-mono text-[10px] uppercase tracking-wider text-content-subtle">
+            Lectura libre
+          </span>
+        </div>
+
+        <div className="grid gap-4 pt-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 lg:pt-6">
+          {GUIAS.map((guia, index) => (
+            <article key={guia.slug} className={`group flex min-h-64 flex-col border border-ui-border-strong bg-surface p-4 transition-colors hover:border-accent sm:p-5 ${index === 0 ? "sm:col-span-2" : ""}`}>
+              <div className="flex items-center justify-between border-b border-ui-border pb-3 text-xs font-semibold">
+                <span className="flex items-center gap-2 text-content-muted">
+                  <span className="size-1.5 bg-accent" aria-hidden="true" />
+                  {index === 0 ? "Empieza aquí · Adaptar tu CV" : guia.slug.includes("ia") ? "Escribir con IA" : guia.slug.includes("palabras") ? "Palabras clave" : "Formato y sistemas ATS"}
+                </span>
+                <span className="text-content-subtle">{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <h3 className="mt-4 text-lg font-bold leading-tight tracking-[-0.02em] text-balance group-hover:text-accent">
+                {guia.titulo}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-content-muted">
+                {guia.descripcion}
               </p>
-            </Link>
+              <Link
+                href={`/guia/${guia.slug}`}
+                className="mt-5 flex min-h-11 items-center justify-between border-t border-ui-border pt-4 text-sm font-bold transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
+              >
+                Leer guía
+                <span aria-hidden="true">→</span>
+              </Link>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-20 border-t-2 border-black pt-12 dark:border-[#333]">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-          Optimiza tu CV ahora
-        </p>
-        <div className="mt-6 bg-black px-6 py-10 md:px-12 dark:bg-[#f5f5f5]">
-          <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl dark:text-[#0a0a0a]">
-            Pasa de teorías a resultados.
-          </h2>
-          <p className="mt-2 max-w-lg text-sm leading-relaxed text-neutral-300 dark:text-neutral-600">
-            Pega tu CV y la vacante: obtén un score de afinidad y un changelog con cada
-            cambio. Gratis, sin cuenta ni tarjeta.
-          </p>
-          <Link
-            href="/"
-            className="mt-6 inline-block bg-white px-8 py-3 text-sm font-semibold uppercase tracking-widest text-black transition-colors hover:bg-[#e30613] hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:bg-[#0a0a0a] dark:text-white"
-          >
-            Optimizar mi CV →
-          </Link>
+      <section className="border-y-2 border-ui-border-strong bg-content text-canvas">
+        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-10 lg:py-14">
+          <div className="lg:col-span-8">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-canvas">
+              Siguiente paso
+            </p>
+            <h2 className="mt-3 text-3xl font-bold leading-tight tracking-[-0.035em] text-balance sm:text-4xl">
+              Aplica la guía a tu próxima vacante.
+            </h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-canvas">
+              Pega tu CV y la oferta para revisar la afinidad y los cambios
+              propuestos. Tu perfil se guarda automáticamente y puedes
+              eliminarlo desde tu cuenta cuando quieras.
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <Link
+              href="/"
+              className="flex min-h-12 items-center justify-center bg-surface px-6 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-content transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
+            >
+              Optimizar mi CV
+            </Link>
+          </div>
         </div>
       </section>
 
-      <footer className="mt-24 flex flex-col gap-1 border-t-2 border-black py-6 text-[11px] font-semibold uppercase tracking-widest md:flex-row md:items-baseline md:justify-between dark:border-[#333]">
-        <span>CVibe</span>
-        <span className="text-neutral-500 dark:text-neutral-400">Hecho con IA · Sin datos personales almacenados</span>
+      <footer className="mx-auto max-w-7xl px-4 py-6 font-mono text-[10px] uppercase tracking-[0.12em] text-content-subtle sm:px-6 lg:px-10">
+        CVibe · Guías para preparar cada postulación
       </footer>
     </main>
   );

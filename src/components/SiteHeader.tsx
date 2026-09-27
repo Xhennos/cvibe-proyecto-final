@@ -1,44 +1,60 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import HeaderAccount from "@/components/HeaderAccount";
 
-type ActivePage = "vacantes" | "postulaciones" | "planes" | "guia" | "cuenta";
+type ActivePage = "vacantes" | "postulaciones" | "planes" | "guia" | "cuenta" | "optimizar";
+
+const NAV_ITEMS = [
+  { href: "/", label: "Optimizar CV", active: "optimizar" },
+  { href: "/vacantes", label: "Buscar vacantes", active: "vacantes" },
+  { href: "/tablero", label: "Postulaciones", active: "postulaciones" },
+  { href: "/guia", label: "Guías ATS", active: "guia" },
+] as const;
 
 export default function SiteHeader({ active }: { active?: ActivePage }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function navClass(isActive: boolean) {
+    return `border-b-2 py-5 transition-colors ${isActive ? "border-accent text-content" : "border-transparent hover:border-ui-border-strong hover:text-content"}`;
+  }
+
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-brand-border bg-brand-black/90 px-6 backdrop-blur-md lg:px-12">
-      <div className="flex items-center gap-8">
-        <Link href="/" className="group flex items-center gap-2 text-xl font-extrabold uppercase tracking-tighter">
-          <span className="inline-block h-3 w-3 bg-brand-accent transition-transform group-hover:scale-110" />
-          <span className="tracking-tight text-white">CVIBE</span>
-        </Link>
-        <nav className="hidden items-center gap-6 text-xs font-semibold uppercase tracking-wider text-brand-textMuted md:flex">
-          <Link href="/" className={`border-b-2 border-brand-accent py-5 text-white transition-colors`}>Optimizar CV</Link>
-          <Link href="/vacantes" className="py-5 transition-colors hover:text-white">Buscar Vacantes</Link>
-          <Link href="/tablero" className="py-5 transition-colors hover:text-white">Postulaciones</Link>
-          <Link href="/planes" className="py-5 transition-colors hover:text-white">Planes</Link>
-        </nav>
-      </div>
-      <div className="flex items-center gap-4">
-        <div className="hidden items-center gap-2 rounded border border-brand-border bg-brand-surface px-3 py-1 sm:flex">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-accent" />
-          <span className="font-mono text-[11px] font-medium text-white">5 USOS GRATIS</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <Link href="/planes" className="hidden rounded border border-brand-border bg-brand-card px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-cardLight sm:inline-block">
-            Mejorar Plan
+    <header className="sticky top-0 z-50 border-b border-ui-border bg-surface text-content">
+      <div className="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-12">
+        <div className="flex items-center gap-8">
+          <Link href="/" className="group flex items-center gap-2 text-xl font-extrabold uppercase tracking-tighter">
+            <span className="inline-block h-3 w-3 bg-accent transition-transform group-hover:scale-110" />
+            <span className="tracking-tight">CVIBE</span>
           </Link>
-          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
-            <HeaderAccount active={active === "cuenta"} />
-          ) : (
-            <Link href="/login" className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-accent/40 bg-brand-surface text-white transition-colors hover:border-brand-accent" title="Mi Perfil">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-[18px] w-[18px]">
-                <circle cx="12" cy="8" r="3.25" />
-                <path d="M5.5 19c.7-3.1 3-4.75 6.5-4.75s5.8 1.65 6.5 4.75" />
-              </svg>
-            </Link>
-          )}
+          <nav aria-label="Navegación principal" className="hidden items-center gap-4 text-sm font-semibold text-content-muted lg:flex">
+            {NAV_ITEMS.map((item) => (
+              <Link key={item.href} href={item.href} aria-current={active === item.active ? "page" : undefined} className={navClass(active === item.active)}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <div className="flex items-center gap-3 sm:gap-4">
+          <Link href="/planes" className="group hidden min-h-11 items-center gap-2 border border-accent bg-accent px-3.5 text-sm font-bold text-on-accent transition-colors hover:bg-content sm:inline-flex">
+            <span className="size-1.5 bg-current transition-transform group-hover:scale-125" />
+            Mejorar plan
+          </Link>
+          <HeaderAccount active={active === "cuenta"} />
+          <button type="button" aria-expanded={menuOpen} aria-controls="mobile-primary-navigation" aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"} onClick={() => setMenuOpen((open) => !open)} className="flex size-11 items-center justify-center border border-ui-border text-content lg:hidden">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="size-5"><path d={menuOpen ? "m6 6 12 12M18 6 6 18" : "M4 7h16M4 12h16M4 17h16"} /></svg>
+          </button>
         </div>
       </div>
+      <nav id="mobile-primary-navigation" aria-label="Navegación móvil" hidden={!menuOpen} className={`${menuOpen ? "grid" : "hidden"} border-t border-ui-border px-4 py-2 lg:hidden`}>
+          {NAV_ITEMS.map((item) => (
+            <Link key={item.href} href={item.href} aria-current={active === item.active ? "page" : undefined} onClick={() => setMenuOpen(false)} className={`min-h-11 border-b border-ui-border py-3 text-sm font-semibold ${active === item.active ? "text-accent" : "text-content-muted"}`}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/planes" onClick={() => setMenuOpen(false)} className="mt-2 flex min-h-11 items-center gap-2 bg-accent px-3 text-sm font-bold text-on-accent"><span className="size-1.5 bg-current" />Mejorar plan</Link>
+      </nav>
     </header>
   );
 }

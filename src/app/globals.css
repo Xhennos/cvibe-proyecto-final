@@ -3,11 +3,24 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #111111;
-  --accent: #e30613;
-  --surface-alt: #f4f1ed;
-  --border-strong: #111111;
+  color-scheme: light;
+  --ui-canvas: #f9f9f9;
+  --ui-surface: #ffffff;
+  --ui-surface-raised: #f3f3f3;
+  --ui-content: #0a0a0a;
+  --ui-content-muted: #5f5f5f;
+  --ui-content-subtle: #737373;
+  --ui-border: #d4d4d4;
+  --ui-border-strong: #0a0a0a;
+  --ui-accent: #e30613;
+  --ui-on-accent: #ffffff;
+  --ui-success: #087443;
+  --ui-danger: #b0000a;
+  --background: var(--ui-canvas);
+  --foreground: var(--ui-content);
+  --accent: var(--ui-accent);
+  --surface-alt: #f3f3f3;
+  --border-strong: #0a0a0a;
   --pricing-bg: #ffffff;
   --pricing-text: #111111;
   --pricing-accent: #e30613;
@@ -17,11 +30,24 @@
 }
 
 :root.dark {
-  --background: #0A0A0A;
-  --foreground: #FFFFFF;
-  --accent: #FF3B30;
-  --surface-alt: #141414;
-  --border-strong: #262626;
+  color-scheme: dark;
+  --ui-canvas: #0a0a0a;
+  --ui-surface: #101114;
+  --ui-surface-raised: #1b1c22;
+  --ui-content: #ffffff;
+  --ui-content-muted: #a3a3a3;
+  --ui-content-subtle: #8e8e8e;
+  --ui-border: #262626;
+  --ui-border-strong: #f5f5f5;
+  --ui-accent: #ff3b30;
+  --ui-on-accent: #0a0a0a;
+  --ui-success: #4ade80;
+  --ui-danger: #ff6b63;
+  --background: var(--ui-canvas);
+  --foreground: var(--ui-content);
+  --accent: var(--ui-accent);
+  --surface-alt: var(--ui-surface);
+  --border-strong: var(--ui-border);
   --pricing-bg: #141414;
   --pricing-text: #FFFFFF;
   --pricing-accent: #FF3B30;
@@ -33,18 +59,30 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-canvas: var(--ui-canvas);
+  --color-surface: var(--ui-surface);
+  --color-surface-raised: var(--ui-surface-raised);
+  --color-content: var(--ui-content);
+  --color-content-muted: var(--ui-content-muted);
+  --color-content-subtle: var(--ui-content-subtle);
+  --color-ui-border: var(--ui-border);
+  --color-ui-border-strong: var(--ui-border-strong);
+  --color-accent: var(--ui-accent);
+  --color-on-accent: var(--ui-on-accent);
+  --color-success: var(--ui-success);
+  --color-danger: var(--ui-danger);
   --font-sans: var(--font-inter), Helvetica, Arial, sans-serif;
 
-  --color-brand-black: #090A0C;
+  --color-brand-black: #090a0c;
   --color-brand-surface: #101114;
   --color-brand-card: #141519;
-  --color-brand-cardLight: #1B1C22;
-  --color-brand-border: #23252C;
+  --color-brand-cardLight: #1b1c22;
+  --color-brand-border: #23252c;
   --color-brand-borderHover: #353842;
-  --color-brand-textMuted: #8D909D;
+  --color-brand-textMuted: #8d909d;
   --color-brand-textSubtle: #626470;
-  --color-brand-accent: #FF3B30;
-  --color-brand-accentHover: #E02E24;
+  --color-brand-accent: #ff3b30;
+  --color-brand-accentHover: #e02e24;
   --font-mono: var(--font-jetbrains), monospace;
 }
 
@@ -67,39 +105,6 @@ body {
   background: #e30613;
   color: #fff;
 }
-
-.dark .text-\[\#e30613\] {
-  color: var(--accent);
-}
-
-.dark .bg-\[\#e30613\] {
-  background-color: var(--accent);
-}
-
-.dark .hover\:text-\[\#e30613\]:hover {
-  color: var(--accent);
-}
-
-.dark .hover\:bg-\[\#e30613\]:hover {
-  background-color: var(--accent);
-}
-
-.dark .border-\[\#e30613\] {
-  border-color: var(--accent);
-}
-
-.dark .focus-visible\:outline-\[\#e30613\]:focus-visible {
-  outline-color: var(--accent);
-}
-
-.dark .decoration-\[\#e30613\] {
-  text-decoration-color: var(--accent);
-}
-
-.dark .after\:bg-\[\#e30613\]::after {
-  background-color: var(--accent);
-}
-
 @media (max-width: 640px) {
   input,
   textarea,
@@ -290,9 +295,4 @@ body {
   .dark .site-header {
     box-shadow: 0 1px 0 rgb(245 245 245 / 0.14), 0 8px 24px rgb(255 59 48 / 0.16);
   }
-}
-
-.dark [class*="dark:border-[#333]"],
-.dark [class*="dark:border-neutral-800"] {
-  border-color: #737373;
 }

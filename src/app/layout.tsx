@@ -16,6 +16,9 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const clerkKey = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
+const clerkEnabled = Boolean(clerkKey) && (process.env.NODE_ENV === "production" || !clerkKey?.startsWith("pk_live_"));
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
@@ -71,7 +74,7 @@ export default function RootLayout({
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("atscv_theme");if(t==="light"){document.documentElement.classList.remove("dark")}else{document.documentElement.classList.add("dark")}}catch(e){document.documentElement.classList.add("dark")}})();`,
+            __html: `(function(){try{var t=localStorage.getItem("atscv_theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){document.documentElement.classList.toggle("dark",window.matchMedia("(prefers-color-scheme: dark)").matches)}})();`,
           }}
         />
       </head>
@@ -83,7 +86,7 @@ export default function RootLayout({
           Saltar al contenido
         </a>
         <div id="main-content" className="contents">
-          {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
+          {clerkEnabled ? (
             <ClerkProvider
               appearance={{
                 variables: {

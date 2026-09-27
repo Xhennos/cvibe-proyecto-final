@@ -61,6 +61,8 @@ export default function HomeClient({
         : null
   );
   const [profileReady, setProfileReady] = useState(false);
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [saveAttempt, setSaveAttempt] = useState(0);
 
   const resultRef = useRef<HTMLDivElement>(null);
 
@@ -71,15 +73,26 @@ export default function HomeClient({
 
   useEffect(() => {
     if (!profileReady || !cvText.trim()) return;
+    const controller = new AbortController();
     const timer = window.setTimeout(() => {
+      setSaveState("saving");
       fetch("/api/profile", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ source_text: cvText }),
-      }).catch(() => {});
+        signal: controller.signal,
+      }).then((response) => {
+        if (!response.ok) throw new Error("No se pudo guardar");
+        if (!controller.signal.aborted) setSaveState("saved");
+      }).catch(() => {
+        if (!controller.signal.aborted) setSaveState("error");
+      });
     }, 800);
-    return () => window.clearTimeout(timer);
-  }, [cvText, profileReady]);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [cvText, profileReady, saveAttempt]);
 
   useEffect(() => {
     if (!flash) return;
@@ -91,11 +104,11 @@ export default function HomeClient({
   }, [flash]);
 
   useEffect(() => {
-    if (!result || loading) return;
+    if ((!result && !scanResult) || loading) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     resultRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     resultRef.current?.focus({ preventScroll: true });
-  }, [result, loading]);
+  }, [result, scanResult, loading]);
 
   function refreshUsage() {
     fetch("/api/usage")
@@ -130,8 +143,13 @@ export default function HomeClient({
 
   function handleCvChange(value: string) {
     setCvText(value);
-    if (value.trim()) localStorage.setItem("atscv_profile_text", value);
-    else localStorage.removeItem("atscv_profile_text");
+    setSaveState("idle");
+    try {
+      if (value.trim()) localStorage.setItem("atscv_profile_text", value);
+      else localStorage.removeItem("atscv_profile_text");
+    } catch {
+      setSaveState("error");
+    }
   }
 
   async function handleOptimize(cv: string = cvText, job: string = jobText) {
@@ -290,84 +308,61 @@ export default function HomeClient({
   }
 
   return (
-    <main aria-busy={loading} className="flex flex-1 flex-col">
-      <SiteHeader />
+    <main aria-busy={loading} className="flex flex-1 flex-col bg-canvas text-content">
+      <SiteHeader active="optimizar" />
 
-      {/* Status Ribbon */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-border bg-brand-surface/60 px-6 py-1.5 font-mono text-[11px] text-brand-textMuted lg:px-12">
-        <div className="flex items-center gap-2.5">
-          <span className="font-bold text-brand-accent">● ENGINE V2.4 DARK</span>
-          <span className="hidden text-brand-textSubtle sm:inline">|</span>
-          <span className="hidden uppercase sm:inline">SWISS-ATS-STRICT SPECIFICATION</span>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1 font-medium text-white">
-            <Icon name="shield" className="size-3.5" /> ZERO-HALLUCINATION LOCK
-          </span>
-          <span className="hidden text-brand-textSubtle md:inline">LATENCY: ~380ms</span>
-        </div>
-      </div>
-
-      {/* Hero Section */}
-      <section className="w-full px-4 pb-8 pt-10 text-center sm:px-6 lg:px-8">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-none border border-brand-border bg-brand-surface px-3 py-1">
-          <span className="h-2 w-2 animate-pulse rounded-none bg-brand-accent" />
-          <span className="font-mono text-[11px] font-medium uppercase tracking-widest text-brand-textMuted">[ MOTOR DE ADAPTACIÓN SEMÁNTICA ATS ]</span>
-        </div>
-        <h1 className="mx-auto mb-5 max-w-4xl text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-          Un currículum hecho para cada postulación, <span className="underline decoration-brand-border underline-offset-8 text-[#FF3B30]">en 30 segundos.</span>
-        </h1>
-        <p className="mx-auto mb-8 max-w-2xl text-base font-normal leading-relaxed text-brand-textMuted sm:text-lg">
-          Pega tu CV y la oferta: reescribimos tu currículum con las palabras clave de esa vacante concreta, te explicamos cada cambio y te damos tu score de afinidad. <strong className="font-medium text-white">Gratis y sin inventar experiencia falsa.</strong>
-        </p>
-
-        {/* Mode Tabs */}
-        <div className="mb-8 inline-flex rounded-none border border-brand-border bg-brand-surface p-1">
-          <button type="button" onClick={() => switchMode("optimize")} className={`rounded-none px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${mode === "optimize" ? "bg-white text-brand-black shadow-none" : "text-brand-textMuted hover:text-white"}`}>
-            Optimizar mi CV (CV + Oferta)
-          </button>
-          <button type="button" onClick={() => switchMode("scan")} className={`rounded-none px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider transition-all ${mode === "scan" ? "bg-white text-brand-black shadow-none" : "text-brand-textMuted hover:text-white"}`}>
-            Auditoría Solo CV
-          </button>
+      <section className="border-b border-ui-border bg-surface px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-6 inline-flex border border-ui-border px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-content-muted">Optimización de CV para cada oferta</div>
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-8"><h1 className="max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl">Un currículum hecho para cada postulación.</h1></div>
+            <div className="flex flex-col gap-6 border-ui-border lg:col-span-4 lg:border-l lg:pl-8">
+              <p className="text-base leading-relaxed text-content-muted">Pega tu CV y la oferta para recibir una versión adaptada, un score de afinidad y el detalle de los cambios propuestos.</p>
+              <div className="flex flex-wrap gap-3">
+                <button type="button" aria-pressed={mode === "optimize"} onClick={() => switchMode("optimize")} className={`min-h-11 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider transition-colors ${mode === "optimize" ? "bg-content text-surface hover:bg-accent hover:text-on-accent" : "border border-ui-border-strong bg-surface text-content hover:bg-surface-raised"}`}>CV + oferta</button>
+                <button type="button" aria-pressed={mode === "scan"} onClick={() => switchMode("scan")} className={`min-h-11 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider transition-colors ${mode === "scan" ? "bg-content text-surface hover:bg-accent hover:text-on-accent" : "border border-ui-border-strong bg-surface text-content hover:bg-surface-raised"}`}>Analizar solo mi CV</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Input Console */}
-      <section className="w-full px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="overflow-hidden rounded-none border border-brand-border bg-brand-surface shadow-none">
-          <div className="grid grid-cols-1 divide-y lg:grid-cols-2 lg:divide-y-0 lg:divide-x divide-brand-border">
-            <CvInput value={cvText} onChange={handleCvChange} onSample={useExample} />
+      <section className="border-b border-ui-border bg-surface-raised px-4 py-10 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-0 flex flex-col gap-2 border-b border-ui-border-strong pb-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3"><span className="size-3 bg-content" /><h2 className="font-mono text-xs font-bold uppercase tracking-[0.15em]">{mode === "scan" ? "Análisis de tu CV" : "CV y oferta objetivo"}</h2></div><span className="font-mono text-[11px] uppercase tracking-wider text-content-subtle">Completa los campos para continuar</span></div>
+          <div className={`grid grid-cols-1 border-x border-b border-ui-border bg-surface ${mode === "optimize" ? "lg:grid-cols-2" : ""}`}>
+            <CvInput value={cvText} onChange={handleCvChange} onSample={useExample} wide={mode === "scan"} />
             {mode === "optimize" && <JobInput value={jobText} onChange={setJobText} />}
           </div>
 
           {/* CTA Bar */}
-          <div className="flex flex-col items-center justify-between gap-4 border-t border-brand-border bg-brand-surface p-4 sm:px-6 lg:px-8 md:flex-row">
+          <div className="flex flex-col items-center justify-between gap-5 border-x border-b border-ui-border-strong bg-surface p-5 lg:flex-row lg:p-6">
             <div className="flex items-start gap-3 text-left">
-              <span className="h-3 w-3 shrink-0 rounded-none bg-brand-accent" />
+              <span className="mt-1.5 size-2 shrink-0 bg-accent" />
               <div>
-                <p className="font-mono text-xs font-bold uppercase tracking-wider text-white">GARANTÍA DE CERO ALUCINACIONES</p>
-                <p className="text-[12px] text-brand-textMuted">Adaptamos tu vocabulario exacto. Si no dominas una tecnología, la señalamos como brecha sin mentir.</p>
+                <p className="font-mono text-xs font-bold uppercase tracking-wider">Cambios explicados</p>
+                <p className="text-[12px] text-content-muted">Revisa las brechas y los cambios sugeridos antes de usar el CV adaptado.</p>
               </div>
             </div>
             <div className="flex w-full flex-col items-center gap-4 sm:flex-row md:w-auto">
-              <div className="hidden text-center sm:block sm:text-right">
-                <span className="block font-mono text-[11px] uppercase text-brand-textSubtle">{usage ? remainingText() : "5 de 5 créditos gratuitos"}</span>
-                <span className="font-mono text-xs font-bold text-white">Sin registro obligatorio</span>
+              <div className="text-center sm:text-right">
+                <span className="block text-sm text-content-muted">{usage ? remainingText() : "Consultando uso"}</span>
               </div>
               <button
                 type="button"
                 onClick={() => (mode === "scan" ? handleScan() : handleOptimize())}
                 disabled={!canSubmit}
-                className="flex w-full items-center justify-center gap-2 rounded-none bg-brand-accent px-6 py-3.5 font-mono text-xs font-extrabold uppercase tracking-widest text-white shadow-none transition-colors hover:bg-brand-accentHover disabled:cursor-not-allowed disabled:opacity-30 sm:w-auto"
+                className="flex min-h-12 w-full items-center justify-center gap-2 bg-accent px-6 py-3.5 font-mono text-xs font-extrabold uppercase tracking-widest text-on-accent transition-colors hover:bg-content disabled:cursor-not-allowed disabled:opacity-30 sm:w-auto"
               >
                 {loading ? (
                   <span role="status" aria-live="polite" className="inline-flex items-center gap-2">
-                    <span className="h-3.5 w-3.5 animate-spin rounded-none border-2 border-white border-t-transparent" />
-                    <span>{mode === "scan" ? "ANALIZANDO" : "OPTIMIZANDO CV"} · Procesando…</span>
+                    <span className="size-3.5 animate-spin border-2 border-on-accent border-t-transparent" />
+                    <span>{mode === "scan" ? "Analizando" : "Optimizando"}</span>
                   </span>
                 ) : (
                   <>
-                    <span>{mode === "scan" ? "ANALIZAR MI CV" : "OPTIMIZAR MI CV AHORA"}</span>
+                    <span>{mode === "scan" ? "Analizar mi CV" : "Optimizar mi CV"}</span>
                     <Icon name="arrowRight" className="size-[18px]" />
                   </>
                 )}
@@ -377,23 +372,31 @@ export default function HomeClient({
         </div>
 
         {/* Sample trigger */}
+        {cvText.trim() && (
+          <div className="mx-auto mt-4 max-w-7xl text-sm">
+            <p role="status" aria-live="polite" className={saveState === "error" ? "text-danger" : "text-content-muted"}>
+              {saveState === "saved" ? "CV guardado. Puedes borrarlo desde Mi perfil." : saveState === "saving" ? "Guardando tu CV…" : saveState === "error" ? "No se pudo confirmar el guardado de tu CV. Conserva una copia antes de cerrar esta página." : "Cambios pendientes de guardar."}
+            </p>
+            {saveState === "error" && <button type="button" onClick={() => setSaveAttempt((attempt) => attempt + 1)} className="min-h-11 text-accent underline underline-offset-4">Reintentar guardado</button>}
+          </div>
+        )}
         <div className="mt-4 text-center">
-          <button type="button" onClick={useExample} className="font-mono text-xs text-brand-textMuted underline decoration-2 underline-offset-4 transition-colors hover:text-brand-accent">
-            ¿Sin CV a mano? Haz una prueba instantánea con un perfil Senior →
+          <button type="button" onClick={useExample} className="min-h-11 font-mono text-xs text-content-muted underline decoration-ui-border-strong underline-offset-4 transition-colors hover:text-accent">
+            Probar con un ejemplo
           </button>
         </div>
 
         {/* Error / Flash */}
         {(error || flash) && (
           <div className="mt-6 flex flex-col items-start gap-2">
-            {error && <p role="alert" className="text-sm font-medium text-brand-accent">{error}</p>}
+            {error && <p role="alert" className="text-sm font-medium text-danger">{error}</p>}
             {showUpgrade && (
-              <Link href="/planes" className="mt-2 inline-block rounded-none bg-brand-accent px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-accentHover">
-                Ver planes →
+              <Link href="/planes" className="mt-2 inline-block bg-accent px-5 py-3 text-xs font-bold uppercase tracking-wider text-on-accent transition-colors hover:bg-content">
+                Ver planes
               </Link>
             )}
             {flash && (
-              <span role="status" aria-live="polite" className="text-[11px] font-semibold uppercase tracking-widest text-brand-accent">{flash}</span>
+              <span role="status" aria-live="polite" className="text-[11px] font-semibold uppercase tracking-widest text-success">{flash}</span>
             )}
           </div>
         )}
@@ -412,11 +415,11 @@ export default function HomeClient({
         <div ref={resultRef} tabIndex={-1} className="scroll-mt-24 space-y-20 px-4 pb-20 sm:px-6 lg:px-8">
           <span className="sr-only" role="status" aria-live="polite">Tu CV optimizado está listo</span>
           <AtsScore score={result.ats_affinity_score} />
-          <div className="rounded-none border border-brand-border bg-brand-surface px-6 py-6">
+          <div className="border border-ui-border-strong bg-surface px-6 py-6">
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-accent">Perfil analizado</p>
-                <p className="mt-2 text-sm text-white">Tu CV adaptado está listo para descargar.</p>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">Resultado listo</p>
+                <p className="mt-2 text-sm text-content-muted">Revisa tu CV adaptado o descárgalo cuando estés conforme.</p>
               </div>
               <PdfButton cv={result.tailored_cv} sourceText={cvText} locked={pdfLocked} invert />
             </div>
@@ -425,10 +428,10 @@ export default function HomeClient({
           <ChangelogTable entries={result.changelog} />
           <CvPreview cv={result.tailored_cv} sourceText={cvText} />
           {coverLetterUnlocked && cvText && jobText && (
-            <div className="border-t border-brand-border pt-12">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-accent">Carta de presentación</p>
-              <p className="mt-2 max-w-lg text-sm leading-relaxed text-brand-textMuted text-pretty">
-                Genera una carta personalizada para esta vacante basada en tu CV. La IA conecta tus logros con los requisitos del puesto.
+            <div className="border-t border-ui-border-strong pt-12">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">Carta de presentación</p>
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-content-muted text-pretty">
+                Genera una carta personalizada para esta vacante a partir de tu CV y la descripción del puesto.
               </p>
               <div className="mt-6">
                 <CoverLetterButton cvText={cvText} jobText={jobText} unlocked={coverLetterUnlocked} />
@@ -438,27 +441,18 @@ export default function HomeClient({
         </div>
       )}
 
-      {/* How It Works */}
-      <section className="border-t border-brand-border bg-brand-black px-6 py-20 lg:px-12">
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
-            <span className="font-mono text-[11px] font-bold uppercase text-brand-accent">[ FLUJO DIRECTO EN 3 PASOS ]</span>
-            <h2 className="mt-2 mb-3 text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl">Cómo Funciona CVibe</h2>
-            <p className="text-sm leading-relaxed text-brand-textMuted">Sin formularios interminables. Diseñado como una navaja suiza de alta precisión para acelerar tus postulaciones técnicas.</p>
-          </div>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+      <section className="border-t border-ui-border bg-surface-raised px-4 py-16 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="border-b border-ui-border-strong pb-4"><p className="font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-accent">Cómo funciona</p><h2 className="mt-2 text-3xl font-bold tracking-[-0.03em] sm:text-4xl">Tres pasos para adaptar tu CV</h2></div>
+          <div className="grid border-x border-b border-ui-border bg-surface md:grid-cols-3">
             {([
-              ["01", "file", "Ingresa tu Experiencia", "Sube tu PDF o pega el texto de tu currículum base. El parser extrae tus métricas reales y tecnologías dominadas."],
-              ["02", "link", "Pega la Oferta Objetivo", "Ingresa el link de LinkedIn/Greenhouse o el texto de la vacante. El motor extrae los filtros obligatorios del reclutador."],
-              ["03", "zap", "Optimiza y Postula", "Recibe en segundos tu score ATS, justificación de cambios y un PDF pulido listo para enviar sin inventar nada."],
-            ] as [string, IconName, string, string][]).map(([num, icon, title, text]) => (
-              <div key={num} className="relative rounded-none border border-brand-border bg-brand-card p-6">
-                <span className="absolute right-5 top-4 text-4xl font-black font-mono text-brand-border">{num}</span>
-                <div className={`mb-4 flex h-10 w-10 items-center justify-center rounded-none border border-brand-border bg-brand-surface ${icon === "zap" ? "text-brand-accent" : "text-white"}`}>
-                  <Icon name={icon} className="size-5" />
-                </div>
-                <h3 className="mb-2 font-mono text-base font-bold uppercase text-white">{title}</h3>
-                <p className="text-xs leading-relaxed text-brand-textMuted">{text}</p>
+              ["01", "file", "Añade tu CV", "Sube un PDF o pega el texto de tu currículum."],
+              ["02", "link", "Incluye la oferta", "Pega el enlace de la vacante o su descripción."],
+              ["03", "zap", "Revisa el resultado", "Consulta el score, los cambios y las brechas identificadas."],
+            ] as [string, IconName, string, string][]).map(([num, icon, title, text], index) => (
+              <div key={num} className={`flex min-h-64 flex-col justify-between p-6 sm:p-8 ${index < 2 ? "border-b border-ui-border md:border-b-0 md:border-r" : ""}`}>
+                <div><span className="font-mono text-4xl font-black tracking-[-0.04em]">{num}</span><div className="mt-8 flex size-10 items-center justify-center border border-ui-border-strong"><Icon name={icon} className="size-5" /></div><h3 className="mt-4 font-mono text-sm font-bold uppercase tracking-wide">{title}</h3><p className="mt-2 text-sm leading-relaxed text-content-muted">{text}</p></div>
+                <div className="mt-6 border-t border-ui-border pt-3 font-mono text-[11px] uppercase tracking-wider text-content-subtle">Paso {num}</div>
               </div>
             ))}
           </div>
@@ -467,82 +461,35 @@ export default function HomeClient({
 
       {/* Pricing */}
       {showPricing && (
-        <section className="border-t border-brand-border bg-brand-surface/50 px-4 py-20 sm:px-6 lg:px-8" id="planes">
-          <div className="mx-auto max-w-6xl">
-            <div className="mx-auto mb-16 max-w-2xl text-center">
-              <span className="font-mono text-[11px] font-bold uppercase text-brand-accent">[ TARIFAS TRANSPARENTES ]</span>
-              <h2 className="mt-2 mb-3 text-3xl font-extrabold uppercase tracking-tight text-white sm:text-4xl">Elige Tu Plan. Sin Letra Pequeña.</h2>
-              <p className="text-sm leading-relaxed text-brand-textMuted">Sin suscripciones trampa. Paga sólo cuando estés aplicando activamente o desbloquea optimizaciones ilimitadas.</p>
-            </div>
-            <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
-              <div className="flex flex-col justify-between rounded-none border border-brand-border bg-brand-card p-6 sm:p-8">
-                <div>
-                  <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-brand-textSubtle">01 / INDIVIDUAL</span>
-                  <h3 className="font-mono text-lg font-bold uppercase text-white">Pack Básico</h3>
-                  <div className="my-5 flex items-baseline gap-1 border-b border-brand-border pb-5">
-                    <span className="font-mono text-4xl font-black text-white">$5</span>
-                    <span className="font-mono text-xs text-brand-textSubtle">/ pago único</span>
-                  </div>
-                  <p className="mb-6 text-xs text-brand-textMuted">Ideal para adaptar tu CV a 1 o 2 vacantes inmediatas de alta prioridad.</p>
-                </div>
-                <Link href="/planes" className="mt-6 w-full rounded-none border border-brand-border bg-brand-surface py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-cardLight">
-                  Elegir Básico ($5)
-                </Link>
-              </div>
-              <div className="relative flex flex-col justify-between rounded-none border-2 border-brand-accent bg-brand-card p-6 shadow-none sm:p-8">
-                <div className="absolute -top-3 right-6 rounded-none bg-brand-accent px-2.5 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-wider text-white">RECOMENDADO</div>
-                <div>
-                  <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-brand-accent">02 / ENTREVISTAS ACTIVAS</span>
-                  <h3 className="font-mono text-lg font-bold uppercase text-white">Pack Premium</h3>
-                  <div className="my-5 flex items-baseline gap-1 border-b border-brand-border pb-5">
-                    <span className="font-mono text-4xl font-black text-white">$7</span>
-                    <span className="font-mono text-xs text-brand-textSubtle">/ pago único</span>
-                  </div>
-                  <p className="mb-6 text-xs text-brand-textMuted">El balance perfecto para postular a un lote de 5 a 10 empresas la misma semana.</p>
-                </div>
-                <Link href="/planes" className="mt-6 w-full rounded-none bg-brand-accent py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white shadow-none transition-colors hover:bg-brand-accentHover">
-                  Adquirir Premium ($7)
-                </Link>
-              </div>
-              <div className="flex flex-col justify-between rounded-none border border-brand-border bg-brand-card p-6 sm:p-8">
-                <div>
-                  <span className="mb-1 block font-mono text-[10px] font-bold uppercase tracking-wider text-brand-textSubtle">03 / BÚSQUEDA MASIVA</span>
-                  <h3 className="font-mono text-lg font-bold uppercase text-white">Suscripción Pro</h3>
-                  <div className="my-5 flex items-baseline gap-1 border-b border-brand-border pb-5">
-                    <span className="font-mono text-4xl font-black text-white">$9</span>
-                    <span className="font-mono text-xs text-brand-textSubtle">/ mes</span>
-                  </div>
-                  <p className="mb-6 text-xs text-brand-textMuted">Para ingenieros aplicando intensivamente a vacantes remotas en el exterior.</p>
-                </div>
-                <Link href="/planes" className="mt-6 w-full rounded-none border border-brand-border bg-brand-surface py-3 text-center font-mono text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-brand-cardLight">
-                  Suscribirme por $9/mes
-                </Link>
-              </div>
-            </div>
+        <section className="border-t border-ui-border bg-surface px-4 py-16 sm:px-6 lg:px-10" id="planes">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 border border-ui-border-strong p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div><p className="font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-accent">Planes</p><h2 className="mt-2 text-2xl font-bold tracking-[-0.03em]">Continúa cuando necesites más optimizaciones.</h2></div>
+            <Link href="/planes" className="inline-flex min-h-12 shrink-0 items-center justify-center bg-content px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-surface transition-colors hover:bg-accent hover:text-on-accent">Ver planes</Link>
           </div>
         </section>
       )}
 
       {/* FAQ */}
-      <section className="border-t border-brand-border px-6 py-20 lg:px-12">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-accent">Preguntas frecuentes</p>
+      <section className="border-t border-ui-border bg-surface px-4 py-16 sm:px-6 lg:px-10">
+        <div className="mx-auto max-w-7xl">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">Preguntas frecuentes</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-[-0.03em]">Antes de empezar</h2>
           <div className="mt-8 grid grid-cols-1 items-start gap-6 md:grid-cols-2">
             {([
               ["¿Por qué no vale un solo CV para todas las ofertas?", "Cada vacante pide un perfil distinto: las palabras clave, el orden de la experiencia y el énfasis cambian según el puesto. Enviar el mismo CV a todas partes hace que el tuyo no se parezca a lo que cada empresa busca."],
-              ["¿Adaptar mi CV cambia mi experiencia real?", "No. La IA reformula tus logros existentes con el lenguaje y las palabras clave de cada vacante. Nunca inventa experiencia, tecnologías o puestos que no estén en tu CV."],
-              ["¿Es gratis?", `Sí: ${FREE_LIMIT} CVs adaptados gratis sin cuentas ni tarjetas. Para más, elige un plan desde $5.`],
-              ["¿De verdad ayuda el filtro de las empresas?", "Muchas empresas usan un filtro ATS que lee tu CV antes que una persona. Adaptarlo a las palabras clave de la oferta es lo que evita que ese filtro te descarte automáticamente."],
-              ["¿Funciona para LinkedIn?", "Sí: puedes pegar la URL de una vacante de LinkedIn y la herramienta extrae la descripción automáticamente."],
+              ["¿Adaptar mi CV cambia mi experiencia real?", "La herramienta propone reformulaciones basadas en el texto de tu CV y la oferta. Revisa el resultado antes de enviarlo."],
+              ["¿Es gratis?", `Puedes usar hasta ${FREE_LIMIT} optimizaciones gratuitas. Consulta los planes si necesitas más.`],
+              ["¿Qué es un score de afinidad?", "Es una referencia sobre la relación entre el contenido de tu CV y la oferta que proporcionaste. No es una garantía de contratación."],
+              ["¿Puedo pegar una URL de vacante?", "Sí. También puedes pegar directamente la descripción del puesto si ya la tienes."],
             ] as const).map(([q, a]) => (
-              <details key={q} className="group rounded-none border border-brand-border transition-colors">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-brand-card px-6 py-4 font-mono text-xs font-bold uppercase tracking-widest transition-colors hover:bg-brand-cardLight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
+              <details key={q} className="group border border-ui-border transition-colors">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 bg-surface px-5 py-4 font-mono text-xs font-bold uppercase tracking-wider transition-colors hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset [&::-webkit-details-marker]:hidden">
                   <span>{q}</span>
                   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-90">
                     <path d="m6 4 6 6-6 6" />
                   </svg>
                 </summary>
-                <p className="border-t border-brand-border px-6 py-4 text-sm leading-relaxed text-brand-textMuted">{a}</p>
+                <p className="border-t border-ui-border px-5 py-4 text-sm leading-relaxed text-content-muted">{a}</p>
               </details>
             ))}
           </div>
@@ -550,17 +497,15 @@ export default function HomeClient({
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-brand-border bg-brand-black px-6 py-8 font-mono text-xs text-brand-textSubtle lg:px-12">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+      <footer className="border-t border-ui-border bg-surface px-4 py-8 font-mono text-xs text-content-subtle sm:px-6 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex items-center gap-3">
-            <span className="h-2 w-2 bg-brand-accent" />
-            <span className="font-bold tracking-tight text-white">CVIBE SYSTEMS</span>
-            <span>© 2025 SWISS GRID SPEC</span>
+            <span className="h-2 w-2 bg-accent" />
+            <span className="font-bold tracking-tight text-content">CVIBE</span>
           </div>
           <div className="flex items-center gap-6 text-[11px] uppercase">
-            <Link href="/guia" className="transition-colors hover:text-white">Guía ATS</Link>
-            <Link href="#" className="transition-colors hover:text-white">Privacidad Cifrada</Link>
-            <Link href="#planes" className="transition-colors hover:text-white">Precios</Link>
+            <Link href="/guia" className="transition-colors hover:text-content">Guía ATS</Link>
+            <Link href="/planes" className="transition-colors hover:text-content">Planes</Link>
           </div>
         </div>
       </footer>

@@ -1,27 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import type { FormEvent, ReactNode } from "react";
+import type { DragEvent, FormEvent } from "react";
 import { useState } from "react";
 import {
   KANBAN_STATUS_ORDER,
+  nextStatus,
+  prevStatus,
   STATUS_LABELS,
   type KanbanItem,
   type KanbanStatus,
   type TrackInput,
-  nextStatus,
-  prevStatus,
 } from "@/lib/kanban";
-
-type SlideHandler = (id: string, dir: "next" | "prev") => void;
-type MoveToHandler = (id: string, status: KanbanStatus) => void;
 
 type BoardProps = {
   items: KanbanItem[];
   hydrated: boolean;
   onAdd: (input: TrackInput) => KanbanItem | null;
-  onSlide: SlideHandler;
-  onMoveTo: MoveToHandler;
+  onSlide: (id: string, dir: "next" | "prev") => void;
+  onMoveTo: (id: string, status: KanbanStatus) => void;
   onRemove: (id: string) => void;
   onUpdateNotas: (id: string, notas: string) => void;
   onSetAtsScore: (id: string, score: number) => void;
@@ -41,17 +38,19 @@ export default function KanbanBoard({
   onSetAtsScore,
   onReset,
 }: BoardProps) {
+  const [formOpen, setFormOpen] = useState(false);
   const [titulo, setTitulo] = useState("");
   const [empresa, setEmpresa] = useState("");
   const [slug, setSlug] = useState("");
   const [affinity, setAffinity] = useState("");
   const [notas, setNotas] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [activeStatus, setActiveStatus] = useState<KanbanStatus>(KANBAN_STATUS_ORDER[0]);
   const [dragId, setDragId] = useState<string | null>(null);
   const [dragOverStatus, setDragOverStatus] = useState<KanbanStatus | null>(null);
 
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
+  function submit(event: FormEvent) {
+    event.preventDefault();
     setError(null);
     const item = onAdd({
       titulo,
@@ -61,7 +60,7 @@ export default function KanbanBoard({
       notas: notas.trim() || undefined,
     });
     if (!item) {
-      setError("Faltan título y empresa");
+      setError("Indica el título y la empresa.");
       return;
     }
     setTitulo("");
@@ -69,454 +68,83 @@ export default function KanbanBoard({
     setSlug("");
     setAffinity("");
     setNotas("");
+    setFormOpen(false);
+  }
+
+  function resetBoard() {
+    if (window.confirm("¿Vaciar el tablero? Esta acción no se puede deshacer.")) onReset();
   }
 
   return (
-    <section
-      id="embudo"
-       aria-label="Seguimiento de postulaciones"
-      className="mt-24 border-t-2 border-black pt-12 dark:border-[#333]"
-    >
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-         Seguimiento de postulaciones
-      </p>
-      <div className="mt-4 grid grid-cols-12 gap-6">
-        <div className="col-span-12 md:col-span-8">
-          <h2 className="text-2xl font-bold tracking-tight md:text-3xl">
-             Organiza tus postulaciones
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-600 text-pretty dark:text-neutral-400">
-            Mueve cada oferta por las etapas — Guardado, CV Optimizado, Postulado,
-            Entrevista y Rechazado — para no perder el hilo de tus aplicaciones.
-            Se guarda solo en este navegador. No requiere cuenta.
-          </p>
+    <section aria-label="Tablero de postulaciones" className="px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+      <div className="flex flex-col gap-3 border border-ui-border bg-surface p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+        <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-content-muted">
+          {hydrated ? `${items.length} ofertas en seguimiento` : "Cargando postulaciones"}
+        </p>
+        <div className="flex gap-2">
+          <button type="button" onClick={() => setFormOpen((open) => !open)} className="min-h-11 flex-1 bg-content px-4 font-mono text-[10px] font-bold uppercase tracking-widest text-on-accent transition-colors hover:bg-accent sm:flex-none">
+            {formOpen ? "Cerrar" : "+ Agregar postulación"}
+          </button>
+          {items.length > 0 && <button type="button" onClick={resetBoard} className="min-h-11 border border-ui-border-strong bg-surface px-4 font-mono text-[10px] font-semibold uppercase tracking-widest text-content transition-colors hover:bg-accent hover:text-on-accent">Vaciar</button>}
         </div>
       </div>
 
-      <form
-        onSubmit={handleSubmit}
-        className="mt-10 grid grid-cols-12 gap-px border border-black bg-black dark:border-neutral-800 dark:bg-neutral-800"
-         aria-label="Añadir oferta al seguimiento"
-      >
-        <Field className="col-span-12 bg-white p-4 md:col-span-4 dark:bg-neutral-900">
-          <label
-            htmlFor="kan-titulo"
-            className="text-[11px] font-semibold uppercase tracking-widest"
-          >
-            Título *
+      {formOpen && (
+        <form onSubmit={submit} className="mt-3 grid gap-px border border-ui-border bg-ui-border sm:grid-cols-2 lg:grid-cols-4" aria-label="Añadir postulación">
+          <Input label="Título *" value={titulo} onChange={setTitulo} placeholder="Ej. Analista de datos" />
+          <Input label="Empresa *" value={empresa} onChange={setEmpresa} placeholder="Ej. Empresa" />
+          <Input label="Slug de vacante" value={slug} onChange={setSlug} placeholder="ver-vacante" />
+          <Input label="Afinidad (%)" value={affinity} onChange={(value) => setAffinity(value.replace(/[^0-9]/g, ""))} placeholder="0-100" inputMode="numeric" />
+          <label className="bg-surface p-3 sm:col-span-2 lg:col-span-3">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-content-muted">Notas</span>
+            <input value={notas} onChange={(event) => setNotas(event.target.value)} placeholder="Contacto, fecha o recordatorio" className="mt-2 min-h-10 w-full border-b border-ui-border bg-transparent pb-1 text-sm text-content outline-none placeholder:text-content-subtle focus:border-accent" />
           </label>
-          <input
-            id="kan-titulo"
-            value={titulo}
-            onChange={(e) => setTitulo(e.target.value)}
-            placeholder="p. ej. Backend Engineer (Python)"
-            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
-          />
-        </Field>
-        <Field className="col-span-12 bg-white p-4 md:col-span-3 dark:bg-neutral-900">
-          <label
-            htmlFor="kan-empresa"
-            className="text-[11px] font-semibold uppercase tracking-widest"
-          >
-            Empresa *
-          </label>
-          <input
-            id="kan-empresa"
-            value={empresa}
-            onChange={(e) => setEmpresa(e.target.value)}
-            placeholder="p. ej. Nube Corp"
-            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
-          />
-        </Field>
-        <Field className="col-span-12 bg-white p-4 md:col-span-2 dark:bg-neutral-900">
-          <label
-            htmlFor="kan-slug"
-            className="text-[11px] font-semibold uppercase tracking-widest"
-          >
-            Slug de oferta
-          </label>
-          <input
-            id="kan-slug"
-            value={slug}
-            onChange={(e) => setSlug(e.target.value)}
-            placeholder="ver-vacante"
-            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
-          />
-        </Field>
-        <Field className="col-span-12 bg-white p-4 md:col-span-3 dark:bg-neutral-900">
-          <label
-            htmlFor="kan-affinity"
-            className="text-[11px] font-semibold uppercase tracking-widest"
-          >
-            Afinidad (%)
-          </label>
-          <input
-            id="kan-affinity"
-            inputMode="numeric"
-            value={affinity}
-            onChange={(e) => setAffinity(e.target.value.replace(/[^0-9]/g, ""))}
-            placeholder="0–100"
-            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm tabular-nums outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
-          />
-        </Field>
-        <Field className="col-span-12 bg-white p-4 dark:bg-neutral-900">
-          <label
-            htmlFor="kan-notas"
-            className="text-[11px] font-semibold uppercase tracking-widest"
-          >
-            Notas
-          </label>
-          <input
-            id="kan-notas"
-            value={notas}
-            onChange={(e) => setNotas(e.target.value)}
-            placeholder="Contacto, fecha, recordatorio…"
-            className="mt-2 min-h-11 w-full border-b border-black bg-transparent pb-1 text-sm outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:focus:ring-[#f5f5f5]"
-          />
-        </Field>
-        <div className="col-span-12 flex items-center gap-6 bg-white p-4 dark:bg-neutral-900">
-          <button
-            type="submit"
-            className="bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
-          >
-             Añadir a postulaciones →
-          </button>
-          {error && <p role="alert" className="text-sm font-medium text-[#e30613]">{error}</p>}
-        </div>
-      </form>
-
-      {!hydrated ? (
-           <p role="status" className="mt-12 text-sm text-neutral-500 dark:text-neutral-400">Cargando tus postulaciones…</p>
-      ) : items.length === 0 ? (
-        <p className="mt-12 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-          Aún no tienes ofertas en seguimiento. Añade una arriba o pulsa{" "}
-          <span className="font-semibold uppercase tracking-wide">Seguir</span> en{" "}
-          <Link href="/vacantes" className="font-semibold text-[#e30613] underline">
-            Buscar vacantes
-          </Link>{" "}
-          para guardar las que te interesen.
-        </p>
-      ) : (
-        <div className="mt-12 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {KANBAN_STATUS_ORDER.map((status) => (
-            <Column
-              key={status}
-              status={status}
-              items={items.filter((it) => it.status === status)}
-              onSlide={onSlide}
-              onRemove={onRemove}
-              onUpdateNotas={onUpdateNotas}
-              onSetAtsScore={onSetAtsScore}
-              dragId={dragId}
-              dragOver={dragOverStatus === status}
-              onDragStartCard={setDragId}
-              onDragEndCard={() => {
-                setDragId(null);
-                setDragOverStatus(null);
-              }}
-              onDragOverCol={(e) => {
-                e.preventDefault();
-                setDragOverStatus(status);
-              }}
-              onDragLeaveCol={() => setDragOverStatus(null)}
-              onDropCol={(id) => {
-                onMoveTo(id, status);
-                setDragId(null);
-                setDragOverStatus(null);
-              }}
-            />
-          ))}
-        </div>
+          <div className="flex items-end gap-3 bg-surface p-3">
+            <button type="submit" className="min-h-10 w-full bg-accent px-3 font-mono text-[10px] font-bold uppercase tracking-widest text-on-accent transition-colors hover:bg-content">Guardar</button>
+          </div>
+          {error && <p role="alert" className="bg-surface px-3 pb-3 font-mono text-xs text-danger sm:col-span-2 lg:col-span-4">{error}</p>}
+        </form>
       )}
 
-      {hydrated && items.length > 0 && (
-        <div className="mt-6 flex items-center justify-between gap-4">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-            {items.length} {items.length === 1 ? "oferta seguida" : "ofertas seguidas"} · solo en
-            este navegador
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              if (
-                typeof window !== "undefined" &&
-                window.confirm("¿Vaciar el seguimiento? No se puede deshacer.")
-              ) {
-                onReset();
-              }
-            }}
-            className="min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
-          >
-             Vaciar seguimiento
-          </button>
+      {!hydrated ? <p role="status" className="py-12 text-sm text-content-muted">Cargando tus postulaciones...</p> : items.length === 0 ? <EmptyState /> : <>
+        <div className="mt-5 flex gap-1 overflow-x-auto pb-2 lg:hidden">
+          {KANBAN_STATUS_ORDER.map((status) => <button key={status} type="button" aria-pressed={activeStatus === status} onClick={() => setActiveStatus(status)} className={`min-h-11 shrink-0 border px-3 text-sm font-semibold ${activeStatus === status ? "border-content bg-content text-canvas" : "border-ui-border bg-surface text-content-muted"}`}>{STATUS_LABELS[status]} <span className="ml-1 tabular-nums">{items.filter((item) => item.status === status).length}</span></button>)}
         </div>
-      )}
+        <div className="hidden overflow-x-auto lg:block" role="region" aria-label="Columnas de postulaciones, desplazamiento horizontal" tabIndex={0}>
+        <div className="mt-3 hidden min-w-[1100px] grid-cols-5 border border-ui-border-strong bg-ui-border lg:grid">
+          {KANBAN_STATUS_ORDER.map((status) => <Column key={status} status={status} items={items.filter((item) => item.status === status)} onSlide={onSlide} onMoveTo={onMoveTo} onRemove={onRemove} onUpdateNotas={onUpdateNotas} onSetAtsScore={onSetAtsScore} dragId={dragId} dragOver={dragOverStatus === status} onDragStart={setDragId} onDragEnd={() => { setDragId(null); setDragOverStatus(null); }} onDragOver={(event) => { event.preventDefault(); setDragOverStatus(status); }} onDragLeave={() => setDragOverStatus(null)} onDrop={(id) => { onMoveTo(id, status); setDragId(null); setDragOverStatus(null); }} />)}
+        </div>
+        </div>
+        <div className="mt-3 lg:hidden"><Column status={activeStatus} items={items.filter((item) => item.status === activeStatus)} onSlide={onSlide} onMoveTo={onMoveTo} onRemove={onRemove} onUpdateNotas={onUpdateNotas} onSetAtsScore={onSetAtsScore} dragId={dragId} dragOver={false} onDragStart={setDragId} onDragEnd={() => setDragId(null)} onDragOver={() => {}} onDragLeave={() => {}} onDrop={() => {}} /></div>
+      </>}
+      <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-widest text-content-subtle">{hydrated ? `${items.length} ${items.length === 1 ? "oferta seguida" : "ofertas seguidas"}` : ""} · solo en este navegador</p>
     </section>
   );
 }
 
-function Field({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
-  return <div className={className}>{children}</div>;
+function Input({ label, value, onChange, placeholder, inputMode }: { label: string; value: string; onChange: (value: string) => void; placeholder: string; inputMode?: "numeric" }) {
+  return <label className="bg-surface p-3"><span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-content-muted">{label}</span><input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} inputMode={inputMode} className="mt-2 min-h-10 w-full border-b border-ui-border bg-transparent pb-1 text-sm text-content outline-none placeholder:text-content-subtle focus:border-accent" /></label>;
 }
 
-type ColumnProps = {
-  status: KanbanStatus;
-  items: KanbanItem[];
-  onSlide: SlideHandler;
-  onRemove: (id: string) => void;
-  onUpdateNotas: (id: string, notas: string) => void;
-  onSetAtsScore: (id: string, score: number) => void;
-  dragId: string | null;
-  dragOver: boolean;
-  onDragStartCard: (id: string) => void;
-  onDragEndCard: () => void;
-  onDragOverCol: (e: React.DragEvent) => void;
-  onDragLeaveCol: () => void;
-  onDropCol: (id: string) => void;
-};
-
-function Column({
-  status,
-  items,
-  onSlide,
-  onRemove,
-  onUpdateNotas,
-  onSetAtsScore,
-  dragId,
-  dragOver,
-  onDragStartCard,
-  onDragEndCard,
-  onDragOverCol,
-  onDragLeaveCol,
-  onDropCol,
-}: ColumnProps) {
-  return (
-    <div
-      onDragOver={onDragOverCol}
-      onDragLeave={onDragLeaveCol}
-      onDrop={(e) => {
-        e.preventDefault();
-        const id = e.dataTransfer.getData("text/plain");
-        if (id) onDropCol(id);
-      }}
-      className={`border border-black bg-white p-4 transition-colors dark:border-[#333] dark:bg-neutral-900 ${
-        dragOver ? "outline outline-2 outline-[#e30613]" : ""
-      }`}
-    >
-      <header className="flex items-baseline justify-between border-b border-black pb-2 dark:border-[#333]">
-        <h3 className="text-[11px] font-semibold uppercase tracking-widest">
-          {STATUS_LABELS[status]}
-        </h3>
-        <span className="text-sm font-bold tabular-nums">{items.length}</span>
-      </header>
-      {items.length === 0 ? (
-        <div className="mt-3 flex h-24 flex-col items-center justify-center gap-1 border border-dashed border-neutral-400 p-3 text-[11px] uppercase tracking-widest text-neutral-600 dark:border-neutral-700 dark:text-neutral-400">
-          Suelta ofertas aquí
-        </div>
-      ) : (
-        <ul className="mt-3 space-y-3">
-          {items.map((it) => (
-            <Card
-              key={it.id}
-              item={it}
-              onSlide={onSlide}
-              onRemove={onRemove}
-              onUpdateNotas={onUpdateNotas}
-              onSetAtsScore={onSetAtsScore}
-              draggable={true}
-              onDragStartCard={() => {
-                onDragStartCard(it.id);
-              }}
-              onDragEndCard={onDragEndCard}
-              isDragging={dragId === it.id}
-            />
-          ))}
-        </ul>
-      )}
-    </div>
-  );
+function EmptyState() {
+  return <div className="mt-5 border border-dashed border-ui-border-strong bg-surface px-5 py-12 text-center"><p className="font-mono text-xs font-semibold uppercase tracking-widest text-content">Sin ofertas en seguimiento</p><p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-content-muted">Añade una postulación o usa <Link href="/vacantes" className="text-accent underline">Buscar vacantes</Link> para seguir una oferta.</p></div>;
 }
 
-function Card({
-  item,
-  onSlide,
-  onRemove,
-  onUpdateNotas,
-  onSetAtsScore,
-  draggable,
-  onDragStartCard,
-  onDragEndCard,
-  isDragging,
-}: {
-  item: KanbanItem;
-  onSlide: SlideHandler;
-  onRemove: (id: string) => void;
-  onUpdateNotas: (id: string, notas: string) => void;
-  onSetAtsScore: (id: string, score: number) => void;
-  draggable: boolean;
-  onDragStartCard: () => void;
-  onDragEndCard: () => void;
-  isDragging: boolean;
-}) {
-  const [editingNotas, setEditingNotas] = useState(item.notas ?? "");
-  const [scoreDraft, setScoreDraft] = useState(item.atsScore?.toString() ?? "");
-  const [showNotas, setShowNotas] = useState(item.notas !== undefined);
-  const [showScoreInput, setShowScoreInput] = useState(item.atsScore !== undefined);
-  const prev = prevStatus(item.status);
+type ColumnProps = Omit<BoardProps, "items" | "hydrated" | "onAdd" | "onReset"> & { status: KanbanStatus; items: KanbanItem[]; dragId: string | null; dragOver: boolean; onDragStart: (id: string) => void; onDragEnd: () => void; onDragOver: (event: DragEvent<HTMLDivElement>) => void; onDragLeave: () => void; onDrop: (id: string) => void };
+
+function Column({ status, items, onSlide, onMoveTo, onRemove, onUpdateNotas, onSetAtsScore, dragId, dragOver, onDragStart, onDragEnd, onDragOver, onDragLeave, onDrop }: ColumnProps) {
+  const interview = status === "entrevista";
+  return <div onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={(event) => { event.preventDefault(); const id = event.dataTransfer.getData("text/plain"); if (id) onDrop(id); }} className={`min-h-96 p-2 ${dragOver ? "bg-surface-raised" : "bg-canvas"}`}><header className={`flex items-center justify-between border-b px-2 py-3 ${interview ? "border-accent bg-surface-raised" : "border-ui-border-strong bg-surface"}`}><h2 className={`font-mono text-[10px] font-bold uppercase tracking-wider ${interview ? "text-accent" : "text-content"}`}>{String(KANBAN_STATUS_ORDER.indexOf(status) + 1).padStart(2, "0")}. {STATUS_LABELS[status]}</h2><span className={`border px-1.5 py-0.5 font-mono text-[10px] ${interview ? "border-accent bg-accent text-on-accent" : "border-ui-border-strong bg-surface-raised text-content"}`}>{items.length.toString().padStart(2, "0")}</span></header>{items.length === 0 ? <p className="m-2 border border-dashed border-ui-border p-5 text-center font-mono text-[10px] uppercase tracking-wider text-content-subtle">Sin ofertas en esta etapa</p> : <ul className="space-y-2 p-2">{items.map((item) => <Card key={item.id} item={item} onSlide={onSlide} onMoveTo={onMoveTo} onRemove={onRemove} onUpdateNotas={onUpdateNotas} onSetAtsScore={onSetAtsScore} isDragging={dragId === item.id} onDragStart={() => onDragStart(item.id)} onDragEnd={onDragEnd} />)}</ul>}</div>;
+}
+
+function Card({ item, onSlide, onMoveTo, onRemove, onUpdateNotas, onSetAtsScore, isDragging, onDragStart, onDragEnd }: { item: KanbanItem; onSlide: BoardProps["onSlide"]; onMoveTo: BoardProps["onMoveTo"]; onRemove: BoardProps["onRemove"]; onUpdateNotas: BoardProps["onUpdateNotas"]; onSetAtsScore: BoardProps["onSetAtsScore"]; isDragging: boolean; onDragStart: () => void; onDragEnd: () => void }) {
+  const [notesOpen, setNotesOpen] = useState(item.notas !== undefined);
+  const [scoreOpen, setScoreOpen] = useState(item.atsScore !== undefined);
+  const [notes, setNotes] = useState(item.notas ?? "");
+  const [score, setScore] = useState(item.atsScore?.toString() ?? "");
   const next = nextStatus(item.status);
-  const highlight =
-    (item.affinity !== undefined && item.affinity >= HIGHLIGHT_THRESHOLD) ||
-    (item.atsScore !== undefined && item.atsScore >= HIGHLIGHT_THRESHOLD);
+  const prev = prevStatus(item.status);
+  const highlight = (item.affinity ?? 0) >= HIGHLIGHT_THRESHOLD || (item.atsScore ?? 0) >= HIGHLIGHT_THRESHOLD;
 
-  function commitScore() {
-    const n = Number(scoreDraft);
-    onSetAtsScore(item.id, scoreDraft === "" ? NaN : n);
-  }
-
-  return (
-    <li
-      draggable={draggable}
-      onDragStart={(e) => {
-        e.dataTransfer.setData("text/plain", item.id);
-        e.dataTransfer.effectAllowed = "move";
-        onDragStartCard();
-      }}
-      onDragEnd={onDragEndCard}
-      className={`border border-black border-l-4 border-l-transparent bg-white p-3 dark:border-[#333] dark:bg-neutral-900 ${
-        highlight ? "border-l-[#e30613]" : ""
-      } ${isDragging ? "opacity-30" : ""} cursor-grab active:cursor-grabbing`}
-    >
-      <div className="flex items-baseline justify-between gap-2">
-        <h4 className="text-sm font-bold tracking-tight">{item.titulo}</h4>
-        {item.affinity !== undefined && (
-          <span className="shrink-0 text-lg font-bold tabular-nums text-[#e30613]">
-            {Math.round(item.affinity)}%
-          </span>
-        )}
-      </div>
-      <p className="mt-0.5 text-xs text-neutral-600 dark:text-neutral-400">{item.empresa}</p>
-
-      {item.slug && (
-        <Link
-          href={`/ofertas/${item.slug}`}
-          prefetch={false}
-          className="mt-2 inline-block text-[11px] font-semibold uppercase tracking-widest text-[#e30613] hover:underline"
-        >
-          Ver vacante →
-        </Link>
-      )}
-
-      {item.atsScore !== undefined && (
-        <p className="mt-2 text-[11px] uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-          ATS optimizado:{" "}
-          <span className="font-bold tabular-nums">{item.atsScore}/100</span>
-        </p>
-      )}
-
-      {showNotas && (
-        <>
-          <label htmlFor={`notas-${item.id}`} className="sr-only">
-            Notas de {item.titulo}
-          </label>
-          <textarea
-            id={`notas-${item.id}`}
-            value={editingNotas}
-            onChange={(e) => setEditingNotas(e.target.value)}
-            onBlur={() => {
-              if (editingNotas.trim() !== (item.notas ?? "")) onUpdateNotas(item.id, editingNotas);
-            }}
-            rows={2}
-            placeholder="Notas…"
-            className="mt-3 w-full resize-y border border-black bg-white p-2 text-xs leading-relaxed text-neutral-700 outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:text-neutral-300 dark:focus:ring-[#f5f5f5]"
-          />
-        </>
-      )}
-
-      {!showNotas && (
-        <button
-          type="button"
-          onClick={() => setShowNotas(true)}
-          aria-label={`Añadir nota a "${item.titulo}"`}
-          className="mt-3 min-h-11 text-[11px] font-semibold uppercase tracking-widest text-neutral-500 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:text-neutral-400"
-        >
-          + Nota
-        </button>
-      )}
-
-      {showScoreInput && (
-        <div className="mt-2">
-          <span className="block text-[11px] font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
-            Score ATS optimizado
-          </span>
-          <div className="mt-1 flex items-end gap-1.5">
-            <input
-              id={`score-${item.id}`}
-              inputMode="numeric"
-              value={scoreDraft}
-              onChange={(e) => setScoreDraft(e.target.value.replace(/[^0-9]/g, ""))}
-              placeholder={item.atsScore?.toString() ?? "0–100"}
-              className="min-h-11 w-full flex-1 border border-black bg-white px-3 py-2 text-sm tabular-nums outline-none focus:ring-2 focus:ring-black dark:border-[#333] dark:bg-[#111111] dark:focus:ring-[#f5f5f5]"
-            />
-            <button
-              type="button"
-              onClick={commitScore}
-              aria-label={`Guardar score ATS optimizado de "${item.titulo}"`}
-              className="shrink-0 min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
-            >
-              Guardar
-            </button>
-          </div>
-        </div>
-      )}
-
-      {!showScoreInput && (
-        <button
-          type="button"
-          onClick={() => setShowScoreInput(true)}
-          aria-label={`Puntuar "${item.titulo}" con un score ATS optimizado`}
-          className="mt-2 min-h-11 text-[11px] font-semibold uppercase tracking-widest text-neutral-500 hover:text-[#e30613] focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:text-neutral-400"
-        >
-          + Score ATS
-        </button>
-      )}
-
-      <div className="mt-3 flex items-center gap-1">
-        <button
-          type="button"
-          onClick={() => prev && onSlide(item.id, "prev")}
-          disabled={!prev}
-          aria-label={`Mover "${item.titulo}" a ${prev ? STATUS_LABELS[prev] : "ninguna"}`}
-          className="min-h-11 border border-black px-3 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-20 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          onClick={() => next && onSlide(item.id, "next")}
-          disabled={!next}
-          aria-label={`Mover "${item.titulo}" a ${next ? STATUS_LABELS[next] : "ninguna"}`}
-          className="min-h-11 border border-black px-3 py-1 text-xs font-semibold transition-colors hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 disabled:opacity-20 dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a]"
-        >
-          →
-        </button>
-        {next === null && (
-          <span className="ml-1 text-[10px] uppercase tracking-widest opacity-60">final</span>
-        )}
-        <button
-          type="button"
-          onClick={() => onRemove(item.id)}
-           aria-label={`Eliminar "${item.titulo}" del seguimiento`}
-          className="ml-auto min-h-11 border border-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest transition-colors hover:bg-[#e30613] hover:text-white focus-visible:outline-2 focus-visible:outline-[#e30613] focus-visible:outline-offset-2 dark:border-[#333]"
-        >
-          Quitar
-        </button>
-      </div>
-    </li>
-  );
+  return <li draggable onDragStart={(event) => { event.dataTransfer.setData("text/plain", item.id); event.dataTransfer.effectAllowed = "move"; onDragStart(); }} onDragEnd={onDragEnd} className={`border bg-surface p-3 ${highlight ? "border-accent" : "border-ui-border-strong"} ${isDragging ? "opacity-30" : ""}`}><div className="flex items-start justify-between gap-2"><p className="font-mono text-[9px] uppercase tracking-wider text-content-subtle">Etapa {String(KANBAN_STATUS_ORDER.indexOf(item.status) + 1).padStart(2, "0")}</p>{item.affinity !== undefined && <span className={`border px-1.5 py-0.5 font-mono text-[10px] font-bold ${highlight ? "border-accent bg-accent text-on-accent" : "border-ui-border-strong bg-surface-raised text-content"}`}>MATCH {Math.round(item.affinity)}%</span>}</div><h3 className="mt-2 text-sm font-bold leading-tight text-content">{item.titulo}</h3><p className="mt-1 text-xs text-content-muted">{item.empresa}</p>{item.slug && <Link href={`/ofertas/${item.slug}`} prefetch={false} className="mt-2 inline-block font-mono text-[10px] uppercase tracking-wider text-accent hover:underline">Ver vacante</Link>}{notesOpen && <textarea value={notes} onChange={(event) => setNotes(event.target.value)} onBlur={() => onUpdateNotas(item.id, notes)} rows={2} placeholder="Notas" className="mt-3 w-full border border-ui-border bg-canvas p-2 text-xs text-content outline-none placeholder:text-content-subtle focus:border-accent" />}{scoreOpen && <div className="mt-2 flex gap-1"><input value={score} onChange={(event) => setScore(event.target.value.replace(/[^0-9]/g, ""))} inputMode="numeric" placeholder="Score ATS" className="min-h-9 min-w-0 flex-1 border border-ui-border bg-canvas px-2 font-mono text-xs text-content outline-none placeholder:text-content-subtle focus:border-accent" /><button type="button" onClick={() => onSetAtsScore(item.id, score === "" ? NaN : Number(score))} className="border border-ui-border-strong px-2 font-mono text-[9px] uppercase text-content transition-colors hover:bg-content hover:text-on-accent">Guardar</button></div>}<div className="mt-3 grid grid-cols-2 gap-1 border-t border-ui-border pt-2"><button type="button" onClick={() => setNotesOpen((open) => !open)} className="min-h-9 border border-ui-border-strong px-2 font-mono text-[9px] uppercase text-content transition-colors hover:bg-surface-raised">{notesOpen ? "Ocultar notas" : "Notas"}</button><button type="button" onClick={() => setScoreOpen((open) => !open)} className="min-h-9 border border-ui-border-strong px-2 font-mono text-[9px] uppercase text-content transition-colors hover:bg-surface-raised">{scoreOpen ? "Ocultar score" : "Score ATS"}</button>{prev && <button type="button" onClick={() => onSlide(item.id, "prev")} className="min-h-9 border border-ui-border px-2 font-mono text-[9px] uppercase text-content-muted transition-colors hover:border-ui-border-strong hover:text-content">Anterior</button>}{next && <button type="button" onClick={() => onSlide(item.id, "next")} className="min-h-9 bg-content px-2 font-mono text-[9px] uppercase text-on-accent transition-colors hover:bg-accent">Siguiente</button>}{!next && <button type="button" onClick={() => onMoveTo(item.id, KANBAN_STATUS_ORDER[0])} className="min-h-9 border border-ui-border px-2 font-mono text-[9px] uppercase text-content-muted transition-colors hover:border-ui-border-strong hover:text-content">Reabrir</button>}</div><button type="button" onClick={() => onRemove(item.id)} className="mt-2 font-mono text-[9px] uppercase tracking-wider text-content-muted underline transition-colors hover:text-danger">Eliminar</button></li>;
 }
