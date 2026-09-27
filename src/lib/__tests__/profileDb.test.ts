@@ -20,6 +20,14 @@ describe("profileDb", () => {
     await expect(getProfile("uid-x")).resolves.toBeNull();
   });
 
+  it("reports unavailable storage rather than an absent profile and retries initialization", async () => {
+    queryMock.mockRejectedValueOnce(new Error("Connection unavailable"));
+    await expect(getProfile("uid-x")).rejects.toThrow("DB no disponible");
+    queryMock.mockResolvedValue({ rows: [] });
+    await expect(getProfile("uid-x")).resolves.toBeNull();
+    expect(queryMock).toHaveBeenCalledTimes(3);
+  });
+
   it("reads a stored source and structured profile", async () => {
     const profile = buildCvProfile("Ingeniero con experiencia en Node.js");
     queryMock.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({

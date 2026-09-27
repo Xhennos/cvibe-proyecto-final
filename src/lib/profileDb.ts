@@ -30,7 +30,7 @@ async function ensureTable(): Promise<boolean> {
 }
 
 export async function getProfile(uid: string, userId?: string): Promise<{ sourceText: string; profile: CvProfile } | null> {
-  if (!(await ensureTable())) return null;
+  if (!(await ensureTable())) throw new Error("DB no disponible");
   const result = await getPool().query(
     "SELECT source_text, profile FROM user_profiles WHERE uid = $1 OR user_id = $2 ORDER BY CASE WHEN user_id = $2 THEN 0 ELSE 1 END LIMIT 1",
     [uid, userId ?? null]
