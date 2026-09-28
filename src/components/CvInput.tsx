@@ -55,7 +55,7 @@ export default function CvInput({ value, onChange, wide, onSample }: Props) {
             <CvUploadButton onText={onChange} onError={setError} compact />
             {onSample && (
               <button type="button" onClick={onSample} className="min-h-11 border border-ui-border bg-surface px-3 py-1 text-sm font-semibold text-content-muted transition-colors hover:bg-surface-raised hover:text-content">
-                Ejemplo
+                Cargar ejemplo
               </button>
             )}
           </div>
