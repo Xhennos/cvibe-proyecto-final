@@ -1,6 +1,8 @@
 # 🚀 Proyecto: Generador de CVs IA (Optimizado para Nicho y SEO)
 ## Documento Maestro de Arquitectura y Especificaciones V2
 
+> **Estado documental:** roadmap base de Fase 1-4. Precios, límites, modelos, stack y capacidades actuales se validan contra el repositorio, `03-API.md`, ADRs y specs aprobadas en `docs/specs/`; no asumir que los ejemplos históricos de este documento siguen vigentes.
+
 ## 📌 Visión General
 Plataforma Micro-SaaS hiper-enfocada inicialmente en un nicho específico (ej. Perfiles de Ingeniería de Software, Arquitectura de Sistemas, Remoto). La herramienta no "crea" un CV genérico desde cero, sino que actúa como un **Optimizador ATS (Applicant Tracking System)**. 
 

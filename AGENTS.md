@@ -24,6 +24,13 @@ Memory structure:
 
 Source docs are also in-repo: `docs/agent.md` (AI agent spec: prompts, JSON schema, rules, edge cases) and `docs/Proyecto_CV_AI_Roadmap_V2_SEO.md` (4-phase roadmap).
 
+## Specification-driven development
+
+- Before changing a product flow, UI surface, API contract, persistence, payments, or authentication, create a concise approved specification in `docs/specs/` using `docs/specs/TEMPLATE.md`.
+- The specification defines the user outcome, non-goals, real data/claims, affected routes, acceptance criteria, visual states, and verification matrix. For mobile UI, include a physical-device check when the change affects touch, browser chrome, safe areas, Clerk, upload, or keyboard behavior.
+- Implement only the approved scope. Update the spec's verification section, `03-API.md` for API changes, the ADR log for significant decisions, and `04-Pendientes.md` when work closes.
+- `docs/agent.md` and `docs/Proyecto_CV_AI_Roadmap_V2_SEO.md` are Phase-1 baselines. The repository, `03-API.md`, ADRs, and approved specs take precedence for current behavior.
+
 ## Memory maintenance rules
 
 1. **Start of session**: read `00-Index.md` + `01-Contexto.md`.
@@ -42,6 +49,8 @@ npm run check   # lint + unit tests + production build
 
 Never commit if `npm run check` fails.
 
+Deploying a dirty worktree requires the user's explicit request. Record the deployment URL, custom alias, deployed worktree state, and the follow-up commit/push in the session note and backlog.
+
 ## Code conventions
 
 - **No code comments** unless explicitly requested — the code should be self-explanatory.
@@ -54,6 +63,6 @@ Never commit if `npm run check` fails.
 ## Security
 
 - `GEMINI_API_KEY` lives only in `.env.local` (gitignored). Never log it, never hardcode it, never commit it.
-- Logs without PII: only `[optimize] score=X changelog=Y` and `[fetch-job] chars=N`.
+- Logs must not contain CV text, job text, email, names, secrets, or other PII. Keep only operational aggregates/identifiers permitted by the current handlers and document any new log format.
 - `fetch-job` must keep the SSRF blocklist (internal/loopback hosts) — see `03-API.md` and its tests.
 - Do not introduce new dependencies without checking cost/necessity first (budget $0).
