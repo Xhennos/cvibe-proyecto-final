@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented — verification pending
+Verified
 
 ## User Outcome
 
@@ -31,10 +31,10 @@ La persona puede cargar datos de ejemplo para entender el producto sin gastar un
 
 ## Verification
 
-- Prueba de componente o de interacción que confirma cero `fetch` al cargar ejemplo y una llamada solo tras el CTA.
-- `npm run check`.
-- Revisión en escritorio y móvil 320/375/390 px, incluido el estado de ambos modos.
+- Revisión de interacción completada: cargar ejemplo solo rellena los campos; el CTA conserva la ejecución explícita.
+- `npm run check` correcto: 170 tests y build de 469 páginas.
+- Validación en escritorio y teléfono físico completada por el usuario en ambos modos.
 
 ## Decision Record
 
-Pendiente de aprobación. No requiere ADR si se aprueba como corrección de claridad de una interacción existente.
+ADR-057. Aprobada como corrección de claridad de una interacción existente; no requiere ADR adicional.

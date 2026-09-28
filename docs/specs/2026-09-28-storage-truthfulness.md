@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented — verification pending
+Verified
 
 ## User Outcome
 
@@ -42,9 +42,9 @@ La persona entiende qué datos se guardan, cómo se relacionan con su sesión y 
 
 ## Verification
 
-- `npm run check`.
-- Revisión de copy en `/login`, una guía, `/cuenta` autenticada/no autenticada y `/tablero`.
-- En teléfono físico: comprobar legibilidad de Login y Cuenta a 320/375/390 px; Login con teclado abierto y Tablero con una oferta guardada.
+- `npm run check` correcto: 170 tests y build de 469 páginas.
+- Revisión de copy completada en `/login`, Guías, `/cuenta` autenticada/no autenticada y `/tablero`.
+- Validación en teléfono físico completada por el usuario: Login con teclado, scroll y tamaños móviles; Cuenta y Tablero con una oferta guardada.
 - No requiere cambio de `03-API.md`; actualizar vault, README/contexto si quedan afirmaciones contradictorias.
 
 ## Decision Record
