@@ -287,6 +287,14 @@ body {
   box-shadow: 0 1px 0 rgb(245 245 245 / 0.12), 0 10px 32px rgb(255 59 48 / 0.14);
 }
 
+.login-page .cl-rootBox,
+.login-page .cl-cardBox,
+.login-page .cl-card {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
 @media (max-width: 767px) {
   .site-header {
     box-shadow: 0 1px 0 rgb(17 17 17 / 0.12), 0 8px 24px rgb(227 6 19 / 0.12);

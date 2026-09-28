@@ -28,9 +28,9 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f4f1ed] px-4 py-6 dark:bg-[#0a0a0a] sm:px-8 sm:py-10">
+    <main className="login-page relative min-h-[100dvh] overflow-x-hidden bg-[#f4f1ed] px-3 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] dark:bg-[#0a0a0a] sm:min-h-screen sm:px-8 sm:py-10">
       <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#e30613] opacity-10 blur-3xl dark:opacity-20" />
-      <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl items-center gap-8 lg:grid-cols-[1fr_440px] lg:gap-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-6 sm:min-h-[calc(100vh-5rem)] sm:gap-8 lg:grid-cols-[1fr_440px] lg:gap-20">
         <section className="hidden lg:block">
            <Link href="/" className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">CVibe</Link>
           <p className="mt-16 max-w-xl text-[clamp(3.5rem,7vw,6.8rem)] font-black leading-[0.86] tracking-[-0.08em] text-[#111111] dark:text-[#f5f5f5]">
@@ -50,15 +50,14 @@ export default function LoginPage() {
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-md">
-          <div className="mb-6 flex items-center justify-between lg:hidden">
+        <section className="mx-auto w-[calc(100%-0.75rem)] min-w-0 max-w-md sm:w-full">
+          <div className="mb-4 flex items-center sm:mb-6 lg:hidden">
           <Link href="/" className="text-xs font-bold uppercase tracking-[0.22em] text-[#e30613]">CVibe</Link>
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-neutral-500">Tu espacio de trabajo</span>
           </div>
-          <div className="border border-black bg-white p-5 shadow-[10px_10px_0_#e30613] dark:border-[#737373] dark:bg-[#111111] dark:shadow-[10px_10px_0_#7f1d1d] sm:p-8">
+          <div className="mr-1.5 border border-black bg-white p-4 shadow-[6px_6px_0_#e30613] dark:border-[#737373] dark:bg-[#111111] dark:shadow-[6px_6px_0_#7f1d1d] sm:mr-0 sm:p-8 sm:shadow-[10px_10px_0_#e30613] sm:dark:shadow-[10px_10px_0_#7f1d1d]">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Tu espacio de trabajo</p>
-            <h1 className="mt-3 text-3xl font-black tracking-tight text-[#111111] dark:text-[#f5f5f5]">Entra a tu perfil.</h1>
-            <p className="mt-3 mb-8 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+            <h1 className="mt-2 text-2xl font-black tracking-tight text-[#111111] dark:text-[#f5f5f5] sm:mt-3 sm:text-3xl">Entra a tu perfil.</h1>
+            <p className="mt-2 mb-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:mt-3 sm:mb-8">
               Recupera tu CV guardado, tus créditos y todo lo que ya has preparado para tus postulaciones.
             </p>
             <SignIn
@@ -70,7 +69,10 @@ export default function LoginPage() {
                   borderRadius: "0px",
                 },
                 elements: {
-                  card: "w-full border-0 bg-transparent p-0 shadow-none",
+                  rootBox: "w-full min-w-0",
+                  cardBox: "w-full min-w-0",
+                  card: "w-full min-w-0 border-0 bg-transparent p-0 shadow-none",
+                  main: "w-full min-w-0",
                   headerTitle: "tracking-tight",
                   formButtonPrimary: "bg-black hover:bg-[#E30613] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]",
                   footerActionLink: "text-[#b0000a] dark:text-[#ff3b30]",
@@ -80,7 +82,7 @@ export default function LoginPage() {
               }}
             />
           </div>
-          <p className="mt-6 text-center text-[10px] font-semibold uppercase tracking-widest text-neutral-500">
+          <p className="mt-4 text-center text-[10px] font-semibold uppercase tracking-widest text-neutral-500 sm:mt-6">
             Tus datos quedan asociados a tu cuenta de forma segura.
           </p>
         </section>
