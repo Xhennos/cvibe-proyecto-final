@@ -53,19 +53,62 @@ export async function extractPdfText(file: File): Promise<string> {
   const data = await file.arrayBuffer();
   const doc = await pdfjs.getDocument({ data }).promise;
 
-  let out = "";
-  for (let i = 1; i <= doc.numPages; i++) {
-    const page = await doc.getPage(i);
-    const content = await page.getTextContent();
-    const line = content.items
-      .map((it) => ("str" in it ? it.str : ""))
-      .join(" ");
-    out += line + "\n\n";
+  try {
+    const pages: string[] = [];
+    for (let i = 1; i <= doc.numPages; i++) {
+      const page = await doc.getPage(i);
+      const content = await page.getTextContent();
+      pages.push(pdfTextItemsToText(content.items));
+    }
+    return joinPdfPages(pages);
+  } finally {
+    await doc.destroy();
   }
+}
 
-  const text = out.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
-  if (text.length < 20) {
-    throw new Error("No se pudo extraer texto (¿PDF escaneado como imagen?)");
+type PdfTextItem = {
+  str: string;
+  hasEOL?: boolean;
+  transform?: number[];
+  width?: number;
+  height?: number;
+};
+
+export function pdfTextItemsToText(items: readonly (PdfTextItem | { type: string })[]): string {
+  let text = "";
+  let previous: PdfTextItem | null = null;
+  for (const item of items) {
+    if (!("str" in item)) continue;
+    if (item.str) {
+      let separator = "";
+      if (previous && !text.endsWith("\n")) {
+        if (previous.transform && item.transform) {
+          const differentBaseline = Math.abs(previous.transform[5] - item.transform[5]) > 2;
+          const gap = item.transform[4] - previous.transform[4] - (previous.width ?? 0);
+          separator = differentBaseline ? "\n" : gap > Math.max(20, (item.height ?? 10) * 2) ? "\t" : gap > 0.5 ? " " : "";
+        } else {
+          separator = " ";
+        }
+      }
+      text += separator + item.str;
+      previous = item;
+    }
+    if (item.hasEOL) {
+      text += "\n";
+      previous = null;
+    }
   }
+  return text.trim();
+}
+
+export function joinPdfPages(pages: readonly string[]): string {
+  if (pages.length === 0 || pages.every((page) => !page.trim())) {
+    throw new Error("No se pudo extraer texto. El PDF puede ser una imagen; no hay OCR. Pega el contenido de tu CV.");
+  }
+  if (pages.some((page) => !page.trim())) {
+    throw new Error("Hay páginas sin texto extraíble. No se importó un CV parcial; revisa el PDF o pega su contenido completo.");
+  }
+  const text = pages.join("\n\n").trim();
+  if (text.length < 20) throw new Error("El texto extraído es insuficiente. Revisa el PDF o pega el contenido completo de tu CV.");
   return text;
 }

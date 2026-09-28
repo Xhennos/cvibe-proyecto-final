@@ -1,3 +1,5 @@
+import type { CvSectionKind, CvSourceLine, CvSourceSection, CvSourceSnapshot, CvSourceWarning } from "./types";
+
 export type CvSection = {
   title: string;
   body: string[];
@@ -25,7 +27,7 @@ const SECTION_LABELS: Record<string, string> = {
   references: "Referencias",
 };
 
-const HEADER_PATTERNS: Array<[string, RegExp]> = [
+const HEADER_PATTERNS: Array<[CvSectionKind, RegExp]> = [
   ["summary", /^(?:perfil profesional|perfil|resumen profesional|resumen|objetivo profesional|objetivo|sumario|summary|profile|about me|about|acerca de m)\s*:?\s*$/i],
   ["experience", /^(?:experiencia laboral|experiencia profesional|historial laboral|trayectoria profesional|experiencia|trayectoria|empleos|empleo|trabajos|trabajo|work experience|professional experience|experience|career)\s*:?\s*$/i],
   ["education", /^(?:formacion academica|formación académica|educacion universitaria|educación universitaria|educacion|educación|formacion|formación|estudios|education|academic background)\s*:?\s*$/i],
@@ -39,7 +41,7 @@ const HEADER_PATTERNS: Array<[string, RegExp]> = [
 
 const SEARCH_KEYS = new Set(["header", "summary", "skills", "experience", "projects", "certifications"]);
 
-function detectSection(line: string): string | null {
+function detectSection(line: string): CvSectionKind | null {
   for (const [key, re] of HEADER_PATTERNS) {
     if (re.test(line)) return key;
   }
@@ -231,4 +233,53 @@ export function buildCvProfile(raw: string, referenceDate: Date = new Date()): C
   const promptText = `PERFIL ESTRUCTURADO DEL CV:\n${yearsLine}${skillsLine}\nSECCIONES DEL CV:\n${sectionsText}`.trim();
 
   return { sections, skills, experienceYears, searchText, cleanText, promptText };
+}
+
+export const CV_ANALYSIS_MAX_LENGTH = 15_000;
+
+export function normalizeCvSource(raw: unknown): string {
+  if (typeof raw !== "string") return "";
+  return raw.normalize("NFC").replace(/\r\n?/g, "\n")
+    .split("\n").map((line) => line.replace(/[ \t]+/g, " ").trim()).join("\n").trim();
+}
+
+export function createCvSourceSnapshot(raw: unknown): CvSourceSnapshot {
+  const text = normalizeCvSource(raw);
+  const lines: CvSourceLine[] = text ? text.split("\n").map((line, index) => Object.freeze({ id: `line-${index}`, text: line })) : [];
+  const sections: CvSourceSection[] = [];
+  let kind: CvSectionKind = "header";
+  let heading: CvSourceLine | null = null;
+  let body: CvSourceLine[] = [];
+  function finishSection() {
+    if (!heading && body.length === 0) return;
+    sections.push(Object.freeze({ id: `section-${sections.length}`, kind, heading, lines: Object.freeze(body) }));
+  }
+  for (const line of lines) {
+    const detected = detectSection(line.text);
+    if (detected) {
+      finishSection();
+      kind = detected;
+      heading = line;
+      body = [];
+    } else {
+      body.push(line);
+    }
+  }
+  finishSection();
+
+  const warnings: CvSourceWarning[] = [];
+  if (text.replace(/\s/g, "").length < 20) warnings.push("insufficient_text");
+  const headings = sections.filter((section) => section.heading);
+  if (headings.length === 0 || new Set(headings.map((section) => section.kind)).size !== headings.length) {
+    warnings.push("uncertain_structure");
+  }
+  const counts = new Map<string, number>();
+  for (const line of lines) {
+    if (line.text) counts.set(line.text, (counts.get(line.text) ?? 0) + 1);
+  }
+  if ((typeof raw === "string" && /\t| {4,}/.test(raw)) || lines.some((line) => /\uFFFD|\|/.test(line.text) || isPageArtifact(line.text)) || [...counts.values()].some((count) => count >= 3)) {
+    warnings.push("possible_layout_noise");
+  }
+  if (text.length > CV_ANALYSIS_MAX_LENGTH) warnings.push("analysis_truncated");
+  return Object.freeze({ version: 1, text, sections: Object.freeze(sections), warnings: Object.freeze(warnings) });
 }

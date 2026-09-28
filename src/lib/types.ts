@@ -44,3 +44,67 @@ export interface ScanResponse {
 export interface OptimizeError {
   error: string;
 }
+
+export type CvSectionKind = "header" | "summary" | "experience" | "education" | "skills" | "languages" | "projects" | "certifications" | "contact" | "references";
+
+export type CvSourceLine = Readonly<{
+  id: string;
+  text: string;
+}>;
+
+export type CvSourceSection = Readonly<{
+  id: string;
+  kind: CvSectionKind;
+  heading: CvSourceLine | null;
+  lines: readonly CvSourceLine[];
+}>;
+
+export type CvSourceWarning = "insufficient_text" | "uncertain_structure" | "possible_layout_noise" | "analysis_truncated";
+
+export type CvSourceSnapshot = Readonly<{
+  version: 1;
+  text: string;
+  sections: readonly CvSourceSection[];
+  warnings: readonly CvSourceWarning[];
+}>;
+
+export type CvChangeStatus = "verified" | "user_applied" | "unchanged" | "unmatched" | "ambiguous" | "conflict" | "protected" | "unverified" | "invalid";
+
+export type CvChangeDecision = Readonly<{
+  proposalIndex: number;
+  sourceLineId: string | null;
+  status: CvChangeStatus;
+}>;
+
+export type CvDocumentLine = CvSourceLine & Readonly<{
+  sourceText: string;
+  proposalIndex: number | null;
+}>;
+
+export type CvDocumentSection = Readonly<{
+  id: string;
+  kind: CvSectionKind;
+  heading: CvSourceLine | null;
+  lines: readonly CvDocumentLine[];
+}>;
+
+export type CvDocument = Readonly<{
+  source: CvSourceSnapshot;
+  sections: readonly CvDocumentSection[];
+  changes: readonly CvChangeDecision[];
+  pdfUnavailableReason: string | null;
+}>;
+
+export type OptimizeSubmission = Readonly<{
+  source: CvSourceSnapshot;
+  request: Readonly<OptimizeRequest>;
+}>;
+
+export type OptimizeResult = Omit<AtsResponse, "changelog"> & {
+  changelog: readonly Readonly<ChangelogEntry>[];
+  remaining?: number;
+  pdf_allowed?: boolean;
+  cover_letter_available?: boolean;
+  submission: OptimizeSubmission;
+  document: CvDocument;
+};

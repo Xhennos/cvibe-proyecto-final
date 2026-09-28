@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import CvUploadButton from "@/components/CvUploadButton";
 
 interface Props {
@@ -36,6 +36,7 @@ function countWords(text: string): number {
 
 export default function CvInput({ value, onChange, wide, onSample }: Props) {
   const [error, setError] = useState<string | null>(null);
+  const extractionHintId = useId();
   const skills = extractSkills(value);
   const wordCount = countWords(value);
 
@@ -64,10 +65,12 @@ export default function CvInput({ value, onChange, wide, onSample }: Props) {
               value={value}
               onChange={(e) => onChange(e.target.value)}
               aria-label="Contenido de tu CV"
+              aria-describedby={extractionHintId}
               placeholder="Pega aquí el contenido de tu currículum..."
               className="h-[280px] w-full resize-none rounded-none border border-ui-border bg-canvas p-4 font-mono text-xs leading-relaxed text-content placeholder:text-content-subtle transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none sm:h-[320px] lg:h-[300px]"
             />
           </div>
+          <p id={extractionHintId} className="text-xs leading-relaxed text-content-muted">Revisa el texto antes de enviarlo: columnas, tablas o páginas escaneadas pueden extraerse incompletas o fuera de orden. No usamos OCR ni reproducimos el diseño original.</p>
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ui-border pt-3">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="mr-1 font-mono text-[10px] uppercase text-content-subtle">Detectado:</span>

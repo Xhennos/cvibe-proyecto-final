@@ -1,28 +1,35 @@
 "use client";
 
 import { useState } from "react";
-import { TailoredCv } from "@/lib/types";
+import type { CvDocument } from "@/lib/types";
 
 export default function PdfButton({
-  cv,
-  sourceText = "",
+  document: cvDocument,
   locked,
   invert = false,
 }: {
-    cv: TailoredCv;
-    sourceText?: string;
+  document: CvDocument;
   locked?: boolean;
   invert?: boolean;
 }) {
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  if (cvDocument.pdfUnavailableReason) {
+    return (
+      <div className="flex min-w-0 flex-col gap-3">
+        <button disabled className="min-h-11 cursor-not-allowed border border-ui-border-strong px-4 py-3 text-sm font-semibold text-content-muted">PDF no disponible</button>
+        <p role="status" className="max-w-lg text-sm text-content-muted">{cvDocument.pdfUnavailableReason}</p>
+      </div>
+    );
+  }
+
   if (locked) {
     return (
       <div className="flex flex-col gap-3">
         <button
           disabled
-          className="cursor-not-allowed border border-ui-border-strong px-8 py-3 text-sm font-semibold uppercase tracking-widest text-content-muted"
+          className="min-h-11 cursor-not-allowed border border-ui-border-strong px-4 py-3 text-sm font-semibold uppercase tracking-widest text-content-muted"
         >
           Descargar PDF ↓ (bloqueado)
         </button>
@@ -44,13 +51,18 @@ export default function PdfButton({
         import("@react-pdf/renderer"),
         import("./CvPdf"),
       ]);
-       const blob = await pdf(<CvPdf cv={cv} sourceText={sourceText} />).toBlob();
+      const blob = await pdf(<CvPdf document={cvDocument} />).toBlob();
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = "cv-optimizado.pdf";
-      a.click();
-      URL.revokeObjectURL(url);
+      try {
+        document.body.appendChild(a);
+        a.click();
+      } finally {
+        a.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      }
     } catch {
       setError("No se pudo generar el PDF en tu dispositivo; copia el texto desde la vista previa.");
     } finally {
@@ -59,18 +71,18 @@ export default function PdfButton({
   }
 
   return (
-    <div className="flex flex-col items-start gap-3">
+    <div className="flex min-w-0 flex-col items-start gap-3">
       <button
         onClick={handleDownload}
         disabled={generating}
         aria-busy={generating}
-        className={`px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-30 enabled:active:translate-y-px ${
+        className={`min-h-11 max-w-full px-4 py-3 text-sm font-semibold uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-30 enabled:active:translate-y-px ${
           invert
             ? "bg-surface text-content enabled:hover:bg-accent enabled:hover:text-on-accent"
             : "bg-content text-canvas enabled:hover:bg-accent enabled:hover:text-on-accent"
         }`}
       >
-          {generating ? (
+        {generating ? (
           <span role="status" className="inline-flex items-center gap-2">
             <svg
               className="size-4 motion-safe:animate-spin"

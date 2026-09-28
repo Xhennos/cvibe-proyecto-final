@@ -83,6 +83,14 @@ describe("normalize", () => {
     });
     expect(n.technical_skill_gaps).toEqual(["42", ""]);
   });
+
+  it("ignores malformed experience containers and non-text summaries", () => {
+    const n = normalize({
+      ...validResponse,
+      tailored_cv: { professional_summary: { invented: true }, optimized_experience: { company: "Inventada" } } as unknown as AtsResponse["tailored_cv"],
+    });
+    expect(n.tailored_cv).toEqual({ professional_summary: "", optimized_experience: [] });
+  });
 });
 
 const validScan: ScanResponse = {

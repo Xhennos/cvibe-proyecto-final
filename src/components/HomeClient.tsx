@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AtsResponse, ScanResponse } from "@/lib/types";
+import { OptimizeResult, ScanResponse } from "@/lib/types";
+import { completeOptimizeSubmission, createOptimizeSubmission, cvDocumentText, reviewCvProposal, CV_SOURCE_WARNING_MESSAGES } from "@/lib/cvDocument";
+import { normalizeCvSource } from "@/lib/cvProfile";
 import { FREE_LIMIT } from "@/lib/usage";
 import { CREDITS_PER_PURCHASE } from "@/lib/credits";
 import AtsScore from "@/components/AtsScore";
@@ -43,7 +45,7 @@ export default function HomeClient({
   const [cvText, setCvText] = useState("");
   const [jobText, setJobText] = useState(initialJobText);
   const [mode, setMode] = useState<Mode>("optimize");
-  const [result, setResult] = useState<(AtsResponse & { remaining?: number; pdf_allowed?: boolean; cover_letter_available?: boolean }) | null>(null);
+  const [result, setResult] = useState<OptimizeResult | null>(null);
   const [scanResult, setScanResult] = useState<(ScanResponse & { remaining?: number }) | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -65,6 +67,8 @@ export default function HomeClient({
   const [saveAttempt, setSaveAttempt] = useState(0);
 
   const resultRef = useRef<HTMLDivElement>(null);
+  const resultSubmission = result?.submission;
+  const resultDocument = result?.document;
 
   useEffect(() => {
     refreshUsage();
@@ -104,11 +108,24 @@ export default function HomeClient({
   }, [flash]);
 
   useEffect(() => {
-    if ((!result && !scanResult) || loading) return;
+    if ((!resultSubmission && !scanResult) || loading) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     resultRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     resultRef.current?.focus({ preventScroll: true });
-  }, [result, scanResult, loading]);
+  }, [resultSubmission, scanResult, loading]);
+
+  useEffect(() => {
+    if (!resultDocument) return;
+    try {
+      localStorage.setItem("atscv_last_cv", cvDocumentText(resultDocument));
+    } catch {}
+  }, [resultDocument]);
+
+  function handleProposalReview(proposalIndex: number, confirmed: boolean) {
+    setResult((current) => current && current.submission === resultSubmission
+      ? reviewCvProposal(current, proposalIndex, confirmed)
+      : current);
+  }
 
   function refreshUsage() {
     fetch("/api/usage")
@@ -153,6 +170,7 @@ export default function HomeClient({
   }
 
   async function handleOptimize(cv: string = cvText, job: string = jobText) {
+    const submission = createOptimizeSubmission(cv, job);
     setLoading(true);
     setError(null);
     setShowUpgrade(false);
@@ -162,7 +180,7 @@ export default function HomeClient({
       const res = await fetch("/api/optimize", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_cv_text: cv, job_description_text: job }),
+        body: JSON.stringify(submission.request),
         signal: AbortSignal.timeout(90_000),
       });
       const data = await res.json();
@@ -173,18 +191,8 @@ export default function HomeClient({
         }
         throw new Error(data.error || "Error desconocido");
       }
-      setResult(data);
-      try {
-        const cv = data.tailored_cv;
-        const lines = [cv.professional_summary];
-        for (const exp of cv.optimized_experience) {
-          lines.push(`${exp.role} — ${exp.company}`);
-          lines.push(...exp.bullet_points);
-        }
-        localStorage.setItem("atscv_last_cv", lines.filter(Boolean).join("\n"));
-      } catch {
-        /* noop */
-      }
+      const completed = completeOptimizeSubmission(submission, data);
+      setResult(completed);
       refreshUsage();
     } catch (err) {
       if (err instanceof Error && (err.name === "AbortError" || err.name === "TimeoutError")) {
@@ -236,7 +244,7 @@ export default function HomeClient({
   }
 
   function switchMode(next: Mode) {
-    if (next === mode) return;
+    if (next === mode || loading) return;
     setMode(next);
     setResult(null);
     setScanResult(null);
@@ -317,8 +325,8 @@ export default function HomeClient({
             <div className="flex flex-col gap-6 border-ui-border lg:col-span-4 lg:border-l lg:pl-8">
               <p className="text-base leading-relaxed text-content-muted">Pega tu CV y la oferta para recibir una versión adaptada, un score de afinidad y el detalle de los cambios propuestos.</p>
               <div className="flex flex-wrap gap-3">
-                <button type="button" aria-pressed={mode === "optimize"} onClick={() => switchMode("optimize")} className={`min-h-11 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider transition-colors ${mode === "optimize" ? "bg-content text-surface hover:bg-accent hover:text-on-accent" : "border border-ui-border-strong bg-surface text-content hover:bg-surface-raised"}`}>CV + oferta</button>
-                <button type="button" aria-pressed={mode === "scan"} onClick={() => switchMode("scan")} className={`min-h-11 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider transition-colors ${mode === "scan" ? "bg-content text-surface hover:bg-accent hover:text-on-accent" : "border border-ui-border-strong bg-surface text-content hover:bg-surface-raised"}`}>Analizar solo mi CV</button>
+                <button type="button" disabled={loading} aria-pressed={mode === "optimize"} onClick={() => switchMode("optimize")} className={`min-h-11 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider transition-colors disabled:cursor-wait disabled:opacity-50 ${mode === "optimize" ? "bg-content text-surface hover:bg-accent hover:text-on-accent" : "border border-ui-border-strong bg-surface text-content hover:bg-surface-raised"}`}>CV + oferta</button>
+                <button type="button" disabled={loading} aria-pressed={mode === "scan"} onClick={() => switchMode("scan")} className={`min-h-11 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider transition-colors disabled:cursor-wait disabled:opacity-50 ${mode === "scan" ? "bg-content text-surface hover:bg-accent hover:text-on-accent" : "border border-ui-border-strong bg-surface text-content hover:bg-surface-raised"}`}>Analizar solo mi CV</button>
               </div>
             </div>
           </div>
@@ -417,22 +425,29 @@ export default function HomeClient({
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">Resultado listo</p>
-                <p className="mt-2 text-sm text-content-muted">Revisa tu CV adaptado o descárgalo cuando estés conforme.</p>
+                <p className="mt-2 text-sm text-content-muted">Preview y PDF usan el CV enviado en esta optimización, en un formato ATS nuevo. No reproducen el diseño del archivo original.</p>
+                <p className="mt-2 text-sm text-content-muted">Las propuestas solo se incorporan cuando pulsas «Confirmar y aplicar», declarando que conservan tus hechos. Puedes retirarlas para recuperar el texto fuente. Esa confirmación es tuya, no una verificación automática de la IA.</p>
+                {normalizeCvSource(cvText) !== result.submission.source.text && <p role="status" className="mt-2 text-sm font-semibold">Has editado el CV. Este resultado y su PDF conservan la versión enviada; vuelve a optimizar para usar tus cambios.</p>}
+                {result.submission.source.warnings.length > 0 && (
+                  <ul className="mt-3 space-y-2 text-sm text-content-muted">
+                    {result.submission.source.warnings.map((warning) => <li key={warning}>{CV_SOURCE_WARNING_MESSAGES[warning]}</li>)}
+                  </ul>
+                )}
               </div>
-              <PdfButton cv={result.tailored_cv} sourceText={cvText} locked={pdfLocked} invert />
+              <PdfButton document={result.document} locked={pdfLocked} invert />
             </div>
           </div>
           <SkillGaps gaps={result.technical_skill_gaps} />
-          <ChangelogTable entries={result.changelog} />
-          <CvPreview cv={result.tailored_cv} sourceText={cvText} />
-          {coverLetterUnlocked && cvText && jobText && (
+          <ChangelogTable entries={result.changelog} decisions={result.document.changes} onReview={handleProposalReview} />
+          <CvPreview document={result.document} />
+          {coverLetterUnlocked && (
             <div className="border-t border-ui-border-strong pt-12">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">Carta de presentación</p>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-content-muted text-pretty">
                 Genera una carta personalizada para esta vacante a partir de tu CV y la descripción del puesto.
               </p>
               <div className="mt-6">
-                <CoverLetterButton cvText={cvText} jobText={jobText} unlocked={coverLetterUnlocked} />
+                <CoverLetterButton cvText={result.submission.source.text} jobText={result.submission.request.job_description_text} unlocked={coverLetterUnlocked} />
               </div>
             </div>
           )}

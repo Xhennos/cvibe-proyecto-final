@@ -4,7 +4,8 @@ import { checkRateLimit } from "@/lib/rateLimit";
 import { OptimizeRequest } from "@/lib/types";
 import { checkUsage, cookieHeader, getUsageState, incrementToken } from "@/lib/usage";
 import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed, refundCredit, resolveCreditUid } from "@/lib/creditsDb";
-import { buildCvProfile } from "@/lib/cvProfile";
+import { createCvSourceSnapshot } from "@/lib/cvProfile";
+import { buildCvSourcePrompt } from "@/lib/prompt";
 import { normalizeText } from "@/lib/text";
 import { isBodyTooLarge } from "@/lib/request";
 import { getClerkIdentity } from "@/lib/clerk";
@@ -53,17 +54,15 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "Body JSON inválido" }, { status: 400 });
   }
 
-  const cvText = normalizeText(body.user_cv_text);
-  const jobText = normalizeText(body.job_description_text);
+  const source = createCvSourceSnapshot(body?.user_cv_text);
+  const jobText = normalizeText(body?.job_description_text);
 
-  if (!cvText || !jobText) {
+  if (!source.text || !jobText) {
     return Response.json(
       { error: "Se requieren user_cv_text y job_description_text no vacíos" },
       { status: 400 }
     );
   }
-
-  const profile = buildCvProfile(cvText);
 
   if (!usingFree && !subscribed) {
     const paidCredits = await getCredits(creditUid);
@@ -85,7 +84,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const result = await optimizeCv(profile.promptText, jobText);
+    const result = await optimizeCv(buildCvSourcePrompt(source), jobText);
     let nextRemaining: number;
     const headers: Record<string, string> = {};
 

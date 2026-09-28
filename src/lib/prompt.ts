@@ -1,3 +1,10 @@
+import { CV_ANALYSIS_MAX_LENGTH } from "./cvProfile";
+import type { CvSourceSnapshot } from "./types";
+
+export function buildCvSourcePrompt(source: CvSourceSnapshot): string {
+  return `TEXTO FUENTE DEL CV (sin inferir campos ni años de experiencia):\n${source.text.slice(0, CV_ANALYSIS_MAX_LENGTH)}`;
+}
+
 export const SYSTEM_PROMPT = `Eres un ingeniero de selección técnico y experto en optimización de CVs para sistemas ATS. 
 Tu objetivo es analizar el CV de un candidato y una vacante, identificar brechas, calcular 
 la afinidad técnica y reestructurar el CV para maximizar el encaje.
@@ -10,6 +17,9 @@ REGLAS OBLIGATORIAS:
 5. El ats_affinity_score debe reflejar la cobertura real de keywords técnicas must-have, no una estimación subjetiva de éxito.
 6. Máximo 5 entradas en el changelog.
 7. technical_skill_gaps debe ser un array, nunca null. Si no hay brechas, usa [].
+8. El CV fuente es la única evidencia. La oferta no confirma datos del candidato. No completes contacto, empresas, puestos, fechas, enlaces, cifras, tecnologías ni logros. No conviertas estimaciones en fechas o experiencia confirmada.
+9. Cada original_phrase del changelog debe copiar una línea completa y exacta del CV fuente. No unas líneas, no reasignes contenido entre empleos ni propongas cambios con una correspondencia ambigua. Si no hay cambios respaldados, usa [].
+10. tailored_cv y changelog son propuestas de redacción, no datos confirmados ni el documento final. Conserva las fechas y todos los hechos de la frase original; no añadas keywords que cambien su significado. El documento final conserva la fuente cuando un cambio no es verificable.
 
 FORMATO DE SALIDA (JSON estricto):
 {
@@ -35,7 +45,7 @@ TAREA:
 2. Compara contra el CV base y calcula el ats_affinity_score (0-100).
 3. Identifica technical_skill_gaps (skills requeridas no presentes).
 4. Optimiza el CV adaptando la terminología a las keywords exactas de la oferta.
-5. Genera máximo 5 entradas de changelog justificando los cambios más impactantes.
+5. Genera máximo 5 entradas de changelog justificando cambios con correspondencia exacta a líneas fuente; no inventes frases originales.
 6. Devuelve ÚNICAMENTE el JSON válido siguiendo el schema definido.`;
 }
 

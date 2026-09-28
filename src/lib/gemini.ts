@@ -136,8 +136,8 @@ export function normalize(v: AtsResponse): AtsResponse {
       reason: str(c?.reason),
     })),
     tailored_cv: {
-      professional_summary: str(v.tailored_cv?.professional_summary),
-      optimized_experience: (v.tailored_cv?.optimized_experience ?? []).map((e) => ({
+      professional_summary: typeof v.tailored_cv?.professional_summary === "string" ? v.tailored_cv.professional_summary : "",
+      optimized_experience: (Array.isArray(v.tailored_cv?.optimized_experience) ? v.tailored_cv.optimized_experience : []).map((e) => ({
         company: str(e?.company),
         role: str(e?.role),
         bullet_points: Array.isArray(e?.bullet_points) ? e.bullet_points.map(str) : [],
@@ -203,11 +203,11 @@ export async function scanCv(cvText: string): Promise<ScanResponse> {
 }
 
 export async function optimizeCv(cvText: string, jobText: string): Promise<AtsResponse> {
-  const first = tryParse(await callGemini(SYSTEM_PROMPT, buildUserPrompt(cvText, jobText)));
+  const userPrompt = buildUserPrompt(cvText, jobText);
+  const first = tryParse(await callGemini(SYSTEM_PROMPT, userPrompt));
   if (first) return first;
 
-  // Retry único con prompt de reparación (agent.md §11)
-  const repaired = tryParse(await callGemini(SYSTEM_PROMPT, REPAIR_PROMPT("La respuesta anterior fue inválida. Repite el análisis y devuelve solo JSON válido.")));
+  const repaired = tryParse(await callGemini(SYSTEM_PROMPT, `${userPrompt}\n\nLa respuesta anterior fue inválida. Repite el análisis usando únicamente estas entradas y devuelve solo JSON válido.`));
   if (repaired) return repaired;
 
   throw new Error("La IA no devolvió un JSON válido tras reintento");
