@@ -48,7 +48,7 @@ export default function JobInput({ value, onChange }: Props) {
 
   return (
     <div aria-busy={busy} className="col-span-full min-w-0 flex flex-col bg-surface lg:col-span-1">
-      <div className="flex items-center justify-between border-b border-ui-border bg-surface-raised px-4 py-3 sm:px-6">
+      <div className="flex min-h-[76px] items-center justify-between border-b border-ui-border bg-surface-raised px-4 py-3 sm:px-6">
         <div className="flex items-center gap-2">
           <span className="mr-1 flex h-[22px] w-[22px] items-center justify-center rounded-none border border-ui-border bg-surface font-mono text-[10px] font-bold text-content">02</span>
           <div>
@@ -64,7 +64,7 @@ export default function JobInput({ value, onChange }: Props) {
           Limpiar
         </button>
       </div>
-      <div className="flex flex-1 flex-col space-y-3 p-4 sm:p-6">
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-6">
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
             <Icon name="link" className="absolute left-3 top-2.5 size-4 text-content-subtle" />
@@ -100,8 +100,7 @@ export default function JobInput({ value, onChange }: Props) {
             onChange={(e) => onChange(e.target.value)}
             aria-label="Descripción de la vacante"
             placeholder="O pega aquí la descripción completa de la vacante..."
-            rows={12}
-            className="w-full resize-none rounded-none border border-ui-border bg-canvas p-4 font-mono text-xs leading-relaxed text-content placeholder:text-content-subtle transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+            className="h-[280px] w-full resize-none rounded-none border border-ui-border bg-canvas p-4 font-mono text-xs leading-relaxed text-content placeholder:text-content-subtle transition-colors focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none sm:h-[320px] lg:h-[300px]"
           />
         </div>
         <div className="flex items-center justify-between pt-1 font-mono text-[11px] text-content-subtle">

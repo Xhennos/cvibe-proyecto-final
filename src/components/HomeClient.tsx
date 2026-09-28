@@ -331,7 +331,7 @@ export default function HomeClient({
       <section className="border-b border-ui-border bg-surface-raised px-4 py-10 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-7xl">
           <div className="mb-0 flex flex-col gap-2 border-b border-ui-border-strong pb-4 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3"><span className="size-3 bg-content" /><h2 className="font-mono text-xs font-bold uppercase tracking-[0.15em]">{mode === "scan" ? "Análisis de tu CV" : "CV y oferta objetivo"}</h2></div><span className="font-mono text-[11px] uppercase tracking-wider text-content-subtle">Completa los campos para continuar</span></div>
-          <div className={`grid grid-cols-1 border-x border-b border-ui-border bg-surface ${mode === "optimize" ? "lg:grid-cols-2" : ""}`}>
+          <div className={`grid grid-cols-1 items-stretch border-x border-b border-ui-border bg-surface ${mode === "optimize" ? "lg:grid-cols-2 lg:divide-x lg:divide-ui-border" : ""}`}>
             <CvInput value={cvText} onChange={handleCvChange} onSample={useExample} wide={mode === "scan"} />
             {mode === "optimize" && <JobInput value={jobText} onChange={setJobText} />}
           </div>
