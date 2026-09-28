@@ -112,7 +112,7 @@ export default function AccountClient({ email, authenticated }: AccountClientPro
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent sm:text-[11px] sm:tracking-[0.16em]">[ Gestión de cuenta // expediente local // créditos ]</p>
           <div className="mt-2 flex flex-col gap-3 lg:mt-3 lg:flex-row lg:items-end lg:justify-between lg:gap-4">
             <h1 className="text-3xl font-extrabold uppercase leading-none tracking-tight sm:text-5xl">Mi perfil</h1>
-            <p className="max-w-xl text-sm leading-relaxed text-content-muted">Control de cuenta, datos de sesión, currículum guardado en este dispositivo y consumo de créditos.</p>
+            <p className="max-w-xl text-sm leading-relaxed text-content-muted">Control de cuenta, créditos y CV guardado. Sin sesión se identifica con este navegador; con sesión, se asocia a tu cuenta.</p>
           </div>
         </header>
 
@@ -197,7 +197,7 @@ export default function AccountClient({ email, authenticated }: AccountClientPro
           {!loading && !loadFailed && !profile && (
             <div className="p-6 sm:p-8">
               <h2 className="text-2xl font-bold tracking-tight">Todavía no has guardado un CV.</h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-content-muted">Carga tu CV en el optimizador y quedará listo para reutilizarlo en cada vacante.</p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-content-muted">{authenticated ? "Carga tu CV en el optimizador para asociarlo a tu cuenta y reutilizarlo en cada vacante." : "Carga tu CV para reutilizarlo en este navegador. Inicia sesión antes de guardarlo si quieres asociarlo a tu cuenta."}</p>
               <Link href="/" className={`mt-6 ${primaryButton}`}>Cargar mi CV -&gt;</Link>
             </div>
           )}
@@ -215,7 +215,7 @@ export default function AccountClient({ email, authenticated }: AccountClientPro
                 {savedSections.length > 0 && <div className="mt-4 flex flex-wrap gap-2">{savedSections.map((section, index) => <span key={section.title} className="border border-ui-border bg-surface-raised px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-content-muted">{String(index + 1).padStart(2, "0")}: {section.title}</span>)}</div>}
               </div>
               <div className="flex flex-col justify-between border border-ui-border bg-surface-raised p-5 lg:col-span-5">
-                <div><p className="border-b border-ui-border pb-3 font-mono text-[10px] uppercase tracking-widest text-content-subtle">Privacidad de tu CV</p><p className="mt-4 text-sm leading-relaxed text-content-muted">Tu CV se guarda automáticamente para evitar que tengas que cargarlo en cada postulación. Puedes eliminarlo en cualquier momento desde esta pantalla.</p></div>
+                <div><p className="border-b border-ui-border pb-3 font-mono text-[10px] uppercase tracking-widest text-content-subtle">Guardado de tu CV</p><p className="mt-4 text-sm leading-relaxed text-content-muted">Tu CV se guarda automáticamente. Sin iniciar sesión se identifica con este navegador; si lo guardas con una sesión activa, se asocia a tu cuenta. Puedes eliminarlo desde esta pantalla.</p></div>
                 <div className="mt-6 grid gap-2"><Link href="/" className={primaryButton}>Editar CV</Link><button type="button" disabled={deleting} onClick={deleteProfile} className="min-h-11 border border-danger bg-surface px-4 py-3 text-sm font-bold text-danger transition-colors hover:bg-danger hover:text-on-accent disabled:opacity-50">{deleting ? "Borrando…" : "Borrar CV guardado"}</button></div>
               </div>
             </div>

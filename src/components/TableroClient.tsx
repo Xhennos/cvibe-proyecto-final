@@ -27,7 +27,7 @@ export default function TableroClient() {
             Seguimiento de tus postulaciones
           </h1>
           <p className="max-w-2xl border border-ui-border bg-surface-raised p-3 text-xs leading-relaxed text-content-muted sm:border-0 sm:bg-transparent sm:p-0 sm:text-sm">
-            Organiza tus ofertas en cinco etapas. El tablero se guarda solo en este navegador y no se sincroniza con otros dispositivos.
+            Organiza tus ofertas en cinco etapas. El tablero se guarda solo en este navegador y no se sincroniza con tu cuenta ni otros dispositivos.
           </p>
         </div>
       </section>

@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Entrar",
-  description: "Accede a tu perfil CVibe para recuperar tu CV y tus créditos.",
+  description: "Accede a tu cuenta CVibe para consultar tus créditos y el CV guardado con ella.",
   robots: { index: false, follow: false },
 };
 
@@ -38,7 +38,7 @@ export default function LoginPage() {
           </p>
           <div className="mt-14 grid max-w-xl grid-cols-2 gap-px border border-black bg-black dark:border-[#737373] dark:bg-[#737373]">
             {[
-              ["01", "Recupera tu CV", "Guarda tu perfil y vuelve a usarlo en cada postulación."],
+              ["01", "Guarda tu CV", "Asócialo a tu cuenta para volver a usarlo en cada postulación."],
               ["02", "Adapta cada oferta", "Un CV distinto para lo que cada empresa busca."],
             ].map(([number, title, text]) => (
               <div key={number} className="bg-[#f4f1ed] p-5 dark:bg-[#111111]">
@@ -58,7 +58,7 @@ export default function LoginPage() {
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">Tu espacio de trabajo</p>
             <h1 className="mt-2 text-2xl font-black tracking-tight text-[#111111] dark:text-[#f5f5f5] sm:mt-3 sm:text-3xl">Entra a tu perfil.</h1>
             <p className="mt-2 mb-5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 sm:mt-3 sm:mb-8">
-              Recupera tu CV guardado, tus créditos y todo lo que ya has preparado para tus postulaciones.
+              Consulta tus créditos y el CV que hayas guardado con esta cuenta.
             </p>
             <SignIn
               routing="hash"
