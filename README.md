@@ -2,7 +2,7 @@
 
 A zero-budget micro-SaaS that **optimizes** existing CVs (it never generates them from scratch) to pass ATS (Applicant Tracking System) filters for a specific job posting. It uses AI to inject the exact keywords from the job description, shows every change in a visual "before/after" changelog, computes an objective ATS affinity score, and exports a downloadable PDF — all client-side.
 
-## Features (Phase 1 MVP)
+## Features
 
 - **CV input**: paste text or upload a PDF (text is extracted in the browser with pdf.js)
 - **Job input**: paste the job description or fetch it from a URL (`/api/fetch-job`)
@@ -13,6 +13,11 @@ A zero-budget micro-SaaS that **optimizes** existing CVs (it never generates the
   - `tailored_cv` (rewritten summary + experience)
 - **Anti-hallucination**: the AI never invents technologies not present in the base CV
 - **PDF download**: rendered in the browser with `@react-pdf/renderer` (no server rendering)
+- **CV-only scan**: evaluates CV structure without a job posting (`POST /api/scan`)
+- **Job matching**: returns up to 10 real job postings using Gemini embeddings, pgvector, and skill overlap (`POST /api/match`)
+- **Application board**: five-stage Kanban stored only in the current browser
+- **Account and credits**: optional Clerk account, persisted CV profile, Stripe Basic ($5), Premium ($7), and Subscription ($9/month)
+- **SEO guides and job pages**: static guide hub and job detail pages with structured data
 - **Swiss / International Typographic Style UI**: 12-column grid, Inter, black/white + red `#E30613`, square corners
 - **Resilience**: automatic model fallback chain when Gemini is saturated, rate limiting, retry with JSON repair
 
@@ -25,6 +30,8 @@ A zero-budget micro-SaaS that **optimizes** existing CVs (it never generates the
 | PDF generation | `@react-pdf/renderer` (client-side, dynamic import) |
 | PDF text extraction | `pdfjs-dist` (client-side, worker served from `/public`) |
 | URL text extraction | `node-html-parser` (server-side) |
+| Data | Neon Postgres + pgvector |
+| Payments and account | Stripe + Clerk (optional) |
 
 ## Getting started
 
@@ -78,20 +85,23 @@ scripts/e2e.mjs                 # E2E regression script
 
 ## API contract
 
-The authoritative contract (request/response shapes, error codes, rate limits, edge cases) is maintained in `docs/` — see `docs/agent.md` for the agent spec, and the Obsidian memory notes for the API contract (see `AGENTS.md`).
+The authoritative contract (request/response shapes, error codes, rate limits, edge cases) is maintained in the Obsidian vault at `03-API.md` (see `AGENTS.md`). `docs/agent.md` and the roadmap are Phase-1 baselines, not the current API contract.
 
 Quick reference:
 
 - `POST /api/optimize` → body: `{ user_cv_text, job_description_text }` → 200: `{ ats_affinity_score, technical_skill_gaps, changelog[], tailored_cv }`; errors: 400/429/502/503
 - `POST /api/fetch-job` → body: `{ url }` → 200: `{ text }`; errors: 400 (invalid/SSRF-blocked URL), 422 (anti-bot, too little text), 429, 502
+- `POST /api/scan` → evaluates a CV without a job posting
+- `POST /api/match` → returns up to 10 matching job postings
+- `GET /api/usage`, `POST /api/checkout`, `POST /api/cover-letter`, `POST /api/profile` → account, credits, checkout, letters, and saved CV profile
 
 ## Security
 
 - API key lives **only** in `.env.local` (gitignored). Never hardcode or log it.
-- Logs contain no PII: `[optimize] score=X changelog=Y`, `[fetch-job] chars=N`.
+- Logs contain no CV text, job text, email, name, secrets, or other PII.
 - `fetch-job` blocks internal hosts (SSRF): localhost, 10.x, 172.16–31.x, 192.168.x, 169.254.x, ::1.
 - User-provided prompts (CV/job text) are processed as plain text only; embedded instructions are ignored.
 
 ## Roadmap
 
-See `docs/Proyecto_CV_AI_Roadmap_V2_SEO.md` for the 4-phase plan: Phase 2 = programmatic SEO (SSG pages per real job posting), Phase 3 = RAG/pgvector + Kanban dashboard + MCP server, Phase 4 = freemium credits + browser extension.
+See `docs/Proyecto_CV_AI_Roadmap_V2_SEO.md` for the original Phase-1 to Phase-4 roadmap. Current work is planned through approved specifications in `docs/specs/`.
