@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { extractSkills } from "./scrape/normalize.mjs";
+import { activeOfferIds, removeStaleOffers } from "./scrape/activeOffers.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -74,6 +75,7 @@ async function main() {
     console.log("[embed] no hay ofertas");
     return;
   }
+  const activeIds = activeOfferIds(ofertas);
 
   const client = new pg.Client({ connectionString: url });
   await client.connect();
@@ -112,9 +114,10 @@ async function main() {
     console.log(`[embed] procesadas ${i + chunk.length}/${ofertas.length}`);
   }
 
+  const removed = await removeStaleOffers(client.query.bind(client), activeIds);
   const count = await client.query("SELECT count(*)::int AS n FROM ofertas");
   const withVec = await client.query("SELECT count(*)::int AS n FROM ofertas WHERE embedding IS NOT NULL");
-  console.log(`[embed] total en DB: ${count.rows[0].n} (con embedding: ${withVec.rows[0].n})`);
+  console.log(`[embed] total en DB: ${count.rows[0].n} (con embedding: ${withVec.rows[0].n}), ${removed} expiradas eliminadas`);
   await client.end();
 }
 
