@@ -1,5 +1,5 @@
 {
-  "generado": "2026-10-02T10:17:08.403Z",
+  "generado": "2026-10-02T20:21:13.289Z",
   "ofertas": [
     {
       "id": "computrabajo:B7857C8C966E742661373E686DCF3405",
@@ -8,7 +8,7 @@
       "titulo": "Asistente legal",
       "empresa": "Nomada",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "redes sociales",
         "Excel"
@@ -49,7 +49,7 @@
       "titulo": "Técnico Preparador de Pintura",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "mantenimiento"
       ],
@@ -69,7 +69,7 @@
       "titulo": "Ayudante General de Bodega",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "inventario",
         "despacho"
@@ -90,7 +90,7 @@
       "titulo": "Operador de Máquina",
       "empresa": "Importante empresa del sector",
       "ubicacion": "San Miguelito, Panamá",
-      "publicada": "Hace 7 días",
+      "publicada": "Hace 3 horas",
       "requisitos": [
         "trabajo en equipo",
         "mantenimiento",
@@ -102,8 +102,7 @@
       "seniority": "",
       "slug": "operador-de-maquina-b011c9f0",
       "missingCount": 0,
-      "actualizada": "2026-09-07T08:51:57.503Z",
-      "empresa_url": ""
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:91BB5C85CDA4857C61373E686DCF3405",
@@ -112,7 +111,7 @@
       "titulo": "Ayudante de Ebanistería",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [],
       "resumen": "Descripción de la oferta Prestigiosa empresa dedicada a la manufactura solicita: Ayudante General Experiencia en corte, canteo, embalaje y armado de muebles (Ebanistería en general). Bachiller completo (indispensable). Se valorará formación técnica como bachiller en Ebanistería, Construcción o áreas Industriales. Disponibilidad para turno nocturno o rotativos Proactivo Puntual Responsable si no cumple con los requisitos por favor no aplicar. Requerimientos Educación mínima: Bachillerato / Educación Media1 año de experienciaEdad: entre 22 y 45 años ",
       "salario": "600.00 $ (Mensual)",
@@ -130,7 +129,7 @@
       "titulo": "Diseñador de Mobiliario",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "AutoCAD"
       ],
@@ -161,7 +160,7 @@
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "fundraiser-solo-si-vives-en-ciudad-de-panama-eb87147d",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-09-08T19:14:30.894Z"
     },
     {
@@ -171,7 +170,7 @@
       "titulo": "Community manager Colombiana",
       "empresa": "Nomada",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "servicio al cliente",
         "community manager",
@@ -194,7 +193,7 @@
       "titulo": "Asesor de ventas - Retail",
       "empresa": "Avenida 5°",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "ventas"
       ],
@@ -204,7 +203,7 @@
       "seniority": "",
       "slug": "asesor-de-ventas-retail-ebafbb5f",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:982A3659E227217661373E686DCF3405",
@@ -246,7 +245,7 @@
       "id": "computrabajo:C4CF332D1B4AB5E661373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-tecnico-de-refrigeracion-idoneo-bachiller-completo-en-panama-C4CF332D1B4AB5E661373E686DCF3405",
-      "titulo": "Técnico de Refrigeración Idóneo - Bachiller completo",
+      "titulo": "Técnico de Refrigeración Idóneo",
       "empresa": "Hotel El Panama",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -281,14 +280,14 @@
       "contrato": "Contrato de obra o labor",
       "seniority": "",
       "slug": "analista-de-inventarios-be0c5f13",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-10-02T10:17:08.400Z"
     },
     {
       "id": "computrabajo:8A7D939CAC99C46161373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-vendedor-para-servicios-de-seguridad-privada-experiencia-en-ventas-en-el-mundo-de-la-seguridad-en-panama-8A7D939CAC99C46161373E686DCF3405",
-      "titulo": "Vendedor para servicios de Seguridad Privada - Experiencia en Ventas en el mundo de la Seguridad",
+      "titulo": "Vendedor para servicios de Seguridad Privada",
       "empresa": "LOS PROTECTORES 698",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -309,7 +308,7 @@
       "id": "computrabajo:55EC8B4AAE446F1461373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asesora-de-ventas-con-experiencia-en-decoracion-en-panama-55EC8B4AAE446F1461373E686DCF3405",
-      "titulo": "Asesora de Ventas - con experiencia en decoración",
+      "titulo": "Asesora de Ventas",
       "empresa": "Details Panama",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -327,7 +326,8 @@
       "seniority": "",
       "slug": "asesora-de-ventas-con-experiencia-en-decoracion-55ec8b4a",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:CDF6FDD77028A19561373E686DCF3405",
@@ -356,7 +356,7 @@
       "id": "computrabajo:A3E3663F06D97A2761373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-tecnico-instalador-cctv-alarmas-cableado-con-experiencia-en-panama-A3E3663F06D97A2761373E686DCF3405",
-      "titulo": "Tecnico Instalador CCTV, Alarmas, Cableado - Con experiencia",
+      "titulo": "Tecnico Instalador CCTV, Alarmas, Cableado",
       "empresa": "Empresa con Experiencia",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -370,13 +370,14 @@
       "seniority": "",
       "slug": "tecnico-instalador-cctv-alarmas-cableado-con-experiencia-a3e3663f",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:D7F878B261CFA52761373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-coordinador-de-trafico-sector-logistico-de-transporte-en-panama-D7F878B261CFA52761373E686DCF3405",
-      "titulo": "Coordinador de trafico - Sector logístico de transporte",
+      "titulo": "Coordinador de trafico",
       "empresa": "CMA Servicios",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -393,7 +394,8 @@
       "seniority": "",
       "slug": "coordinador-de-trafico-sector-logistico-de-transporte-d7f878b2",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:B757B574FC7510D861373E686DCF3405",
@@ -500,7 +502,7 @@
       "id": "computrabajo:3A8E006F027C7C1161373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-logistica-y-atencion-al-cliente-productos-y-equipos-para-la-estetica-profesional-en-panama-3A8E006F027C7C1161373E686DCF3405",
-      "titulo": "Logistica y atencion al cliente - Productos y equipos para la estética profesional",
+      "titulo": "Logistica y atencion al cliente",
       "empresa": "Creazioni S.A.",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -542,7 +544,7 @@
       "id": "computrabajo:35D101A23FCD464861373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-junior-portugues-sin-experiencia-en-panama-35D101A23FCD464861373E686DCF3405",
-      "titulo": "Analista Junior Portugues - Sin experiencia",
+      "titulo": "Analista Junior Portugues",
       "empresa": "Infotree Global Solutions",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -563,7 +565,7 @@
       "id": "computrabajo:52411CB3F499267361373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-calidad-las-mananitas-en-panama-52411CB3F499267361373E686DCF3405",
-      "titulo": "Analista de calidad - Las Mañanitas",
+      "titulo": "Analista de calidad",
       "empresa": "Papelera Internacional S.A.",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -574,7 +576,8 @@
       "seniority": "",
       "slug": "analista-de-calidad-las-mananitas-52411cb3",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:2FE8FB88F9D29E2A61373E686DCF3405",
@@ -597,13 +600,14 @@
       "seniority": "",
       "slug": "contador-general-recien-graduado-2fe8fb88",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:F6F6C4DBF4AD1C9561373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-operador-de-produccion-las-mananitas-en-panama-F6F6C4DBF4AD1C9561373E686DCF3405",
-      "titulo": "Operador de Producción - Las Mañanitas",
+      "titulo": "Operador de Producción",
       "empresa": "Papelera Internacional S.A.",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -616,7 +620,8 @@
       "seniority": "",
       "slug": "operador-de-produccion-las-mananitas-f6f6c4db",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:37E55B9D8088254461373E686DCF3405",
@@ -639,7 +644,8 @@
       "seniority": "",
       "slug": "contador-general-37e55b9d",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:094194D3BE1EA47061373E686DCF3405",
@@ -666,7 +672,7 @@
       "id": "computrabajo:F15171953EE5672861373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-auxiliar-de-tienda-de-ropa-temporal-en-panama-F15171953EE5672861373E686DCF3405",
-      "titulo": "Auxiliar de Tienda de ropa - Temporal",
+      "titulo": "Auxiliar de Tienda de ropa",
       "empresa": "AR Holdings",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 3 días",
@@ -679,7 +685,8 @@
       "seniority": "",
       "slug": "auxiliar-de-tienda-de-ropa-temporal-f1517195",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:B98EF362E783B7C861373E686DCF3405",
@@ -934,7 +941,7 @@
       "titulo": "Dibujante",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "AutoCAD",
         "Revit"
@@ -955,7 +962,7 @@
       "titulo": "Coordinador de Bodega",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Balboa, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "distribución",
         "inventario",
@@ -977,7 +984,7 @@
       "titulo": "Químico Asuntos Regulatorios",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "Microsoft Office",
         "farmacia",
@@ -1001,7 +1008,7 @@
       "titulo": "Asistente de Operaciones Bursátiles",
       "empresa": "Importante empresa",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "atención al cliente",
         "servicio al cliente",
@@ -1025,7 +1032,7 @@
       "titulo": "Encargada de Recursos Humanos",
       "empresa": "Importante empresa",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "Microsoft Office",
         "recursos humanos",
@@ -1048,7 +1055,7 @@
       "titulo": "Almacenista control de inventarios",
       "empresa": "PAN COMIDO, S.A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "inventario"
       ],
@@ -1068,7 +1075,7 @@
       "titulo": "Project manager",
       "empresa": "Sistemas Eficientes S.A. (S E F I S A)",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "inglés"
       ],
@@ -1101,7 +1108,7 @@
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "atencion-al-cliente-con-experiencia-0bf595b3",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-10-01T10:42:01.251Z"
     },
     {
@@ -1111,7 +1118,7 @@
       "titulo": "Seguridad",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "cctv"
       ],
@@ -1131,7 +1138,7 @@
       "titulo": "Jefe de recursos humanos",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "recursos humanos",
         "reclutamiento"
@@ -1152,7 +1159,7 @@
       "titulo": "Desarrollador de Software Senior .NET",
       "empresa": "Importante empresa del sector tecnológico",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "desarrollo de software",
         "SQL Server",
@@ -1178,7 +1185,7 @@
       "titulo": "Chófer de mensajería y paquetería",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "licencia de conducir",
         "logística"
@@ -1199,7 +1206,7 @@
       "titulo": "Chofer",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "trabajo en equipo"
       ],
@@ -1219,7 +1226,7 @@
       "titulo": "Auxiliar de Bodega – Énfasis en Empaque",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "trabajo en equipo",
         "distribución",
@@ -1243,7 +1250,7 @@
       "titulo": "Mecánico/a Panamá",
       "empresa": "Business Innovation G.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "licencia de conducir",
         "mantenimiento",
@@ -1266,7 +1273,7 @@
       "titulo": "Customer Service y Operations",
       "empresa": "Rocket Ventures SA",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "atención al cliente",
         "logística",
@@ -1292,7 +1299,7 @@
       "titulo": "Asesor de ventas",
       "empresa": "Trading Express",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "atención al cliente",
         "ventas",
@@ -1314,7 +1321,7 @@
       "titulo": "Supervisor / Call Center",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "atención al cliente",
         "reclutamiento",
@@ -1337,7 +1344,7 @@
       "titulo": "Técnico en Aire acondicionado",
       "empresa": "Métodos de Aprendizaje s.a",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "aire acondicionado"
       ],
@@ -1357,7 +1364,7 @@
       "titulo": "Instructor Técnico de Máquinas Electricas",
       "empresa": "Humanis Consultores",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "mantenimiento"
       ],
@@ -1385,7 +1392,7 @@
       "contrato": "Contrato por tiempo determinado",
       "seniority": "",
       "slug": "auxiliar-de-cocina-41342271",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-09-30T20:30:52.044Z"
     },
     {
@@ -1395,7 +1402,7 @@
       "titulo": "Instructor Especialista HVAC Comercial e Industrial",
       "empresa": "Humanis Consultores",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "refrigeración",
         "mantenimiento"
@@ -1416,7 +1423,7 @@
       "titulo": "Instructor de Electricidad, Controles e Instrumentación HVAC/R",
       "empresa": "Humanis Consultores",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "refrigeración",
         "electricidad"
@@ -1437,7 +1444,7 @@
       "titulo": "Instructor de Software",
       "empresa": "Humanis Consultores",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "toma de decisiones",
         "análisis de datos",
@@ -1462,7 +1469,7 @@
       "titulo": "Operador de Manlif",
       "empresa": "KINGLONG PANAMA S.A",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "trabajo en equipo"
       ],
@@ -1482,7 +1489,7 @@
       "titulo": "Cocinero/a",
       "empresa": "PAUL BAKERY",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "inventario"
       ],
@@ -1502,7 +1509,7 @@
       "titulo": "Barista/Cajero",
       "empresa": "PAUL BAKERY",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "mantenimiento",
         "inventario"
@@ -1523,7 +1530,7 @@
       "titulo": "Representante de atención al cliente",
       "empresa": "Trading Express",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "atención al cliente",
         "servicio al cliente",
@@ -1545,7 +1552,7 @@
       "titulo": "Asistente de Operario de Máquina",
       "empresa": "Importante empresa del sector",
       "ubicacion": "San Miguelito, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "electricidad",
         "mecánica"
@@ -1566,7 +1573,7 @@
       "titulo": "Ceo",
       "empresa": "Ja Recursos",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 3 días",
+      "publicada": "Hace 4 días",
       "requisitos": [
         "toma de decisiones",
         "negociación",
@@ -1844,7 +1851,7 @@
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "contador-analista-cpa-autorizado-71e9c456",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-09-30T20:30:52.044Z",
       "empresa_url": ""
     },
@@ -2302,7 +2309,7 @@
       "contrato": "Contrato de Aprendizaje",
       "seniority": "",
       "slug": "asistente-administrativo-e0fdd425",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-09-29T13:47:50.753Z"
     },
     {
@@ -3181,7 +3188,7 @@
       "titulo": "Secretaria",
       "empresa": "HUMAN TALENT SOLUTIONS",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "atención al cliente",
         "Microsoft Office",
@@ -3201,10 +3208,10 @@
       "id": "computrabajo:FD3E3C6BC6C3183961373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-compras-y-comercio-exterior-analista-en-panama-FD3E3C6BC6C3183961373E686DCF3405",
-      "titulo": "Analista de compras y comercio exterior - Analista",
+      "titulo": "Analista de compras y comercio exterior",
       "empresa": "Salesland Panamá",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "comercio exterior",
         "transporte",
@@ -3224,10 +3231,10 @@
       "id": "computrabajo:1D37D4B47CA165C261373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-vendedor-ruta-experiencia-en-panama-1D37D4B47CA165C261373E686DCF3405",
-      "titulo": "Vendedor Ruta - Experiencia",
+      "titulo": "Vendedor Ruta",
       "empresa": "H & A BUSINESS SERVICES CORP",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [],
       "resumen": "Descripción de la oferta Vendedor de Ruta — Objetivo del puesto Responsable de visitar comercios en una zona geográfica asignada, presentar y vender las soluciones de FLUX, captar nuevos comercios, instalar/coordinar la activación cuando corresponda y desarrollar una cartera activa de clientes. El objetivo principal es incrementar rápidamente la cantidad de comercios afiliados y activos de FLUX, manteniendo una cobertura amplia y una relación cercana con los comercios de la zona. Responsabilidades • Realizar visitas comerciales diarias a comercios de la zona asignada. • Prospectar nuevos clientes en calle. • Presentar FLUX y explicar claramente sus beneficios y servicios. • Identificar al dueño o tomador de decisiones del comercio. • Captar nuevos comercios y completar el proceso de afiliación. • Dar seguimiento hasta lograr la activación efectiva del comercio. • Capacitar al comerciante en el uso básico de FLUX. • Resolver dudas comerciales iniciales y canalizar incidencias al área correspondiente. • Visitar periódicamente la cartera asignada para incentivar el uso de FLUX. • Identificar oportunidades de crecimiento dentro de cada comercio. • Reportar diariamente visitas, prospectos, cierres, activaciones y oportunidades. • Mantener actualizada la información de los comercios visitados. • Recuperar comercios que hayan dejado de utilizar el servicio. • Identificar comercios cercanos a clientes actuales para ampliar la cobertura. • Cumplir las metas mensuales de captación y ac",
       "salario": "750.00 $ (Mensual)",
@@ -3235,16 +3242,17 @@
       "seniority": "",
       "slug": "vendedor-ruta-experiencia-1d37d4b4",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:BDC555B3158FD93E61373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-jefe-de-taller-de-garantia-san-miguelito-en-san-miguelito-BDC555B3158FD93E61373E686DCF3405",
-      "titulo": "Jefe de Taller de garantia - San Miguelito",
+      "titulo": "Jefe de Taller de garantia",
       "empresa": "Importante empresa del sector",
       "ubicacion": "San Miguelito, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "mantenimiento"
       ],
@@ -3254,7 +3262,8 @@
       "seniority": "",
       "slug": "jefe-de-taller-de-garantia-san-miguelito-bdc555b3",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:C41345E1883AA31F61373E686DCF3405",
@@ -3263,7 +3272,7 @@
       "titulo": "Analista Financiero",
       "empresa": "Tova S.A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "presupuesto",
         "finanzas",
@@ -3276,16 +3285,17 @@
       "seniority": "",
       "slug": "analista-financiero-c41345e1",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:6A35BBC716E408A861373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-tecnico-microsoft-intune-jr-temporal-en-panama-6A35BBC716E408A861373E686DCF3405",
-      "titulo": "Técnico Microsoft Intune Jr. - temporal",
+      "titulo": "Técnico Microsoft Intune Jr.",
       "empresa": "Sega Panamá, S.A",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "mantenimiento",
         "electrónica",
@@ -3304,10 +3314,10 @@
       "id": "computrabajo:8E8F48E90457745061373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-ayudante-experiencia-en-el-mini-super-en-panama-8E8F48E90457745061373E686DCF3405",
-      "titulo": "Ayudante - Experiencia en el mini super",
+      "titulo": "Ayudante",
       "empresa": "MINI MARKET J&R",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "servicio al cliente",
         "inventario"
@@ -3325,10 +3335,10 @@
       "id": "computrabajo:E6959AD79C18A4ED61373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-customer-service-agent-agencia-de-carga-en-panama-E6959AD79C18A4ED61373E686DCF3405",
-      "titulo": "Customer service agent - Agencia de Carga",
+      "titulo": "Customer service agent",
       "empresa": "Telas el Contendor",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "trabajo bajo presión",
         "inventario",
@@ -3351,10 +3361,10 @@
       "id": "computrabajo:81755DA0470B278F61373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-agente-de-customer-service-agencia-de-carga-en-panama-81755DA0470B278F61373E686DCF3405",
-      "titulo": "Agente de Customer Service - Agencia de Carga",
+      "titulo": "Agente de Customer Service",
       "empresa": "Telas el Contendor",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "trabajo bajo presión",
         "inventario",
@@ -3377,10 +3387,10 @@
       "id": "computrabajo:569F53F261ED982561373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-datos-ventas-en-panama-569F53F261ED982561373E686DCF3405",
-      "titulo": "Analista de datos - Ventas",
+      "titulo": "Analista de datos",
       "empresa": "AGENCIAS MOTTA S.A",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "toma de decisiones",
         "Tableau",
@@ -3402,10 +3412,10 @@
       "id": "computrabajo:D531D4DCB159487661373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-vendedor-v2b-pinturas-completo-en-panama-D531D4DCB159487661373E686DCF3405",
-      "titulo": "Vendedor V2B/ Pinturas - Completo",
+      "titulo": "Vendedor V2B/ Pinturas",
       "empresa": "Direcciona RH",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "distribución",
         "ventas",
@@ -3427,7 +3437,7 @@
       "titulo": "Contador/a",
       "empresa": "AQUATERRA FOODS SA",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
+      "publicada": "Hace 3 días",
       "requisitos": [
         "contabilidad"
       ],
@@ -3437,32 +3447,8 @@
       "seniority": "",
       "slug": "contador-a-64ec4b3c",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
-    },
-    {
-      "id": "computrabajo:4ECEE05776B1B28961373E686DCF3405",
-      "portal": "computrabajo",
-      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asistente-de-contabilidad-en-panama-4ECEE05776B1B28961373E686DCF3405",
-      "titulo": "Asistente de contabilidad",
-      "empresa": "Importante empresa del sector",
-      "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 2 días",
-      "requisitos": [
-        "cuentas por cobrar",
-        "trabajo en equipo",
-        "cuentas por pagar",
-        "contabilidad",
-        "QuickBooks",
-        "Excel",
-        "SAP"
-      ],
-      "resumen": "Descripción de la oferta Buscamos un(a) Asistente Contable proactivo(a), organizado(a) y con atención al detalle para unirse a nuestro equipo financiero. Será responsable de apoyar en el registro de transacciones diarias, conciliaciones bancarias y el cumplimiento de las obligaciones fiscales locales, asegurando la precisión de la información financiera de la empresa. Funciones Principales Registro y codificación de facturas de proveedores y cuentas por pagar. Preparación y control de cuentas por cobrar y gestión de cobranza inicial. Realización de conciliaciones bancarias mensuales. Apoyo en la preparación de informes para la declaración de ITBMS, remesas y retenciones. Control y arqueo de caja menuda. Archivo, organización y digitalización de documentos contables. Apoyo al Contador General en el cierre contable mensual y preparación de estados financieros. Requisitos y Perfil del Candidato Educación: Licenciatura en Contabilidad (cursando últimos años o graduado/a). Experiencia: Mínimo de 1 a 2 años en posiciones similares en Panamá. Conocimientos Técnicos: Manejo de software contable (ej: Peachtree/Sage 50, QuickBooks, SAP, o el que use tu empresa). Manejo intermedio de Microsoft Excel (tablas dinámicas, fórmulas básicas). Conocimiento básico de las normativas fiscales de la DGI. Habilidades: Capacidad analítica, honestidad, organización, orientación a resultados y excelente trabajo en equipo. ¿Qué Ofrecemos? Salario competitivo en el mercado (según experiencia). Todos los",
-      "salario": "A convenir",
-      "contrato": "Contrato por tiempo indefinido",
-      "seniority": "",
-      "slug": "asistente-de-contabilidad-4ecee057",
-      "missingCount": 1,
-      "actualizada": "2026-10-01T20:47:43.447Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:A86DEF2CFC21C87B61373E686DCF3405",
@@ -3486,7 +3472,7 @@
       "id": "computrabajo:EE9FD6397DE6DC8E61373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-tecnico-de-soporte-con-motocicleta-en-panama-EE9FD6397DE6DC8E61373E686DCF3405",
-      "titulo": "Técnico de Soporte - Con motocicleta",
+      "titulo": "Técnico de Soporte",
       "empresa": "Sega Panamá, S.A",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -3507,7 +3493,7 @@
       "id": "computrabajo:200DE444A41601B461373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-pricing-procurement-agencia-de-carga-en-panama-200DE444A41601B461373E686DCF3405",
-      "titulo": "Analista de Pricing / Procurement - Agencia de Carga",
+      "titulo": "Analista de Pricing / Procurement",
       "empresa": "Telas el Contendor",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -3554,7 +3540,7 @@
       "id": "computrabajo:8B266913653802D761373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-soporte-it-redes-y-telecomunicaciones-en-panama-8B266913653802D761373E686DCF3405",
-      "titulo": "Soporte IT - Redes y telecomunicaciones",
+      "titulo": "Soporte IT",
       "empresa": "Sega Panamá, S.A",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -3575,7 +3561,7 @@
       "id": "computrabajo:49D7421D7D29882E61373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-chofer-repartidor-en-panama-49D7421D7D29882E61373E686DCF3405",
-      "titulo": "Chofer - Repartidor",
+      "titulo": "Chofer",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -3586,7 +3572,8 @@
       "seniority": "",
       "slug": "chofer-repartidor-49d7421d",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:67EF82FDFC4E3CDF61373E686DCF3405",
@@ -3605,7 +3592,8 @@
       "seniority": "",
       "slug": "recepcionista-hotel-67ef82fd",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:919B512B5B3BD48F61373E686DCF3405",
@@ -3614,7 +3602,7 @@
       "titulo": "Captador de socios para Unicef",
       "empresa": "International Fundraising",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "trabajo en equipo"
       ],
@@ -3625,7 +3613,7 @@
       "seniority": "",
       "slug": "captador-de-socios-para-unicef-919b512b",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:F7DAD909F1D0299161373E686DCF3405",
@@ -3634,7 +3622,7 @@
       "titulo": "Bilingual Face 2 Face Fundraiser - in Panama City and Tocumen Airport",
       "empresa": "International Fundraising",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [],
       "resumen": "Descripción de la oferta We want you to be part of our team! Join international Fundraising Panama! At International Fundraising Panama, allied with UNICEF, we raise funds to support projects that truly change lives. Our goal is to help more children have better opportunities and a future filled with hope Why this opportunity is perfect for you: -Earn 650per month working only 30 hours per week, plus commissions of up to 1,500 -Commissions are unlimited: the average is an additional 300 per month, while some team members earn more than 1,500 in commissions -Enjoy a rotating schedule -Work in exclusive and comfortable locations, such as shopping malls and recognized stores, in a great working environment Make a real impact by helping children in Panama have a childhood filled with opportunities and a brighter future! Who we're looking for: -Outgoing and confident people who feel comfortable talking to and interacting with others, between 23 and 30 years old -Fluent in Spanish and with basic to intermediate English -Proactive, energetic people who enjoy connecting with others -Availability to work on weekends, with days off during the week Why join us: -Boost your resume by working with an organization that truly makes a difference -Develop valuable communication, leadership, and teamwork skills -Be part of a team with a real purpose and make a positive impact every day -Have opportunities for professional growth Take the opportunity to do something different and make a real im",
       "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-international-fundraising-8A5B988F3C6ABB61",
@@ -3643,7 +3631,7 @@
       "seniority": "",
       "slug": "bilingual-face-2-face-fundraiser-in-panama-city-and-tocumen--f7dad909",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:25453E4B2581F63661373E686DCF3405",
@@ -3652,7 +3640,7 @@
       "titulo": "Recepcionista administrativo - Recepcionista",
       "empresa": "Constructora VIP, S.A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "Microsoft Office",
         "inventario",
@@ -3665,7 +3653,7 @@
       "seniority": "",
       "slug": "recepcionista-administrativo-recepcionista-25453e4b",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:32C287BFE243F7E361373E686DCF3405",
@@ -3674,7 +3662,7 @@
       "titulo": "Subgerente de Almacén",
       "empresa": "Tova S.A.",
       "ubicacion": "San Miguelito, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "atención al cliente",
         "ventas",
@@ -3687,7 +3675,7 @@
       "seniority": "",
       "slug": "subgerente-de-almacen-32c287bf",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:D5F13E1C72E4773F61373E686DCF3405",
@@ -3696,7 +3684,7 @@
       "titulo": "Customer Service Supervisor",
       "empresa": "Infotree Global Solutions",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "Microsoft Office",
         "call center",
@@ -3712,7 +3700,7 @@
       "seniority": "",
       "slug": "customer-service-supervisor-d5f13e1c",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:956EE12C4211669461373E686DCF3405",
@@ -3721,7 +3709,7 @@
       "titulo": "Customer Service Agent - Call Center",
       "empresa": "Infotree Global Solutions",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "Microsoft Office",
         "call center",
@@ -3737,7 +3725,7 @@
       "seniority": "",
       "slug": "customer-service-agent-call-center-956ee12c",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:2FF3E04F92BD066A61373E686DCF3405",
@@ -3746,7 +3734,7 @@
       "titulo": "Estibador - Estibador",
       "empresa": "CONSOLA, S.A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "licencia de conducir",
         "transporte"
@@ -3758,7 +3746,7 @@
       "seniority": "",
       "slug": "estibador-estibador-2ff3e04f",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:D51579D27FCB711F61373E686DCF3405",
@@ -3767,7 +3755,7 @@
       "titulo": "Promotor de ventas y redes sociales",
       "empresa": "ENSAMBLES ESTRUCTURALES, S.A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "atención al cliente",
         "redes sociales",
@@ -3780,7 +3768,7 @@
       "seniority": "",
       "slug": "promotor-de-ventas-y-redes-sociales-d51579d2",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:C65A69615FD080CB61373E686DCF3405",
@@ -3789,7 +3777,7 @@
       "titulo": "Analista contable",
       "empresa": "Rh Vital",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "contabilidad",
         "facturación"
@@ -3801,7 +3789,7 @@
       "seniority": "",
       "slug": "analista-contable-c65a6961",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:F1CA302FF921F49761373E686DCF3405",
@@ -3810,7 +3798,7 @@
       "titulo": "Asesora Comercial Joyería de Lujo",
       "empresa": "Rh Vital",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "presupuesto",
         "ventas"
@@ -3822,7 +3810,7 @@
       "seniority": "",
       "slug": "asesora-comercial-joyeria-de-lujo-f1ca302f",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:FBB3C091C4B6CAB461373E686DCF3405",
@@ -3831,7 +3819,7 @@
       "titulo": "Especialista de Comunicaciones Digitales",
       "empresa": "Rh Vital",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "community manager",
         "redes sociales"
@@ -3843,7 +3831,7 @@
       "seniority": "",
       "slug": "especialista-de-comunicaciones-digitales-fbb3c091",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:48D5DFEE7D7735A261373E686DCF3405",
@@ -3852,7 +3840,7 @@
       "titulo": "Agente de ventas junior – Cobertura de Vacaciones - Sector Automotriz",
       "empresa": "Filtros Carossi",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "licencia de conducir",
         "cuentas por cobrar",
@@ -3866,7 +3854,7 @@
       "seniority": "Junior",
       "slug": "agente-de-ventas-junior-cobertura-de-vacaciones-sector-autom-48d5dfee",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:4F4200EAF756708F61373E686DCF3405",
@@ -3875,7 +3863,7 @@
       "titulo": "Asesor Comercial de Pinturas y Recubrimientos – Panamá",
       "empresa": "HOLDING(ISV)",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "ventas",
         "CRM"
@@ -3887,7 +3875,7 @@
       "seniority": "",
       "slug": "asesor-comercial-de-pinturas-y-recubrimientos-panama-4f4200ea",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:9FBD0CF5FF33C2C661373E686DCF3405",
@@ -3896,7 +3884,7 @@
       "titulo": "Asociado de ventas",
       "empresa": "Avenida 5°",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "ventas"
       ],
@@ -3926,7 +3914,7 @@
       "contrato": "Contrato por tiempo determinado",
       "seniority": "",
       "slug": "ingeniero-electrico-supervisor-de-cuadrilla-e-informes-a7b69baf",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-10-02T10:17:08.400Z"
     },
     {
@@ -3936,7 +3924,7 @@
       "titulo": "Ingeniero en sistemas, Programador - Carreras afines al cargo.",
       "empresa": "Onix Trading Company",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "mantenimiento",
         "JavaScript",
@@ -3951,7 +3939,7 @@
       "seniority": "",
       "slug": "ingeniero-en-sistemas-programador-carreras-afines-al-cargo-cf81babb",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:065632DC17934B2C61373E686DCF3405",
@@ -3960,7 +3948,7 @@
       "titulo": "Tecnico en Mecanica Diesel",
       "empresa": "Kenworth Panamá",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "mantenimiento",
         "electrónica",
@@ -3972,7 +3960,7 @@
       "seniority": "",
       "slug": "tecnico-en-mecanica-diesel-065632dc",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:AFA08E18456AB22161373E686DCF3405",
@@ -3981,15 +3969,15 @@
       "titulo": "Carniceros",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [],
-      "resumen": "Descripción de la oferta Bachiller Mínimo 2 años de experiencia en carnicería o producción cárnica Conocimiento básico de corte de cerdo. Habilidad para manejar herramientas de corte con seguridad Carné de salud vigentes (blanco y verde) Vivir en Juan Díaz o lugares aledaños Requerimientos Educación mínima: Educación Básica Secundaria años de experiencia Ayer (actualizada) Postularme Postulado Avísame con ofertas similares Denunciar empleo Gracias por ayudarnos a mejorar Computrabajo Nos tomamos muy en serio tus comentarios y lo revisaremos lo antes posible.",
+      "resumen": "Descripción de la oferta Bachiller Mínimo 2 años de experiencia en carnicería o producción cárnica Conocimiento básico de corte de cerdo. Habilidad para manejar herramientas de corte con seguridad Carné de salud vigentes (blanco y verde) Vivir en Juan Díaz o lugares aledaños Requerimientos Educación mínima: Educación Básica Secundaria años de experiencia Hace 2 días (actualizada) Postularme Postulado Avísame con ofertas similares Denunciar empleo Gracias por ayudarnos a mejorar Computrabajo Nos tomamos muy en serio tus comentarios y lo revisaremos lo antes posible.",
       "salario": "A convenir",
       "contrato": "Contrato por tiempo determinado",
       "seniority": "",
       "slug": "carniceros-afa08e18",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:B8CE0258CB5CC44161373E686DCF3405",
@@ -4014,7 +4002,7 @@
       "seniority": "",
       "slug": "ejecutivo-a-de-ventas-ciudad-de-panama-b8ce0258",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:6B208D4BEB375F1961373E686DCF3405",
@@ -4032,7 +4020,7 @@
       "seniority": "",
       "slug": "buscamos-medico-a-veterinario-a-6b208d4b",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:F10D9516E2D656F561373E686DCF3405",
@@ -4053,13 +4041,13 @@
       "seniority": "",
       "slug": "vendedor-rutero-dtt-con-experiencia-comprobada-f10d9516",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:AAF82652530DB52761373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-supervisora-limpieza-en-panama-AAF82652530DB52761373E686DCF3405",
-      "titulo": "Supervisor/a - Limpieza",
+      "titulo": "Supervisor/a",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -4072,13 +4060,14 @@
       "seniority": "",
       "slug": "supervisor-a-limpieza-aaf82652",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:3F3A334F2AA9E13961373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-salonero-con-experiencia-en-panama-3F3A334F2AA9E13961373E686DCF3405",
-      "titulo": "Salonero - Con Experiencia",
+      "titulo": "Salonero",
       "empresa": "NAPOLI RISTORANTE & PIZZERIA",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -4114,7 +4103,8 @@
       "seniority": "",
       "slug": "conductor-ayudante-de-bodega-83fbd26f",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:4507929E8BCF53FB61373E686DCF3405",
@@ -4135,13 +4125,14 @@
       "seniority": "",
       "slug": "ingeniero-a-biomedico-a-4507929e",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:2AAA594E40B3983F61373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-conserje-conserje-valet-parking-en-panama-2AAA594E40B3983F61373E686DCF3405",
-      "titulo": "Conserje - Conserje / Valet Parking",
+      "titulo": "Conserje",
       "empresa": "Anpro Holding",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -4163,7 +4154,7 @@
       "id": "computrabajo:BF176EB8EEB4393661373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-brand-manager-sector-retail-en-panama-BF176EB8EEB4393661373E686DCF3405",
-      "titulo": "Brand manager - sector Retail",
+      "titulo": "Brand manager",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -4176,13 +4167,14 @@
       "seniority": "",
       "slug": "brand-manager-sector-retail-bf176eb8",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:FF25E55334ABAD6161373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asistente-de-nominas-temporal-las-mananitas-en-panama-FF25E55334ABAD6161373E686DCF3405",
-      "titulo": "Asistente de Nóminas Temporal - Las Mañanitas",
+      "titulo": "Asistente de Nóminas Temporal",
       "empresa": "Papelera Internacional S.A.",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -4201,7 +4193,8 @@
       "seniority": "",
       "slug": "asistente-de-nominas-temporal-las-mananitas-ff25e553",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:7E983344D08ED78861373E686DCF3405",
@@ -4241,13 +4234,14 @@
       "seniority": "",
       "slug": "jefe-de-riesgos-de-credito-para-ciudad-de-panama-8a960c8b",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:55739637D94D9E7661373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-programador-junior-python-java-en-panama-55739637D94D9E7661373E686DCF3405",
-      "titulo": "Programador Junior - Python Java",
+      "titulo": "Programador Junior",
       "empresa": "Infotree Global Solutions",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -4272,7 +4266,7 @@
       "id": "computrabajo:778D517286C4984161373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-seguridad-turnos-rotativos-en-panama-778D517286C4984161373E686DCF3405",
-      "titulo": "Analista de seguridad - Turnos Rotativos",
+      "titulo": "Analista de seguridad",
       "empresa": "Business Innovation G.",
       "ubicacion": "Panamá, Panamá",
       "publicada": "Hace 2 días",
@@ -4309,7 +4303,7 @@
       "seniority": "",
       "slug": "agentes-de-ventas-bilingues-504be196",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:17FA36A5B35208FF61373E686DCF3405",
@@ -4333,7 +4327,7 @@
       "seniority": "",
       "slug": "auxiliar-de-compras-repuestos-automotrices-repuestos-automot-17fa36a5",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:2ED007ACF88350DB61373E686DCF3405",
@@ -4356,7 +4350,7 @@
       "seniority": "Senior",
       "slug": "community-manager-y-ventas-digitales-2ed007ac",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:67E83AA94563794761373E686DCF3405",
@@ -4373,7 +4367,7 @@
       "seniority": "",
       "slug": "carnicero-turno-rotativo-67e83aa9",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:641CD008325F136B61373E686DCF3405",
@@ -4391,7 +4385,7 @@
       "seniority": "",
       "slug": "instructor-de-embobinado-de-motores-electricos-641cd008",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:632F2FCDD4135C0D61373E686DCF3405",
@@ -4412,7 +4406,7 @@
       "seniority": "",
       "slug": "facilitador-a-marketing-y-ventas-con-exp-en-ia-632f2fcd",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:D1B103FF1AEEFF0661373E686DCF3405",
@@ -4432,7 +4426,7 @@
       "seniority": "",
       "slug": "asistente-de-planilla-con-experiencia-d1b103ff",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:6A79683B43A0E5A061373E686DCF3405",
@@ -4452,7 +4446,7 @@
       "seniority": "",
       "slug": "captador-de-socios-para-unicef-aplica-solo-si-vives-en-la-ci-6a79683b",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:DC258474C769464961373E686DCF3405",
@@ -4470,7 +4464,7 @@
       "seniority": "",
       "slug": "arquitecto-disenadora-de-eventos-dc258474",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:19FD0474C42742AF61373E686DCF3405",
@@ -4492,7 +4486,7 @@
       "seniority": "",
       "slug": "community-manager-19fd0474",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:75004C9DDBC47FF061373E686DCF3405",
@@ -4516,7 +4510,7 @@
       "seniority": "",
       "slug": "productora-ejecutiva-de-eventos-estrategia-75004c9d",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:91B0D91DC78791F461373E686DCF3405",
@@ -4536,7 +4530,7 @@
       "seniority": "",
       "slug": "generalista-de-recursos-humanos-con-experiencia-91b0d91d",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:B6E748919EBD5E8561373E686DCF3405",
@@ -4559,7 +4553,7 @@
       "seniority": "",
       "slug": "agente-de-soporte-tecnico-y-atencion-al-cliente-b6e74891",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:2644DC11E319A5C261373E686DCF3405",
@@ -4568,7 +4562,7 @@
       "titulo": "Asesor de ventas",
       "empresa": "Avenida 5°",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "ventas"
       ],
@@ -4578,16 +4572,16 @@
       "seniority": "",
       "slug": "asesor-de-ventas-2644dc11",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:2CE25E870746497461373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asociado-de-ventas-retail-en-panama-2CE25E870746497461373E686DCF3405",
-      "titulo": "Asociado de ventas - Retail",
+      "titulo": "Asociado de ventas",
       "empresa": "Avenida 5°",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "ventas"
       ],
@@ -4597,7 +4591,8 @@
       "seniority": "",
       "slug": "asociado-de-ventas-retail-2ce25e87",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:09062472AE2517FC61373E686DCF3405",
@@ -4620,7 +4615,7 @@
       "seniority": "",
       "slug": "conductor-profesional-reparto-de-agua-09062472",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:26E097B955242AE161373E686DCF3405",
@@ -4637,7 +4632,7 @@
       "seniority": "",
       "slug": "supervisor-personal-de-limpieza-panama-26e097b9",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:6AF3DEE59B3B8BB561373E686DCF3405",
@@ -4657,7 +4652,7 @@
       "seniority": "",
       "slug": "conserje-para-ph-en-turno-rotativo-6af3dee5",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:D298D207A220F50961373E686DCF3405",
@@ -4678,7 +4673,7 @@
       "seniority": "",
       "slug": "asistente-auditor-d298d207",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:41CD9B2B50BB302161373E686DCF3405",
@@ -4699,7 +4694,7 @@
       "seniority": "",
       "slug": "soldador-idoneo-41cd9b2b",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:4B3048A2EF8EAC3B61373E686DCF3405",
@@ -4719,7 +4714,7 @@
       "seniority": "",
       "slug": "ejecutivo-de-ventas-calle-ventas-sector-construccion-4b3048a2",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:CD77F2451E74A9A961373E686DCF3405",
@@ -4739,7 +4734,7 @@
       "seniority": "",
       "slug": "ayudante-general-con-carnet-blanco-y-verde-vigente-cd77f245",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:A540F3ACFD34E40361373E686DCF3405",
@@ -4759,7 +4754,7 @@
       "seniority": "",
       "slug": "sastre-a540f3ac",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:9678D3837213C9CE61373E686DCF3405",
@@ -4783,7 +4778,7 @@
       "seniority": "",
       "slug": "ejecutivo-a-de-venta-asesor-comercial-9678d383",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:E0331E4FD9B4EFBF61373E686DCF3405",
@@ -4805,7 +4800,7 @@
       "seniority": "",
       "slug": "administrador-de-restaurante-e0331e4f",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:A0D8F1C376D9779F61373E686DCF3405",
@@ -4830,7 +4825,7 @@
       "seniority": "",
       "slug": "asistente-administrativa-a0d8f1c3",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:55CFA4F2327E078C61373E686DCF3405",
@@ -4850,7 +4845,7 @@
       "seniority": "",
       "slug": "pricing-y-sales-support-55cfa4f2",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:59355EAF501CF1D561373E686DCF3405",
@@ -4870,7 +4865,7 @@
       "seniority": "",
       "slug": "analista-de-procesos-manual-iso-proyecto-de-3-meses-59355eaf",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:6F58FDB507F24C4D61373E686DCF3405",
@@ -4891,7 +4886,7 @@
       "seniority": "",
       "slug": "mercadeo-y-publicidad-6f58fdb5",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:E03F1E085D239D1C61373E686DCF3405",
@@ -4914,7 +4909,7 @@
       "seniority": "",
       "slug": "asistente-administrativo-contable-e03f1e08",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:7944C8ECE17E112461373E686DCF3405",
@@ -4935,7 +4930,7 @@
       "seniority": "",
       "slug": "tecnico-electricista-idoneo-7944c8ec",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:E1D34034677456B761373E686DCF3405",
@@ -4957,7 +4952,7 @@
       "seniority": "Junior",
       "slug": "contador-jr-panama-city-e1d34034",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:4BD67939D2EB917461373E686DCF3405",
@@ -4977,16 +4972,16 @@
       "seniority": "",
       "slug": "encargado-a-de-recursos-humanos-rrhh-y-planilla-4bd67939",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:015BC4E5A7F4F88961373E686DCF3405",
       "portal": "computrabajo",
       "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asociado-de-ventas-retail-en-panama-015BC4E5A7F4F88961373E686DCF3405",
-      "titulo": "Asociado de ventas - Retail",
+      "titulo": "Asociado de ventas",
       "empresa": "Avenida 5°",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Ayer",
+      "publicada": "Hace 2 días",
       "requisitos": [
         "ventas"
       ],
@@ -4996,7 +4991,8 @@
       "seniority": "",
       "slug": "asociado-de-ventas-retail-015bc4e5",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T10:17:08.400Z",
+      "empresa_url": ""
     },
     {
       "id": "computrabajo:8712D4959B10815A61373E686DCF3405",
@@ -5016,7 +5012,7 @@
       "seniority": "",
       "slug": "auxiliar-de-recursos-humanos-con-experiencia-rali-business-c-8712d495",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:443D971C3D9FE6D561373E686DCF3405",
@@ -5025,7 +5021,7 @@
       "titulo": "Conductor de Jardinería - con licencia de conducir tipo D",
       "empresa": "Eulen Panamá de Servicios, S.A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 15 horas",
+      "publicada": "Ayer",
       "requisitos": [
         "licencia de conducir",
         "transporte"
@@ -5037,7 +5033,7 @@
       "seniority": "",
       "slug": "conductor-de-jardineria-con-licencia-de-conducir-tipo-d-443d971c",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:A2CE7784A703D16061373E686DCF3405",
@@ -5046,7 +5042,7 @@
       "titulo": "Cocinero/a",
       "empresa": "EDR OUTSOURCING",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 15 horas",
+      "publicada": "Ayer",
       "requisitos": [],
       "resumen": "Descripción de la oferta Se busca cocinero/a con experiencia demostrable en cocina profesional. El candidato seleccionado deberá encargarse de la preparación y presentación de platos en un ambiente de alta cocina. Se requiere una persona creativa, con habilidades de gestión de tiempo y capacidad para trabajar en equipo. Experiencia previa en puestos similares es imprescindible. Se espera que el cocinero/a tenga conocimientos avanzados en técnicas culinarias y habilidades para dirigir al personal de cocina. Se requiere una actitud proactiva y capacidad para adaptarse a los cambios y a las demandas del servicio. Si tienes un enfoque meticuloso hacia la calidad y la excelencia culinaria, y buscas un entorno donde puedas desarrollar tus habilidades culinarias, esta posición podría ser ideal para ti. Se valorará la capacidad para trabajar bajo presión y la habilidad para crear menús innovadores y deliciosos. Requerimientos Educación mínima: Educación Técnico/ProfesionalMenos de 1 año de experienciaEdad: entre 20 y 40 añosConocimientos: Creatividad, Proactividad, Calidad, Cocina, Presentacion, Higiene de alimentos, Técnicas culinarias ",
       "salario": "550.00 $ (Mensual)",
@@ -5054,7 +5050,7 @@
       "seniority": "",
       "slug": "cocinero-a-a2ce7784",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:9168565C3288785861373E686DCF3405",
@@ -5063,7 +5059,7 @@
       "titulo": "Conductor/a operario - Conductor",
       "empresa": "DISTRIBUIDORA LA UNICO SA",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 15 horas",
+      "publicada": "Ayer",
       "requisitos": [
         "licencia de conducir",
         "atención al cliente",
@@ -5076,7 +5072,7 @@
       "seniority": "",
       "slug": "conductor-a-operario-conductor-9168565c",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:C7B4F3E4D705B53E61373E686DCF3405",
@@ -5085,7 +5081,7 @@
       "titulo": "Gerente de Mercadeo - Cadena de Restaurantes",
       "empresa": "POIN",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 15 horas",
+      "publicada": "Ayer",
       "requisitos": [],
       "resumen": "Descripción de la oferta VACANTE: GERENTE DE MERCADEO – CADENA DE RESTAURANTES Buscamos un(a) Gerente de Mercadeo altamente proactivo(a), organizado(a), detallista y orientado(a) a resultados, con experiencia en el sector gastronómico, restaurantes, hotelería, entretenimiento o áreas afines. La posición tendrá participación activa en el desarrollo, apertura, lanzamiento y posicionamiento de nuevos restaurantes, así como en el crecimiento y fortalecimiento de las marcas existentes. Principales responsabilidades: * Participar en la planificación y desarrollo de nuevos conceptos y aperturas de restaurantes, desde su etapa inicial hasta la puesta en marcha. * Dar seguimiento, junto con las áreas correspondientes, a los procesos de construcción, adecuación, equipamiento, imagen y apertura de los establecimientos. * Diseñar y ejecutar el plan integral de mercadeo de la cadena de restaurantes. * Desarrollar estrategias de lanzamiento, posicionamiento y crecimiento para cada marca. * Coordinar campañas de publicidad tradicional y digital, promociones, activaciones y eventos. * Manejar y supervisar agencias, diseñadores, community managers, fotógrafos, productores y demás proveedores relacionados con mercadeo. * Coordinar la imagen de los restaurantes, material POP, menús, señalización, branding y demás elementos de comunicación de las marcas. * Desarrollar estrategias de relaciones públicas, alianzas comerciales, influencers, medios de comunicación y convenios corporativos. * Coordin",
       "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-poin-193984E610242686",
@@ -5094,7 +5090,7 @@
       "seniority": "",
       "slug": "gerente-de-mercadeo-cadena-de-restaurantes-c7b4f3e4",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:E153DA8E051170A761373E686DCF3405",
@@ -5113,7 +5109,7 @@
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "ejecutivo-de-categoria-tecnologia-e153da8e",
-      "missingCount": 0,
+      "missingCount": 1,
       "actualizada": "2026-10-02T10:17:08.400Z"
     },
     {
@@ -5123,7 +5119,7 @@
       "titulo": "Asistente de Farmacia",
       "empresa": "Importante empresa del sector Farmacéutico",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 17 horas",
+      "publicada": "Ayer",
       "requisitos": [
         "farmacia"
       ],
@@ -5133,7 +5129,7 @@
       "seniority": "",
       "slug": "asistente-de-farmacia-ea8e543f",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:581F5BFD0E6BB01161373E686DCF3405",
@@ -5142,7 +5138,7 @@
       "titulo": "Coordinador de Bodega y Producción",
       "empresa": "Maxindustrias S.A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 18 horas",
+      "publicada": "Ayer",
       "requisitos": [
         "licencia de conducir",
         "manejo de personal",
@@ -5163,7 +5159,7 @@
       "seniority": "",
       "slug": "coordinador-de-bodega-y-produccion-581f5bfd",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:4B090B01B1C365C261373E686DCF3405",
@@ -5172,7 +5168,7 @@
       "titulo": "Profesional SST Generalistas - Ciudad de Panamá",
       "empresa": "ISES SAS",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 16 horas",
+      "publicada": "Ayer",
       "requisitos": [
         "recursos humanos",
         "nómina"
@@ -5184,7 +5180,7 @@
       "seniority": "",
       "slug": "profesional-sst-generalistas-ciudad-de-panama-4b090b01",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:5CF32B4B66738B1661373E686DCF3405",
@@ -5193,7 +5189,7 @@
       "titulo": "Aseador - Costa del Este",
       "empresa": "Importante empresa del sector Inmobiliario",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 18 horas",
+      "publicada": "Ayer",
       "requisitos": [
         "servicio al cliente"
       ],
@@ -5203,7 +5199,7 @@
       "seniority": "",
       "slug": "aseador-costa-del-este-5cf32b4b",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:DB55FFF4CEC10D4261373E686DCF3405",
@@ -5212,7 +5208,7 @@
       "titulo": "Mecánico automotriz",
       "empresa": "Carmaster Service",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 18 horas",
+      "publicada": "Ayer",
       "requisitos": [
         "servicio al cliente",
         "aire acondicionado",
@@ -5228,7 +5224,7 @@
       "seniority": "",
       "slug": "mecanico-automotriz-db55fff4",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:24BB7332A60B564D61373E686DCF3405",
@@ -5254,7 +5250,7 @@
       "seniority": "",
       "slug": "contador-financiero-contador-24bb7332",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:0BB3D3AE0A377A9361373E686DCF3405",
@@ -5275,7 +5271,7 @@
       "seniority": "",
       "slug": "planning-reporting-specialist-planificacion-y-coordinacion-0bb3d3ae",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:F500952856C1B91061373E686DCF3405",
@@ -5300,7 +5296,7 @@
       "seniority": "",
       "slug": "asistente-contable-f5009528",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:4E8AEAA2881E4F6461373E686DCF3405",
@@ -5323,7 +5319,7 @@
       "seniority": "",
       "slug": "asistente-de-seguridad-infraestructura-y-logistica-4e8aeaa2",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:1531CC2F50CCDAEB61373E686DCF3405",
@@ -5345,7 +5341,7 @@
       "seniority": "",
       "slug": "supervisor-de-recepcion-hotel-de-200-habitaciones-1531cc2f",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:0BF96D774533C6D261373E686DCF3405",
@@ -5369,7 +5365,7 @@
       "seniority": "",
       "slug": "ingeniero-industrial-0bf96d77",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:F544C35643DA4DC661373E686DCF3405",
@@ -5386,7 +5382,7 @@
       "seniority": "",
       "slug": "planchador-a-f544c356",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:4DD2A30E85A4AC2161373E686DCF3405",
@@ -5406,7 +5402,7 @@
       "seniority": "",
       "slug": "asesor-a-comercial-bancario-prestamos-de-autos-y-prestamos-p-4dd2a30e",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:9727FA06D4AC20DA61373E686DCF3405",
@@ -5430,7 +5426,7 @@
       "seniority": "",
       "slug": "asesor-de-servicio-automotriz-9727fa06",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:05992B29F9A57EFA61373E686DCF3405",
@@ -5454,7 +5450,7 @@
       "seniority": "",
       "slug": "supervisor-de-ejecucion-supervisor-de-campo-05992b29",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:8163F7D75800560861373E686DCF3405",
@@ -5472,7 +5468,7 @@
       "seniority": "",
       "slug": "manicurista-horario-de-10-am-a-7pm-domingos-libres-8163f7d7",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:1C2BEA735B10E5AC61373E686DCF3405",
@@ -5498,7 +5494,7 @@
       "seniority": "",
       "slug": "supervisor-de-produccion-de-planta-1c2bea73",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:E2D1F304D89DA51561373E686DCF3405",
@@ -5518,7 +5514,7 @@
       "seniority": "",
       "slug": "escolta-e2d1f304",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:790267687421440561373E686DCF3405",
@@ -5541,7 +5537,7 @@
       "seniority": "",
       "slug": "customer-service-agent-79026768",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:AA5466842747D5CF61373E686DCF3405",
@@ -5562,7 +5558,7 @@
       "seniority": "",
       "slug": "supervisor-de-administracion-aa546684",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:AD031B49EE046B1561373E686DCF3405",
@@ -5581,7 +5577,7 @@
       "seniority": "",
       "slug": "recepcionista-ad031b49",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:CF6C5B8676254E9C61373E686DCF3405",
@@ -5600,7 +5596,7 @@
       "seniority": "",
       "slug": "ejecutivo-a-de-credito-prestamos-y-ahorros-con-experiencia-cf6c5b86",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:E420B3B41A43540A61373E686DCF3405",
@@ -5620,7 +5616,7 @@
       "seniority": "",
       "slug": "ayudante-bodega-chofer-e420b3b4",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:750ABAD2DD07328261373E686DCF3405",
@@ -5645,7 +5641,7 @@
       "seniority": "",
       "slug": "supervisor-de-mantenimiento-hotel-conocimiento-en-refrigerac-750abad2",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:B4AFEE63F3F2D4FB61373E686DCF3405",
@@ -5672,7 +5668,7 @@
       "seniority": "",
       "slug": "cajero-recepcionista-b4afee63",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:5F90121C14A414CC61373E686DCF3405",
@@ -5695,7 +5691,7 @@
       "seniority": "",
       "slug": "vendedor-climatizacion-y-refrigeracion-5f90121c",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:89002AF6EA6BEEA761373E686DCF3405",
@@ -5704,7 +5700,7 @@
       "titulo": "Cajera Bilingüe - Inglés Indispensable",
       "empresa": "POIN",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 8 horas",
+      "publicada": "Hace 18 horas",
       "requisitos": [
         "resolución de problemas",
         "atención al cliente",
@@ -5722,7 +5718,7 @@
       "seniority": "",
       "slug": "cajera-bilingue-ingles-indispensable-89002af6",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:34B46E63524155A161373E686DCF3405",
@@ -5731,7 +5727,7 @@
       "titulo": "Gestor de Proyectos Junior - Responsable de Scrum",
       "empresa": "EDUPAN SA",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 8 horas",
+      "publicada": "Hace 18 horas",
       "requisitos": [
         "desarrollo de software",
         "negociación",
@@ -5749,7 +5745,7 @@
       "seniority": "Junior",
       "slug": "gestor-de-proyectos-junior-responsable-de-scrum-34b46e63",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:9170ECAB8CA3D56861373E686DCF3405",
@@ -5758,7 +5754,7 @@
       "titulo": "Gerente de Contabiilidad",
       "empresa": "Rh Vital",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 11 horas",
+      "publicada": "Hace 21 horas",
       "requisitos": [
         "toma de decisiones",
         "contabilidad",
@@ -5772,7 +5768,7 @@
       "seniority": "",
       "slug": "gerente-de-contabiilidad-9170ecab",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:222A793DFE25790061373E686DCF3405",
@@ -5781,7 +5777,7 @@
       "titulo": "Tecnico de Artes Graficas / Operador de Impresion Industrial",
       "empresa": "STRATEGIA RH",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 11 horas",
+      "publicada": "Hace 21 horas",
       "requisitos": [
         "mantenimiento"
       ],
@@ -5792,7 +5788,7 @@
       "seniority": "",
       "slug": "tecnico-de-artes-graficas-operador-de-impresion-industrial-222a793d",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:F8A1A8BD1BE36A8B61373E686DCF3405",
@@ -5801,7 +5797,7 @@
       "titulo": "Asistente de recursos humanos",
       "empresa": "CONSOLA, S.A.",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 12 horas",
+      "publicada": "Hace 22 horas",
       "requisitos": [
         "recursos humanos",
         "reclutamiento"
@@ -5813,7 +5809,7 @@
       "seniority": "",
       "slug": "asistente-de-recursos-humanos-f8a1a8bd",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:D396CDC5B9512EA861373E686DCF3405",
@@ -5822,7 +5818,7 @@
       "titulo": "Vendedor de repuestos automotrices - Vendedor de tienda de repuestos",
       "empresa": "Parque del Mar 37d S.A",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 12 horas",
+      "publicada": "Hace 22 horas",
       "requisitos": [
         "ventas"
       ],
@@ -5833,7 +5829,7 @@
       "seniority": "",
       "slug": "vendedor-de-repuestos-automotrices-vendedor-de-tienda-de-rep-d396cdc5",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:5632A16C79EEBBD661373E686DCF3405",
@@ -5842,7 +5838,7 @@
       "titulo": "Community Manager - Creador de contenido y manejo de redes",
       "empresa": "Superficies Panorama",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 9 horas",
+      "publicada": "Hace 19 horas",
       "requisitos": [
         "community manager",
         "redes sociales",
@@ -5855,7 +5851,7 @@
       "seniority": "",
       "slug": "community-manager-creador-de-contenido-y-manejo-de-redes-5632a16c",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:6FF2B732BEFD761861373E686DCF3405",
@@ -5864,7 +5860,7 @@
       "titulo": "Diseñador/a grafico - Realizar branding y gestion de contenido",
       "empresa": "Superficies Panorama",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 9 horas",
+      "publicada": "Hace 19 horas",
       "requisitos": [
         "redes sociales",
         "Illustrator",
@@ -5876,7 +5872,7 @@
       "seniority": "",
       "slug": "disenador-a-grafico-realizar-branding-y-gestion-de-contenido-6ff2b732",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:B3874890449C48FE61373E686DCF3405",
@@ -5885,17 +5881,17 @@
       "titulo": "Ejecutivo/a de ventas - Desarrollo de mercado y ventas B2B",
       "empresa": "Superficies Panorama",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 9 horas",
+      "publicada": "Hace 19 horas",
       "requisitos": [
         "ventas"
       ],
-      "resumen": "Descripción de la oferta Principales tareas y responsabilidades: • Prospectar y captar nuevos clientes en Panamá, principalmente constructoras, arquitectos, desarrolladores, colegios, PH, clubes deportivos, instituciones y empresas privadas. • Comercializar las diferentes soluciones de Superficies Panorama: grama sintética, canchas deportivas, pisos de caucho EPDM, parques infantiles y superficies especializadas. • Realizar visitas comerciales a clientes, obras y proyectos. • Identificar nuevas obras y oportunidades de negocio. • Preparar y dar seguimiento a cotizaciones y propuestas comerciales. • Realizar seguimiento constante a prospectos hasta concretar la venta. • Mantener y desarrollar la cartera de clientes existentes. • Coordinar con el equipo técnico y operativo para preparar propuestas adecuadas a cada proyecto. • Mantener actualizado el registro de clientes, oportunidades, cotizaciones y seguimiento comercial. • Cumplir con los objetivos y metas mensuales de ventas establecidos por la empresa. • Realizar seguimiento postventa para fortalecer la relación con los clientes y generar nuevas oportunidades comerciales. Importante: para Panorama yo enfatizaría mucho la prospección activa. No queremos un vendedor que simplemente espere consultas de Instagram o WhatsApp; buscamos alguien que salga a buscar proyectos, visite clientes, genere su propia cartera y haga seguimiento hasta cerrar la venta. Requerimientos Educación mínima: Educación Técnico/Profesional2 años de exp",
+      "resumen": "Descripción de la oferta Principales tareas y responsabilidades: (El candidato debe tener experienvia en ventas de productos para la construcción, proyectos inmobiliarios, ventas de insumos deportivos, iluminación, etc) • Prospectar y captar nuevos clientes en Panamá, principalmente constructoras, arquitectos, desarrolladores, colegios, PH, clubes deportivos, instituciones y empresas privadas. • Comercializar las diferentes soluciones de Superficies Panorama: grama sintética, canchas deportivas, pisos de caucho EPDM, parques infantiles y superficies especializadas. • Realizar visitas comerciales a clientes, obras y proyectos. • Identificar nuevas obras y oportunidades de negocio. • Preparar y dar seguimiento a cotizaciones y propuestas comerciales. • Realizar seguimiento constante a prospectos hasta concretar la venta. • Mantener y desarrollar la cartera de clientes existentes. • Coordinar con el equipo técnico y operativo para preparar propuestas adecuadas a cada proyecto. • Mantener actualizado el registro de clientes, oportunidades, cotizaciones y seguimiento comercial. • Cumplir con los objetivos y metas mensuales de ventas establecidos por la empresa. • Realizar seguimiento postventa para fortalecer la relación con los clientes y generar nuevas oportunidades comerciales. Importante: para Panorama yo enfatizaría mucho la prospección activa. No queremos un vendedor que simplemente espere consultas de Instagram o WhatsApp; buscamos alguien que salga a buscar proyectos, visi",
       "salario": "A convenir",
       "contrato": "Contrato por tiempo indefinido",
       "seniority": "",
       "slug": "ejecutivo-a-de-ventas-desarrollo-de-mercado-y-ventas-b2b-b3874890",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:0491193C37968C4761373E686DCF3405",
@@ -5904,7 +5900,7 @@
       "titulo": "Abogado Jr y Oficial de Cumplimiento",
       "empresa": "ARREND LEASING",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 10 horas",
+      "publicada": "Hace 21 horas",
       "requisitos": [],
       "resumen": "Descripción de la oferta Brindar asesoría y soporte jurídico, así como gestionar las actividades relacionadas con el cumplimiento de las disposiciones legales y regulatorias aplicables a la organización, mediante el análisis y elaboración de documentos legales, atención de consultas, seguimiento de procesos, identificación y monitoreo de riesgos de cumplimiento y elaboración de reportes, contribuyendo a la adecuada gestión de los asuntos legales y al cumplimiento del marco normativo vigente. Requisitos: Licenciatura en Ciencias Jurídicas y Sociales, Abogado y Notario | Colegiado activo. Experiencia de 1 a 2 años como Abogado Corporativo Jr., Abogado Corporativo o en posiciones jurídicas relacionadas. Experiencia en elaboración, revisión y análisis de contratos y documentos legales. Experiencia en asesoría jurídica a diferentes áreas de la organización. Deseable experiencia en temas de cumplimiento normativo, prevención de lavado de dinero y financiamiento del terrorismo. Deseable experiencia en análisis y gestión de riesgos legales y de cumplimiento. Ofrecemos: Contrato por tiempo indefinido Jornada laboral de lunes a viernes de 8:00 a 17:00 hrs y sábado de 8:00 a 12:00 según la operatividad Beneficios adicionales Requerimientos Educación mínima: Universidad2 años de experienciaConocimientos: Análisis, Análisis legal, Asesoría, Asesoría legal, Jurídico, Abogacía legal ",
       "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-arrend-leasing-FE1862606DCD2B74",
@@ -5913,7 +5909,7 @@
       "seniority": "Junior",
       "slug": "abogado-jr-y-oficial-de-cumplimiento-0491193c",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:84781E649A7ADEDA61373E686DCF3405",
@@ -5922,7 +5918,7 @@
       "titulo": "Abogado Jr y Oficial de Cumplimiento - con vehículo",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 10 horas",
+      "publicada": "Hace 21 horas",
       "requisitos": [],
       "resumen": "Descripción de la oferta Brindar asesoría y soporte jurídico, así como gestionar las actividades relacionadas con el cumplimiento de las disposiciones legales y regulatorias aplicables a la organización, mediante el análisis y elaboración de documentos legales, atención de consultas, seguimiento de procesos, identificación y monitoreo de riesgos de cumplimiento y elaboración de reportes, contribuyendo a la adecuada gestión de los asuntos legales y al cumplimiento del marco normativo vigente. Requisitos: Licenciatura en Ciencias Jurídicas y Sociales, Abogado y Notario | Colegiado activo. Experiencia de 1 a 2 años como Abogado Corporativo Jr., Abogado Corporativo o en posiciones jurídicas relacionadas. Experiencia en elaboración, revisión y análisis de contratos y documentos legales. Experiencia en asesoría jurídica a diferentes áreas de la organización. Deseable experiencia en temas de cumplimiento normativo, prevención de lavado de dinero y financiamiento del terrorismo. Deseable experiencia en análisis y gestión de riesgos legales y de cumplimiento. Ofrecemos: Contrato por tiempo indefinido Jornada laboral de lunes a viernes de 8:00 a 17:00 hrs y sábado de 8:00 a 12:00 según la operatividad Beneficios adicionales Requerimientos Educación mínima: Universidad2 años de experienciaConocimientos: Análisis, Análisis legal, Asesoría, Asesoría legal, Jurídico, Abogacía legalLicencias de conducir: automóviles / carros ",
       "salario": "A convenir",
@@ -5930,7 +5926,7 @@
       "seniority": "Junior",
       "slug": "abogado-jr-y-oficial-de-cumplimiento-con-vehiculo-84781e64",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:68C3A902D49ED47D61373E686DCF3405",
@@ -5939,7 +5935,7 @@
       "titulo": "Ejecutivo de Traspasos - con Motocicleta",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 10 horas",
+      "publicada": "Hace 21 horas",
       "requisitos": [
         "Microsoft Office"
       ],
@@ -5949,7 +5945,7 @@
       "seniority": "",
       "slug": "ejecutivo-de-traspasos-con-motocicleta-68c3a902",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:9DB9DF86723F23CC61373E686DCF3405",
@@ -5958,7 +5954,7 @@
       "titulo": "Auxiliar de cocina temporal",
       "empresa": "AR Holdings",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 13 horas",
+      "publicada": "Hace 23 horas",
       "requisitos": [
         "mantenimiento"
       ],
@@ -5968,7 +5964,7 @@
       "seniority": "",
       "slug": "auxiliar-de-cocina-temporal-9db9df86",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:4D9245CDC91DE41161373E686DCF3405",
@@ -5977,7 +5973,7 @@
       "titulo": "Almacenista - con experiencia en área de construcción",
       "empresa": "Importante empresa del sector",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 15 horas",
+      "publicada": "Ayer",
       "requisitos": [
         "mantenimiento"
       ],
@@ -5987,7 +5983,7 @@
       "seniority": "",
       "slug": "almacenista-con-experiencia-en-area-de-construccion-4d9245cd",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
     },
     {
       "id": "computrabajo:3FC6E8AB63EB3C0161373E686DCF3405",
@@ -5996,7 +5992,7 @@
       "titulo": "Asociado de ventas - Retail",
       "empresa": "Avenida 5°",
       "ubicacion": "Panamá, Panamá",
-      "publicada": "Hace 14 horas",
+      "publicada": "Ayer",
       "requisitos": [
         "ventas"
       ],
@@ -6006,7 +6002,1080 @@
       "seniority": "",
       "slug": "asociado-de-ventas-retail-3fc6e8ab",
       "missingCount": 0,
-      "actualizada": "2026-10-02T10:17:08.400Z"
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:1D676B2B7A1BBDD061373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-director-de-compras-en-panama-1D676B2B7A1BBDD061373E686DCF3405",
+      "titulo": "Director de Compras",
+      "empresa": "Ja Recursos",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 1 hora",
+      "requisitos": [
+        "toma de decisiones",
+        "inventario",
+        "ventas"
+      ],
+      "resumen": "Descripción de la oferta Objetivo de la posición Liderar la estrategia integral de compras y planificación de la organización, asegurando la disponibilidad de productos, una adecuada gestión de categorías y una toma de decisiones basada en el análisis de demanda, desempeño y rentabilidad del portafolio. La posición será responsable de desarrollar estrategias de compra, coordinar la planificación de demanda y mantener una estrecha relación con fábricas y proveedores, buscando optimizar inventarios, disponibilidad y desempeño de las diferentes categorías. Principales responsabilidades · Diseñar y ejecutar la estrategia de compras de acuerdo con los objetivos comerciales de la organización. · Liderar la planificación de demanda, considerando históricos de venta, comportamiento del mercado, temporadas y desempeño de las categorías. · Gestionar y desarrollar las diferentes categorías de productos, identificando oportunidades de crecimiento y optimización. · Analizar el desempeño de los SKU, rotación, ventas, inventario y comportamiento de cada producto para apoyar la toma de decisiones. · Coordinar y dar seguimiento a la planificación de compras con fábricas y proveedores, asegurando tiempos, cantidades y disponibilidad. · Elaborar análisis de desempeño y proyecciones para determinar necesidades de compra y reposición. · Participar en la definición de estrategias para incorporación, renovación o descontinuación de productos. · Coordinar la organización y planificación de ferias y ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "director-de-compras-1d676b2b",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:132D58F8DC747AA861373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-chofer-mensajero-empresa-impresiones-flexografia-en-panama-132D58F8DC747AA861373E686DCF3405",
+      "titulo": "Chofer / mensajero - Empresa impresiones / flexografia",
+      "empresa": "STRATEGIA RH",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 21 minutos",
+      "requisitos": [
+        "licencia de conducir",
+        "transporte",
+        "logística",
+        "despacho"
+      ],
+      "resumen": "Descripción de la oferta Se busca chofer/mensajero para empresa de impresiones. El candidato seleccionado deberá encargarse del despacho de mercancía, así como de la realización de entregas puntuales y precisas en toda la ciudad. El candidato deberá contar con licencia comercial vigente y un historial de conducción impecable. El trabajo se desarrollará de forma presencial en las instalaciones del cliente, donde el candidato se encargará de coordinar y ejecutar las entregas según las indicaciones del equipo de logística. Se busca una persona responsable, puntual y con un buen sentido de la orientación. Experiencia previa en posiciones similares como chofer o mensajero. El candidato seleccionado deberá cumplir con todos los requisitos y estar dispuesto a adaptarse a las necesidades de la empresa. Si cumples con los requisitos y estás buscando una oportunidad de trabajo estable y desafiante, esta posición es ideal para ti. Requerimientos Educación mínima: Bachillerato / Educación Media2 años de experienciaConocimientos: Puntualidad, Carga y descarga de mercancías, Conducción, Despacho de mercancía, Impresión, Licencia de conducir, Mensajería, MensajeríaLicencias de conducir: automóviles / carros ,vehículos para transporte de personas ,camiones de carga ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-strategia-rh--CD7303F280FCB219",
+      "salario": "725.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "chofer-mensajero-empresa-impresiones-flexografia-132d58f8",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:68765CC67822836C61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-subgerente-de-almacen-area-oeste-en-la-chorrera-68765CC67822836C61373E686DCF3405",
+      "titulo": "Subgerente de Almacén - área Oeste",
+      "empresa": "Tova S.A.",
+      "ubicacion": "La Chorrera, Panamá",
+      "publicada": "Hace 1 hora",
+      "requisitos": [
+        "atención al cliente",
+        "ventas",
+        "Excel",
+        "SAP"
+      ],
+      "resumen": "Descripción de la oferta Objetivos del Cargo: Supervisar, monitorear y validar diariamente las operaciones del área asignada conforme a los procedimientos establecidos en la empresa. Funciones: Atención al Cliente. Supervisión de personal. Cumplimiento de los objetivos de ventas. Conocimiento de rotación de mercancía. Cumplimiento de los procesos establecidos por la tienda para el personal. Recibir y despachar mercancías. Revisar y validar las devoluciones con los proveedores externos e internos. Revisar que la mercancía en depósito se encuentre a la venta. Identificar saldos. Distribuir al personal de acuerdo a las necesidades. Disponibilidad en abrir y cerrar la tienda. Verificar precio de venta. Realizar inventarios físicos y cíclicos. Informes de acuerdo a solicitud del área de operaciones. Manejo de KPIS. Requisitos: Experiencia mínima de 3 años como Subgerente de tienda. Experiencia en manejo de bodegas. Amplia experiencia en inventarios físico y cíclicos, lecturas con scanner. Experiencia en supervisión de personal. Manejo administrativo. Disponibilidad de tiempo. Estudios culminados en Administración de Empresas, o carreras a fines Conocimientos: Manejo de Office, Excel Nivel avanzado, manejo de SAP. Requerimientos Educación mínima: Universidad3 años de experiencia ",
+      "salario": "1,200.00 $ (Mensual)",
+      "contrato": "Otro tipo de contrato",
+      "seniority": "",
+      "slug": "subgerente-de-almacen-area-oeste-68765cc6",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:0649E8D14487511261373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-venderor-de-equipo-en-panama-0649E8D14487511261373E686DCF3405",
+      "titulo": "Venderor de equipo",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 1 hora",
+      "requisitos": [
+        "licencia de conducir"
+      ],
+      "resumen": "Descripción de la oferta Empresa del sector Agro está en busca de un vendedor de equipos agrícola y equipo amarillo, cubriendo zonas desde Coclé hasta Panamá. Cuando requiera realizar gestiones administrativas su puesto estaría ubicado en una de nuestras sucursales en el área de la 24 de diciembre. Referencias y experiencia comprobada Debe contar con licencia de conducir tipo D ya que se le asigna vehículo de la empresa. Requerimientos Educación mínima: Educación Técnico/Profesional3 años de experiencia Hace 1 hora (actualizada) Postularme Postulado Avísame con ofertas similares Denunciar empleo Gracias por ayudarnos a mejorar Computrabajo Nos tomamos muy en serio tus comentarios y lo revisaremos lo antes posible.",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "venderor-de-equipo-0649e8d1",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:E3A8AC279D7DA17261373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-coordinador-academico-de-secundaria-en-san-miguelito-E3A8AC279D7DA17261373E686DCF3405",
+      "titulo": "Coordinador Académico de Secundaria",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "San Miguelito, Panamá",
+      "publicada": "Hace 2 horas",
+      "requisitos": [
+        "trabajo en equipo",
+        "inglés"
+      ],
+      "resumen": "Descripción de la oferta Estudios de posgrado en administración o supervisión de centros escolares Liderazgo y trabajo en equipo, comunicación asertiva, criterio curricular, planificación, empatía e interés genuino por el buen progreso de los estudiantes. Manejo de plataformas interactivas y google drive, Nivel de Inglés desde B2. Coordinar operativamente el funcionamiento general del departamento, liderar el trabajo docente, guiar y reforzar la implementación del programa curricular del colegio, monitorear progreso general de estudiantes con o sin necesidades de aprendizaje, organización de eventos temáticos, gestión de reuniones de padres, generación de reportes o informes periódicos, revisión de planeamiento y evaluaciones. Docente en nivel de Secundaria, líder académico de algún departamento o área de una institución educativa, experiencia en colegios con enfoques internacionales Requerimientos Educación mínima: Postgrado4 años de experienciaIdiomas: Inglés ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "coordinador-academico-de-secundaria-e3a8ac27",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:A90D6BD0CD0A7CA061373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asistentes-de-museo-bilingue-en-panama-A90D6BD0CD0A7CA061373E686DCF3405",
+      "titulo": "Asistentes de Museo Bilingüe",
+      "empresa": "Centro de Experiencias de Museo",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 2 horas",
+      "requisitos": [
+        "atención al cliente",
+        "bilingüe",
+        "ventas"
+      ],
+      "resumen": "Descripción de la oferta Abrimos convocatoria para Asistente de Museo Bilingüe para incorporarse en nuestro equipo de trabajo. Si tienes una actitud proactiva, te apasiona el mundo del arte, el café y chocolate, te estamos esperando. Los roles implican una estrecha colaboración con visitantes (locales y extranjeros) con la finalidad de ofrecerles la mejor experiencia e innovadora, como también souvenir y productos varios. Eres pieza clave en la realización de está experiencia que debe ser excepcional y superar las espectativas en calidad, servicio y esmero. Las posiciones que estamos requeriendo son: Promotor comercial Asistente de Museo Bilingüe (el mismo tiene entre sus funciones manejo de caja, host y atención al cliente en tienda). Referencias laborales comprobables Servicio y Vocación al cliente Buena actitud y dinamismo por el buen servicio Amor y pasión por lo que haces Vivir cada experiencia con la mejor disposición y esmero Guia Bilingüe de planta Es el responsable de acompañar y guiar a los visitantes durante la realzación de experiencia.- Tu capacidad para gestionar las ventas de entradas y merchandising será fundamental para el éxito de nuestro museo. Además, tu experiencia en hosting y eventos especiales te permitirá ser pieza clave en la organización y desarrollo de nuestras actividades culturales. El puesto es de carácter presencial, por lo que es importante que puedas asistir regularmente a nuestro museo. Buscamos profesionales bilingües que puedan comunicarse",
+      "salario": "800.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "asistentes-de-museo-bilingue-a90d6bd0",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:03361122B8F3EFBF61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-inventario-en-panama-03361122B8F3EFBF61373E686DCF3405",
+      "titulo": "Analista de inventario",
+      "empresa": "AGENCIAS MOTTA S.A",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 2 horas",
+      "requisitos": [
+        "Microsoft Office",
+        "inventario",
+        "inglés",
+        "Excel"
+      ],
+      "resumen": "Descripción de la oferta Analista de Inventario Ciudad de Panamá | Presencial Nos encontramos en búsqueda de un/a Analista de Inventario para apoyar el control y seguimiento de las existencias, asegurando la confiabilidad de la información física y registrada en sistema. Principales responsabilidades Realizar inventarios cíclicos y anuales en diferentes ubicaciones. Verificar las existencias físicas versus las registradas en sistema. Identificar, analizar y dar seguimiento a diferencias de inventario. Revisar movimientos de mercancía: ingresos, transferencias y salidas. Realizar conteos y auditorías de inventario en bodegas y puntos de venta. Elaborar informes sobre diferencias, confiabilidad de inventario y mercancía por vencer. Dar seguimiento a las incidencias encontradas y comunicar oportunamente cualquier situación que pueda afectar las operaciones. Requisitos Técnico universitario en Tecnología Industrial, Administración, Ingeniería Industrial o carreras afines; o estudios universitarios en curso. Experiencia en inventarios, bodega, control de existencias o posiciones similares. Manejo de Excel y herramientas de Microsoft Office. Capacidad de análisis y atención al detalle. Inglés a nivel de lectura. Disponibilidad para trabajo presencial y realización de inventarios en diferentes ubicaciones. Requerimientos Educación mínima: Educación Técnico/Profesional2 años de experienciaDisponibilidad de viajar: Si ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-agencias-motta-sa-93D06E89CF6C1415",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "analista-de-inventario-03361122",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:4DE4E53471FBBE1061373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-jefe-de-taller-y-produccion-con-experiencia-en-panama-4DE4E53471FBBE1061373E686DCF3405",
+      "titulo": "Jefe de Taller y Producción - Con experiencia",
+      "empresa": "Taylor Decor Design",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 2 horas",
+      "requisitos": [
+        "carpintería"
+      ],
+      "resumen": "Descripción de la oferta Taylor Decor Design S.A. busca incorporar a su equipo un Jefe de Producción y Taller con experiencia en fabricación de mobiliario, capacidad de liderazgo y sólidos conocimientos técnicos. Buscamos una persona capaz de coordinar integralmente la operación del taller, trabajando en conjunto con Producción para garantizar el cumplimiento de los cronogramas, la calidad de fabricación y las fechas de entrega de cada proyecto. RESPONSABILIDADES PRINCIPALES • Planificar, organizar y supervisar las actividades diarias del taller. • Coordinar con Producción los proyectos en curso, prioridades y fechas de entrega. • Asignar trabajos y responsabilidades al personal según cada proyecto y especialidad. • Supervisar horarios, asistencia, productividad y desempeño del equipo. • Dar seguimiento diario al avance de cada proyecto y detectar atrasos antes de que afecten las entregas. • Supervisar los procesos de ebanistería, carpintería, tapicería, pintura, preparación e instalación. • Interpretar correctamente planos, diseños, medidas, detalles constructivos y especificaciones de fabricación. • Verificar medidas y detalles técnicos antes de iniciar la fabricación. • Coordinar los requerimientos de materia prima, herrajes, telas, espumas, pinturas y demás insumos necesarios para producción. • Controlar inventarios y anticipar necesidades de materiales para evitar interrupciones en el taller. • Supervisar el correcto uso de materiales, herramientas, equipos y maquinaria.",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-taylor-decor-design--4C5271537DE3F7D5",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "jefe-de-taller-y-produccion-con-experiencia-4de4e534",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:0E17917A6D0C915661373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-inteligencia-comercial-en-panama-0E17917A6D0C915661373E686DCF3405",
+      "titulo": "Analista de Inteligencia Comercial",
+      "empresa": "AQUATERRA FOODS SA",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 2 horas",
+      "requisitos": [
+        "business intelligence",
+        "análisis de datos",
+        "data analytics",
+        "Excel avanzado",
+        "Power BI",
+        "ventas",
+        "CRM"
+      ],
+      "resumen": "Descripción de la oferta Nos encontramos en la búsqueda de un Analista de Inteligencia Comercial quien será responsable de investigar mercados, identificar empresas y clientes potenciales, construir y analizar bases de datos comerciales y proporcionar información estratégica a los equipos de ventas de Ecuador, Colombia y Panamá. Buscamos una persona con capacidad analítica, orientación comercial y habilidad para transformar grandes volúmenes de información en oportunidades concretas para el equipo de ventas. Requisitos • Profesional o estudiante avanzado de Administración de Empresas, Ingeniería Industrial, Economía, Estadística, Sistemas, Business Intelligence, Data Analytics o carreras afines. • Experiencia de 2 años o más en inteligencia comercial, Business Intelligence, análisis de datos, investigación de mercados, generación de leads o áreas relacionadas. • Experiencia en manejo y análisis de bases de datos comerciales. • Excel avanzado. • Manejo de Power BI. • Experiencia utilizando CRM y/o herramientas de prospección comercial, deseable. • Capacidad para realizar investigación de empresas y mercados. • Excelente capacidad analítica y organización de información. • Orientación a resultados y fuerte enfoque comercial. Requerimientos Educación mínima: Universidad2 años de experienciaConocimientos: Capacidad de análisis, Base de datos, Enfoque a resultados, Inteligencia comercial, Microsoft excel ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "analista-de-inteligencia-comercial-0e17917a",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:62D07631B65E717061373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-soporte-tecnico-incidencias-tecnicas-y-redes-en-panama-62D07631B65E717061373E686DCF3405",
+      "titulo": "Soporte tecnico - Incidencias técnicas y redes",
+      "empresa": "AGENCIAS MOTTA S.A",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 2 horas",
+      "requisitos": [
+        "resolución de problemas",
+        "seguridad informática",
+        "Microsoft Office",
+        "mantenimiento",
+        "electrónica",
+        "inglés",
+        "redes",
+        "SQL"
+      ],
+      "resumen": "Descripción de la oferta Soporte Técnico Ciudad de Panamá | Presencial Nos encontramos en búsqueda de un/a Soporte Técnico para formar parte de nuestro equipo de Tecnología. Objetivo del puesto Brindar soporte técnico a los usuarios y asegurar el correcto funcionamiento de los equipos, sistemas y servicios de red de la organización. Principales responsabilidades Brindar soporte técnico a usuarios internos y atender incidencias. Instalar, configurar y dar mantenimiento a equipos de hardware y software. Administrar y mantener servicios de red, correo y cuentas de usuarios. Realizar mantenimiento y seguimiento de equipos informáticos. Gestionar tickets de soporte y dar seguimiento a proveedores. Apoyar en la administración de equipos, impresoras y recursos tecnológicos. Elaborar reportes y documentación relacionada con los servicios de Tecnología. Apoyar en temas de seguridad, respaldos y actualización de sistemas. Requisitos Técnico o Licenciatura en Informática, Sistemas, Electrónica, Tecnología de Sistemas o carreras afines. Mínimo 2 años de experiencia en soporte técnico y/o computación. Experiencia en instalación y mantenimiento de hardware y software. Conocimientos de redes y seguridad informática. Manejo de herramientas de soporte y sistemas de tickets. Conocimientos de SQL y Visual Basic. Manejo de Microsoft Office. Inglés. Disponibilidad para trabajo presencial. Requerimientos Educación mínima: Universidad2 años de experienciaConocimientos: Resolución de problemas, Admi",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-agencias-motta-sa-93D06E89CF6C1415",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "soporte-tecnico-incidencias-tecnicas-y-redes-62d07631",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:45E6AED59E9B15FF61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asesor-de-servicio-taller-de-mecanica-en-panama-45E6AED59E9B15FF61373E686DCF3405",
+      "titulo": "Asesor de Servicio - Taller de mecánica",
+      "empresa": "Carmaster Service",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 2 horas",
+      "requisitos": [
+        "mantenimiento",
+        "mecánica"
+      ],
+      "resumen": "Descripción de la oferta Funciones Específicas: 1. Atender teléfonos 2. Realizar Revisados vehiculares 3. Recibir autos según procedimiento 4. Cotizar repuestos con proveedores para autos en taller 5. Dar seguimiento a las cotizaciones realizadas para aprobaciones 6. Facturar Ordenes de Trabajo 7. Dar seguimiento a los clientes del status de sus autos en taller, mantener a los clientes informados 8. Mantenimiento a módulo de Citas 9. Manejo de WhatsApp taller 10. Manejo de WhatsApp revisados 11. Realizar los cierres de Punto de Venta (tarjetas) y realizar los depósitos de cheques y efectivo diariamente 12. Realizar los informes de Cierre de caja / Informe diario y entregar completos (facturas, cierres y depósitos) 13. Realizar Recibos de pago y/o abonos por adelantado de clientes crédito en sistema 14. Buscar activamente clientes 15. Control de Mensajería 16. Cualquier otra tarea asignada relacionada al taller Requerimientos Educación mínima: Educación Técnico/Profesional2 años de experienciaIdiomas: Español Edad: entre 24 y 45 añosLicencias de conducir: automóviles / carros ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-carmaster-service-3C624959399051C7",
+      "salario": "750.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "asesor-de-servicio-taller-de-mecanica-45e6aed5",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:312E4274781D1B4C61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-oficial-de-compras-en-panama-312E4274781D1B4C61373E686DCF3405",
+      "titulo": "Oficial de Compras",
+      "empresa": "Ja Recursos",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [
+        "inventario",
+        "ventas"
+      ],
+      "resumen": "Descripción de la oferta Propósito del Puesto Maximizar el rendimiento comercial de las categorías asignadas, asegurando el portafolio adecuado, precios competitivos y estrategias efectivas que impulsen ventas, rentabilidad y rotación de productos. Responsabilidades Principales Estrategia y Gestión de Categoría Desarrollar estrategias de categoría y revisión de líneas de producto. Definir estrategias de entrada y salida de SKUs. Monitorear desempeño comercial y rentabilidad de productos. Realizar análisis de demanda y rotación de inventario. Ejecutar cambios y actualizaciones de precios. Gestión Comercial y Promocional Liderar iniciativas promocionales para impulsar ventas y rotación. Coordinar ejecución de ferias y eventos comerciales. Preparar categorías y productos para ferias de compra semestrales. Realizar visitas a clientes y minoristas para revisión de líneas e investigación de mercado. Relación con Proveedores y Desarrollo de Producto Mantener comunicación continua con proveedores internacionales (principalmente China). Coordinar abastecimiento y tiempos de entrega. Supervisar arte, empaque y cumplimiento normativo de productos. Investigar tendencias y avances tecnológicos relacionados con la categoría. Capacitación y Soporte Comercial Capacitar al equipo de ventas sobre productos y categorías. Elaborar material de conocimiento de producto. Alinear lanzamientos y promociones con los equipos comerciales. Funciones Periódicas Semanales Planificación de demanda. Análisis",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "oficial-de-compras-312e4274",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:4AC9E2047DDBB44761373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-inspector-de-proyectos-e-instalacion-en-panama-4AC9E2047DDBB44761373E686DCF3405",
+      "titulo": "Inspector de Proyectos e Instalación",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [],
+      "resumen": "Descripción de la oferta Prestigiosa empresa dedicada a la manufactura solicita: Inspector de Proyectos e Instalación Experiencia en: Inspección de Obra gris, acabados e instalación de mobiliario. Supervisar ejecución de proyectos y documentar avances. Solicitar el planeamiento de instaladores internos o contratistas externo para proyectos. Analizar todos los procesos requeridos y planos necesarios para las instalaciones. Requisitos: 2 años de experiencia como mínimo Auto propio Estudios en Arquitectura, Edificaciones, Diseño de Interiores o carreras afines. Si cumples con los requisitos no dudes en postularte! Requerimientos Educación mínima: Universidad2 años de experienciaEdad: entre 28 y 45 añosLicencias de conducir: automóviles / carros ",
+      "salario": "999.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "inspector-de-proyectos-e-instalacion-4ac9e204",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:57EA44ADE55DB44A61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-ingeniero-industrial-en-panama-57EA44ADE55DB44A61373E686DCF3405",
+      "titulo": "Ingeniero Industrial",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [
+        "AutoCAD",
+        "Excel",
+        "SAP",
+        "ERP"
+      ],
+      "resumen": "Descripción de la oferta Prestigiosa empresa se encuentra en la búsqueda un Ingeniero Industrial Propósito general: Garantizar que se cumplan todas las condiciones de pre proyecto óptimo, para que el instalador realice su función eficientemente y con calidad. Ser un punto de contacto único con el cliente a fin de lograr una comunicación correcta sobre los tiempos de entrega y ejecución. Experiencia: De 2 a 3 años mínimos administración de proyectos de remodelación o construcción. De 2 a 3 años con atención directa al cliente. Experiencia generando cronogramas y reportes de avance y control de seguimiento de proyecto. Perfil Educativo: Licenciatura en Ing. Industrial. Estudios de administración de proyectos. Conocimiento de AUTOCAD, SKETCHUP, u otro software CAD. Paquete de Office, Excel intermedio o más preferible. Conocimiento de mobiliario es preferible. Conocimiento de SAP u otro ERP preferible. Si cumples con los requisitos no dudes en posturlarte! Requerimientos Educación mínima: Universidad2 años de experienciaEdad: entre 25 y 45 añosConocimientos: Comunicación, Administración de proyecto, Calidad, Ingeniería industrial, Microsoft excel, Procesos de producción, Reporte, Seguimiento de proyectos, Ejecución ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "ingeniero-industrial-57ea44ad",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:420015367879F75261373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-instalador-de-muebles-en-panama-420015367879F75261373E686DCF3405",
+      "titulo": "Instalador de Muebles",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [
+        "licencia de conducir",
+        "electricidad"
+      ],
+      "resumen": "Descripción de la oferta Prestigiosa empresa dedicada a la manufactura solicita: Instalador de Muebles Requisitos: -Bachiller completo -Licencia de conducir tipo D, saber manejar auto manual -Experiencia mínima de 2 años -Experiencia en acabados (Gypsum, pisos, electricidad, entre otros). -Experiencia comprobada instalando muebles. Si cumples con los requsitos no dudes en posturlarte. Requerimientos Educación mínima: Bachillerato / Educación Media2 años de experienciaEdad: entre 25 y 45 añosLicencias de conducir: automóviles / carros ",
+      "salario": "600.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "instalador-de-muebles-42001536",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:0A40ED40CFCB2DB361373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-estudiante-de-edificacion-en-panama-0A40ED40CFCB2DB361373E686DCF3405",
+      "titulo": "Estudiante de Edificación",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [
+        "licencia de conducir",
+        "Excel",
+        "Word",
+        "ERP"
+      ],
+      "resumen": "Descripción de la oferta Empresa dedicada a la Manufactura esta en busqueda de estudiantes de la Licenciatura en Edificaciones, Seria encargado de toma de medidas utilizando el escáner (LiDAR) de las áreas indicadas en la solicitud de toma de Medida. Estudios: Estudiantes de la Licenciatura en Edificaciones. Experiencia • Conocimiento Avanzado de Software CAD en 2D y 3D (Modelado BIM es un Plus) • Indispensable licencia de Conducir al día y Auto Propio • Experiencia Previa con Interacción con Clientes Externos. • Manejo Avanzado del Paquete MS Office (Énfasis en Excel, Power Point, Word) (MS Teams preferible) • Uso de algún ERP (preferible) • Conocimiento de Tecnología LiDAR (es un plus) o algún equipo similar como Estaciones Totales • Buen dominio en toma de medidas en campo con diferentes equipos. Indispensable vehiculo propio. Si cumples con los requisitos no dudes en postularte! Requerimientos Educación mínima: Universidad1 año de experienciaEdad: entre 22 y 40 añosConocimientos: Gestión de equipos, Escáner, Manufactura ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "estudiante-de-edificacion-0a40ed40",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:1BB8803A85C0D9CA61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-geometra-tomador-de-medidas-en-panama-1BB8803A85C0D9CA61373E686DCF3405",
+      "titulo": "Geómetra (tomador de medidas)",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [
+        "licencia de conducir",
+        "inglés",
+        "Excel",
+        "Word",
+        "ERP"
+      ],
+      "resumen": "Descripción de la oferta El geómetra es el encargado de realizar toma de medida utilizando el escáner (LiDAR) de las áreas indicadas en la solicitud de toma de Medida. Estudios: Licenciatura en Arquitectura o Ingeniería Civil. Experiencia • Conocimiento Avanzado de Software CAD en 2D y 3D (Modelado BIM es un Plus) • Licencia de Conducir al día y Auto Propio • Experiencia Previa con Interacción con Clientes Externos. • Manejo Avanzado del Paquete MS Office (Énfasis en Excel, Power Point, Word) (MS Teams preferible) • Uso de algún ERP (preferible) • Manejo del trabajo bajo situaciones de estrés. • Conocimiento de Tecnología LiDAR (es un plus) o algún equipo similar como Estaciones Totales • Buen dominio en toma de medidas en campo con diferentes equipos. • Inglés Intermedio (preferible) • Experiencias en Manejo de Proyectos bajo estándares PMI / PRINCE2 / Agile (preferible). Requerimientos Educación mínima: Universidad4 años de experienciaIdiomas: Inglés Edad: entre 28 y 45 añosLicencias de conducir: automóviles / carros Hace 3 horas (actualizada) Postularme Postulado Avísame con ofertas similares Denunciar empleo Gracias por ayudarnos a mejorar Computrabajo Nos tomamos muy en serio tus comentarios y lo revisaremos lo antes posible.",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "geometra-tomador-de-medidas-1bb8803a",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:D2090362BEA00E8C61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-ejecutivo-de-desarrollo-comercial-en-panama-D2090362BEA00E8C61373E686DCF3405",
+      "titulo": "Ejecutivo de Desarrollo Comercial",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [],
+      "resumen": "Descripción de la oferta Estamos en busca de un Ejecutivo de Desarrollo Comercial para unirse a nuestro equipo. Objetivo: Impulsar el crecimiento estratégico mediante la gestión activa de relaciones comerciales, la detección temprana de oportunidades de negocio y el posicionamiento de la empresa como la mejor alternativa integral en soluciones para la industria del mueble, diseño de interiores y elementos arquitectónicos. Responsabilidades Principales Relaciones Públicas, Visitas y Gestión de Alianzas. Establecer, fortalecer y mantener relaciones con arquitectos, diseñadores, promotoras y constructoras. Realizar visitas constantes y sistemáticas a estudios de arquitectura, firmas de diseño y clientes potenciales. Promover las soluciones para que sean especificadas en proyectos. Realizar presentaciones individuales y grupales de productos, colecciones, marcas propias, marcas premium y servicios de fabricación, entre otros. Visitar proyectos en ejecución para detectar oportunidades y fortalecer la relación comercial. En esta posición, serás responsable de identificar y desarrollar nuevas oportunidades de negocio, gestionar relaciones con clientes y partners estratégicos, y contribuir al crecimiento y expansión de nuestros servicios. Tu capacidad para analizar el mercado y detectar tendencias te permitirá diseñar y ejecutar estrategias de desarrollo comercial que impulsen nuestros objetivos de crecimiento. Deberás contar con una sólida comprensión del mercado y de las dinámicas ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "ejecutivo-de-desarrollo-comercial-d2090362",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:2A236C01CC9EEC3361373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-coordinador-de-proyectos-comerciales-en-panama-2A236C01CC9EEC3361373E686DCF3405",
+      "titulo": "Coordinador de Proyectos Comerciales",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [
+        "ventas",
+        "Excel"
+      ],
+      "resumen": "Descripción de la oferta Empresa dedidicada a la industria Manufacturera se encuentra en busqueda de un Coordinador de Proyectos Comerciales. Propósito del puesto Coordinar y dar seguimiento al flujo de proyectos de Ventas Institucionales, controlando la asignación de trabajos a diseñadores, fechas comprometidas, avances, entregables y pendientes. Actúa como enlace entre los ejecutivos de ventas y el equipo de diseño, asegurando organización, trazabilidad y cumplimiento oportuno de los compromisos asumidos con cada cliente. Funciones principales: Planificación y organización: capacidad para administrar simultáneamente múltiples proyectos, actividades, responsables y fechas de entrega. Seguimiento y control: disciplina para monitorear avances, identificar atrasos y pendientes y asegurar su cierre oportuno. Coordinación transversal: capacidad para articular el trabajo de ejecutivos de ventas, diseñadores y otras áreas sin requerir autoridad jerárquica directa. Orientación al cliente y cumplimiento: comprensión de la importancia de los compromisos comerciales y capacidad para priorizar acciones según su impacto sobre el cliente. Manejo y análisis de información: capacidad para mantener controles confiables de proyectos, asignaciones, fechas y estatus, utilizando Excel u otras herramientas de seguimiento y generando alertas oportunas. Estudios en Ingenieria Industrial, Arquitectura, Gestion de Proyestos o similares. Requerimientos Educación mínima: Universidad4 años de experienci",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "coordinador-de-proyectos-comerciales-2a236c01",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:B4AF42325DFB193A61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-chapistero-en-panama-B4AF42325DFB193A61373E686DCF3405",
+      "titulo": "Chapistero",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [
+        "mantenimiento"
+      ],
+      "resumen": "Descripción de la oferta Empresa dedicada a la Manufactura esta en la busqueda de Técnico en Preparación de Pintura Si tienes habilidades avanzadas en técnicas de pintura, aplicación de acabados, esta oportunidad es para ti. Funciones: Realizar el proceso de pintura de cada pieza (lijar, mezclar, preparar y aplicar pintura). Efectuar las actividades de mantenimiento para conservar en óptimas condiciones. Y cuidar todo su equipo de trabajo, incluyendo el equipo de protección personal, como las mascarillas de seguridad, guantes y delantal. Tus responsabilidades incluirán la preparación de superficies para pintura, aplicación de pinturas, acrílicos y otros productos de acabado según las especificaciones del proyecto. Deberás trabajar en colaboración con el equipo de producción para asegurar que los plazos se cumplan y que los estándares de calidad se mantengan altos. Perfil educativo: Bachillerato completo preferiblemente con especialización en Chapistería. Poseer conocimiento en pintura (muebles y autos). Si tienes un enfoque meticuloso y un compromiso con la excelencia en el acabado de superficies, este puesto es ideal para ti. ¡Únete a nuestro equipo y deja tu huella en cada proyecto! Requerimientos Educación mínima: Bachillerato / Educación Media1 año de experienciaEdad: entre 24 y 45 añosConocimientos: Acabados, Aplicaciones, Manufactura, Preparación de superficies, Producción, Técnicas de pintura, Pintura, Pintura industrial ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "chapistero-b4af4232",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:BE1B7511147D2E4E61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asistente-de-operario-de-maquina-en-san-miguelito-BE1B7511147D2E4E61373E686DCF3405",
+      "titulo": "Asistente de Operario de Máquina",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "San Miguelito, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [
+        "electricidad",
+        "mecánica"
+      ],
+      "resumen": "Descripción de la oferta Empresa dedicada a la manufactura solicita Asistente de Operario de Máquina sin experiencia laboral. Requisitos: Poseer un Tecnico o estar cursando una Licenciatura en ( Mecánica, Electricidad, Mecánica de Precisión, Autotrónica) -Proactivo -Puntual -Responsable Requerimientos Educación mínima: Bachillerato / Educación Media años de experiencia ",
+      "salario": "600.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "asistente-de-operario-de-maquina-be1b7511",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:9E99C6BF0CFDA76E61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-impulsadora-de-ventas-en-panama-9E99C6BF0CFDA76E61373E686DCF3405",
+      "titulo": "Impulsador/a de ventas",
+      "empresa": "Tova S.A.",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 4 horas",
+      "requisitos": [
+        "trabajo bajo presión",
+        "mantenimiento",
+        "inventario",
+        "ventas"
+      ],
+      "resumen": "Descripción de la oferta Importancia del Cargo: Representar la marca frente a los clientes, generando ventas con un enfoque al servicio. Crear un vinculo entre cliente, tienda y marca. Funciones del cargo: Representar la marca y brindar una buena imagen de la misma frente al cliente. Conocer y alcanzar los objetivos fijados de venta. Atender y asesorar a los clientes que visiten la tienda. Mantenimiento del área de exhibición (muebles, vitrinas, merchandising). Manejo de cartera de cliente. Dar seguimiento a los clientes para lanzamientos, apartados, promociones entre otros. Entrega de informe al área sobre los avances en las ventas, dudas, quejas, sugerencias, entre otros. Realizar inventario de los productos de forma aleatoria y mensual. Recepción de mercancía y surtido. Perfil requerido: Experiencia mínima de 1 año en posiciones similares o afines. Bachiller Completo. Experiencia como dermoconsejera, venta y asesoría de productos de cuidado para la piel. Disponibilidad para laborar turnos de centro comercial. Capacidad de trabajo bajo presión. Buena presencia. Proactividad. Requerimientos Educación mínima: Bachillerato / Educación Media2 años de experiencia ",
+      "salario": "700.00 $ (Mensual)",
+      "contrato": "Otro tipo de contrato",
+      "seniority": "",
+      "slug": "impulsador-a-de-ventas-9e99c6bf",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:664ADD97E646934561373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-guia-turistico-de-buses-en-panama-664ADD97E646934561373E686DCF3405",
+      "titulo": "Guía turístico - de Buses",
+      "empresa": "POIN",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 5 horas",
+      "requisitos": [
+        "atención al cliente",
+        "mantenimiento",
+        "transporte",
+        "logística",
+        "bilingüe",
+        "inglés"
+      ],
+      "resumen": "Descripción de la oferta ¿Te apasiona el turismo, la atención al cliente y disfrutas compartir experiencias con personas de diferentes nacionalidades? Buscamos un(a) Guía Turístico de Buses Bilingüe con excelente actitud de servicio, habilidades de comunicación y capacidad para ofrecer recorridos seguros, informativos y memorables. Funciones Principales Conducir buses de pasajeros de manera segura y responsable durante los recorridos programados. Brindar información turística, cultural e histórica a los visitantes en español e inglés. Recibir, orientar y asistir a los pasajeros antes, durante y después de cada recorrido. Garantizar una experiencia de servicio excepcional para clientes nacionales e internacionales. Velar por el cumplimiento de las normas de seguridad y operación durante las rutas. Reportar novedades operativas, incidencias o requerimientos de mantenimiento de la unidad. Mantener una imagen profesional y cordial en todo momento. Apoyar en la coordinación y logística de grupos turísticos cuando sea requerido. Requerimientos Educación mínima: Educación Técnico/Profesional2 años de experienciaIdiomas: Inglés Edad: entre 35 y 50 añosConocimientos: Adherencia o cumplimiento de normas, Capacidad de coordinación, Comunicación, Gestión de equipos, Bilingüe, Conducción, Español, Inglés, Planificación logística, Atención al clienteLicencias de conducir: vehículos para transporte de personas ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-poin-193984E610242686",
+      "salario": "800.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "guia-turistico-de-buses-664add97",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:3FE6BDF7EC1D890761373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-encargadoa-de-sucursal-con-experiencia-en-cafe-en-panama-3FE6BDF7EC1D890761373E686DCF3405",
+      "titulo": "Encargado/a de Sucursal - Con experiencia en café",
+      "empresa": "La Vasquita",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 5 horas",
+      "requisitos": [
+        "atención al cliente"
+      ],
+      "resumen": "Descripción de la oferta Oferta de Trabajo – Encargado/a de Sucursal (Hostelería) Buscamos Encargado/a de Sucursal para cafetería/restaurante, con sólida experiencia en hostelería y gestión de equipos. Requisitos indispensables: Más de 5 años de experiencia en hostelería. Mínimo 2 años de experiencia como encargado/a (requisito excluyente). Experiencia en gestión de personal, turnos y operación diaria. Todos los papeles en regla. Carnets y permisos vigentes según normativa. Capacidad de liderazgo, responsabilidad y orientación a resultados. Condiciones del puesto: Jornada completa. Salario base: 700 USD mensuales. Domingos pagados aparte. Incentivo por objetivos: hasta 250 USD mensuales, según cumplimiento. Incorporación inmediata. Funciones principales: Supervisión del equipo y organización de turnos. Control de calidad del servicio y atención al cliente. Gestión operativa diaria de la sucursal. Cumplimiento de procedimientos internos y normativas. Apoyo a la dirección en la consecución de objetivos. Si buscas un puesto estable, con responsabilidad y posibilidad de incentivos por desempeño, esta es tu oportunidad. Requerimientos Educación mínima: Educación Técnico/Profesional5 años de experienciaEdad: A partir de 25 años ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-la-vasquita--58C49E37F9436FEC",
+      "salario": "700.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "encargado-a-de-sucursal-con-experiencia-en-cafe-3fe6bdf7",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:F32081D85BB51E0961373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-mecanico-en-panama-F32081D85BB51E0961373E686DCF3405",
+      "titulo": "Mecánico",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 5 horas",
+      "requisitos": [
+        "atención al cliente"
+      ],
+      "resumen": "Descripción de la oferta Bucamos mecánico con conocimiento general (ensamble, piezas, diagnóstico y mantenimeinto) y experiencia comprobable en equipo agrícola y línea amarilla (construcción). Que sea responsable y coomprometido con su trabajo y con la calidad de atención al cliente. Para el área de tocumen / 24 de diciembre ( de preferencia que resida cerca a esta zona). Salario según experiencia Horarios de lunes a viernes de 7:30 am a 5:00 pm y sábados de 7:30 am a 1:00 pm Contrato indefinido Requerimientos Educación mínima: Educación Técnico/Profesional2 años de experiencia ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "mecanico-f32081d8",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:79AD71F5B7FB4B2161373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-tecnico-preparador-de-pintura-en-panama-79AD71F5B7FB4B2161373E686DCF3405",
+      "titulo": "Técnico Preparador de Pintura",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 3 horas",
+      "requisitos": [
+        "mantenimiento"
+      ],
+      "resumen": "Descripción de la oferta Empresa dedicada a la Manufactura esta en la busqueda de Técnico en Preparación de Pintura Si tienes habilidades avanzadas en técnicas de pintura, aplicación de acabados, esta oportunidad es para ti. Funciones: Realizar el proceso de pintura de cada pieza (lijar, mezclar, preparar y aplicar pintura). Efectuar las actividades de mantenimiento para conservar en óptimas condiciones. Y cuidar todo su equipo de trabajo, incluyendo el equipo de protección personal, como las mascarillas de seguridad, guantes y delantal. Tus responsabilidades incluirán la preparación de superficies para pintura, aplicación de pinturas, acrílicos y otros productos de acabado según las especificaciones del proyecto. Deberás trabajar en colaboración con el equipo de producción para asegurar que los plazos se cumplan y que los estándares de calidad se mantengan altos. Perfil educativo: Bachillerato completo preferiblemente con especialización en Chapistería. Poseer conocimiento en pintura (muebles y autos). Si tienes un enfoque meticuloso y un compromiso con la excelencia en el acabado de superficies, este puesto es ideal para ti. ¡Únete a nuestro equipo y deja tu huella en cada proyecto! Requerimientos Educación mínima: Bachillerato / Educación Media1 año de experienciaEdad: entre 23 y 45 años ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "tecnico-preparador-de-pintura-79ad71f5",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:3A805869A89283EE61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-supervisor-operativo-lectura-panama-en-panama-3A805869A89283EE61373E686DCF3405",
+      "titulo": "supervisor operativo lectura - Panamá",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 6 horas",
+      "requisitos": [
+        "electricidad"
+      ],
+      "resumen": "Descripción de la oferta IMPORTANTE MULTINACIONAL BUSCA TECNICOS/TECNOLOGOS EN ÁREAS DE ELECTRICIDAD PARA HACER PARTE DE SU EQUIPO EN PANAMÁ. Experiencia: Dos (2) años en actividades de supervisión y gestión del talento humano en entidades del sector público o privado. Si cuentas con estas características postúlate! Requerimientos Educación mínima: Educación Técnico/Profesional2 años de experienciaConocimientos: Capacidad de coordinación, Electricidad, Lectura, Supervisión, Supervisión de operaciones ",
+      "salario": "1,498.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "supervisor-operativo-lectura-panama-3a805869",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:C260D8D2FCBA034961373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-supervisor-hse-panama-en-panama-C260D8D2FCBA034961373E686DCF3405",
+      "titulo": "supervisor hse - Panamá",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 7 horas",
+      "requisitos": [
+        "electricidad"
+      ],
+      "resumen": "Descripción de la oferta IMPORTANTE MULTINACIONAL BUSCA TECNOLOGOS EN ÁREAS DE ELECTRICIDAD PARA HACER PARTE DE SU EQUIPO EN PANAMÁ. Experiencia: Un (1) año en actividades relacionadas con el cargo a desempeñar ¡Si tienes un tecnólogo en seguridad y salud en el trabajo y cuentas con estas características postúlate! Requerimientos Educación mínima: Educación Técnico/Profesional1 año de experienciaConocimientos: Electricidad, Lectura, Riesgos laborales, Salud ocupacional, Supervisión de operaciones ",
+      "salario": "1,600.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "supervisor-hse-panama-c260d8d2",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:77220D0D875E74CB61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-gestor-social-panama-en-panama-77220D0D875E74CB61373E686DCF3405",
+      "titulo": "gestor social - Panamá",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 8 horas",
+      "requisitos": [],
+      "resumen": "Descripción de la oferta IMPORTANTE MULTINACIONAL BUSCA TECNOLOGO/PROFESIONAL EN ÁREAS DE CIENCIAS SOCIALES O AFINES PARA HACER PARTE DE SU EQUIPO EN PANAMÁ. Experiencia: Un (1) año en actividades de gestión social y comunitaria (en proyectos de desarrollo social. ¡Profesional/Tecnólogo en Ciencias Sociales y/o afines postúlate! Requerimientos Educación mínima: Educación Técnico/Profesional1 año de experienciaConocimientos: Capacidad de asesorar, Ciencias sociales, Salud ocupacional ",
+      "salario": "1,500.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "gestor-social-panama-77220d0d",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:0A2D597F190FB41461373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-programador-panama-en-panama-0A2D597F190FB41461373E686DCF3405",
+      "titulo": "programador - Panamá",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 8 horas",
+      "requisitos": [
+        "facturación"
+      ],
+      "resumen": "Descripción de la oferta IMPORTANTE MULTINACIONAL BUSCA TECNOLOGO EN ÁREAS DE INFOMATICA O AFINES PARA HACER PARTE DE SU EQUIPO EN PANAMÁ. Experiencia: Un (1) año en actividades relacionadas con la prestación de servicios públicos domiciliarios con entidades del sector público o privado; con conocimiento de programación de actividades de campo principalmente relacionadas con el proceso de facturación. y/o supervisión y gestión del talento humano. ¡Tecnólogo en Informática y/o afines postúlate! Requerimientos Educación mínima: Educación Técnico/Profesional1 año de experienciaConocimientos: Programacion ",
+      "salario": "1,600.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "programador-panama-0a2d597f",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:B2AA69BC74DFC0DC61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-coordinador-operativo-panama-en-panama-B2AA69BC74DFC0DC61373E686DCF3405",
+      "titulo": "Coordinador operativo - Panamá",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 9 horas",
+      "requisitos": [
+        "manejo de personal"
+      ],
+      "resumen": "Descripción de la oferta IMPORTANTE MULTINACIONAL BUSCA PROFESIONAL EGRESADO DE CUALQUIER INTITUCIÓN PARA HACER PARTE DE SU EQUIPO EN PANAMÁ. Experiencia: Tres (3) años en actividades relacionadas con la administración, control, coordinación y/o dirección y/o el manejo de personal y con conocimientos de informática y análisis de bases de datos. ¡Si eres profesional, postúlate! Requerimientos Educación mínima: Educación Técnico/Profesional3 años de experienciaConocimientos: Capacidad de coordinación, Programacion, Coordinación ",
+      "salario": "2,200.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "coordinador-operativo-panama-b2aa69bc",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:D85475A02B2C7E0B61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-lectura-panama-en-panama-D85475A02B2C7E0B61373E686DCF3405",
+      "titulo": "analista de lectura - Panamá",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 10 horas",
+      "requisitos": [
+        "electricidad"
+      ],
+      "resumen": "Descripción de la oferta IMPORTANTE MULTINACIONAL BUSCA TECNOLOGO O ESTUDIANTE DE TECNOLOGIA EN ÁREAS DE ELECTRICIDAD O AFINES PARA HACER PARTE DE SU EQUIPO EN PANAMÁ. Experiencia: Un (1) año en actividades relacionadas con la prestación de servicios públicos domiciliarios con entidades del sector público o privado. ¡Si cumples con estas características postúlate, postúlate! Requerimientos Educación mínima: Educación Técnico/Profesional1 año de experienciaConocimientos: Capacidad de análisis, Programacion ",
+      "salario": "900.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "analista-de-lectura-panama-d85475a0",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:7ED4EBD9D73EE9ED61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-jefe-de-mantenimiento-las-mananitas-en-panama-7ED4EBD9D73EE9ED61373E686DCF3405",
+      "titulo": "Jefe de Mantenimiento - Las Mañanitas",
+      "empresa": "Papelera Internacional S.A.",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 10 horas",
+      "requisitos": [
+        "resolución de problemas",
+        "toma de decisiones",
+        "mantenimiento",
+        "mecánica"
+      ],
+      "resumen": "Descripción de la oferta Planificar, dirigir y controlar la gestión integral del mantenimiento en las unidades productivas asignadas, asegurando la disponibilidad, confiabilidad y óptimo funcionamiento de los equipos, maquinarias e instalaciones, mediante la administración eficiente del personal, los recursos y los programas de mantenimiento y gestión de activos, garantizando el cumplimiento de los estándares de seguridad, calidad, productividad y mejora continua Requerimos: Licenciatura en Ingeniería Mecánica, Electromecánica, Eléctrica, Industrial o carreras afines. Experiencia mínima de 2 años en supervisión de mantenimiento industrial, preferiblemente en plantas de manufactura o industrias de procesos continuos. Conocimientos sólidos en mantenimiento preventivo, correctivo y predictivo. Experiencia en programación de PLC y variadores de frecuencia y software de maquinaria industrial Capacidad para planificar, organizar y dar seguimiento a planes de mantenimiento. Manejo de indicadores de gestión (KPIs), control de órdenes de trabajo y reportes técnicos. Conocimiento de normas de seguridad industrial y buenas prácticas operativas. Habilidad para la resolución de problemas y toma de decisiones. Disponibilidad para laborar de domingo a viernes Residencia en zonas cercanas a Las Mañanitas Ofrecemos: Oportunidad de Crecimiento Capacitaciones constantes Pertenecer a una empresa líder en la región Requerimientos Educación mínima: Universidad2 años de experienciaConocimientos: Ef",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "jefe-de-mantenimiento-las-mananitas-7ed4ebd9",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:F4DD95E4F96ED96661373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-ejecutivo-de-ventas-calle-con-auto-panama-centro-en-panama-F4DD95E4F96ED96661373E686DCF3405",
+      "titulo": "Ejecutivo de Ventas Calle con Auto - Panamá Centro",
+      "empresa": "PROWORK GROUP PANAMÁ",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 10 horas",
+      "requisitos": [
+        "licencia de conducir",
+        "atención al cliente",
+        "trabajo en equipo",
+        "PowerPoint",
+        "ventas",
+        "Excel",
+        "Word"
+      ],
+      "resumen": "Descripción de la oferta Empresa del sector telecomunicaciones, con operación en Panamá, zona Centro, mantiene disponible la vacante de Ejecutivo de Ventas Calle B2C, dentro de una operación comercial enfocada en prospección en campo, gestión de clientes y seguimiento de servicios. La posición está orientada a perfiles comerciales con experiencia en ventas puerta a puerta, toque en frío y gestión diaria de agenda, integrándose a una estructura formal con objetivos definidos. Funciones: * Cumplimiento de metas mensuales de venta. * Ejecución de agenda diaria de visitas y prospección. * Control de gestión e ingresos diarios. * Contacto con base de datos para reconexiones y nuevas ventas. * Seguimiento a procesos de instalación de servicios. Requisitos: * Experiencia en ventas, toque en frío y atención al cliente de mínimo uno a dos años consecutivos comprobable. * Tener auto propio y en buen estado. * Tener su licencia de conducir vigente * Bachiller completo * Conocimiento básico de Programas de Word, Excel y PowerPoint, uso del Internet * Residir en las zonas que van de Los Andes hacia Ancón (Transístmica, Pan de Azúcar, Bethania, La Locería, Vía España, carrasquilla, Vía Fernández de Cordoba, Vía Porras, Bella Vista, Calidonia, Santa Ana, etc.) Competencias y/o habilidades: * Ventas * Persuasión * Buena Comunicación * Honestidad y Responsabilidad * Trabajo en equipo y colaboración * Fácil adaptación a los cambios Horario: lunes a sábado de 8am a 5pm - domingos libres Salario",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-prowork-group-panama-0D5C4EB7B1681970",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "ejecutivo-de-ventas-calle-con-auto-panama-centro-f4dd95e4",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:71CE27D242322F3D61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-auxiliar-administrativoa-panama-en-panama-71CE27D242322F3D61373E686DCF3405",
+      "titulo": "Auxiliar administrativo/a - Panamá",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 10 horas",
+      "requisitos": [
+        "Excel"
+      ],
+      "resumen": "Descripción de la oferta IMPORTANTE MULTINACIONAL BUSCA TECNICO/TECNOLOGO ADMINISTRATIVO, AUXILIAR O ASISTENCIA EN ÁREAS ADMINISTRATIVAS O AFINES PARA HACER PARTE DE SU EQUIPO EN PANAMÁ. Experiencia: Un (1) año en actividades relacionadas con actividades administrativas de oficina, digitación. ¡Si cumples con estas características postúlate, postúlate! Requerimientos Educación mínima: Educación Técnico/Profesional1 año de experienciaConocimientos: Administración de oficina, Digitación, Microsoft excel ",
+      "salario": "950.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "auxiliar-administrativo-a-panama-71ce27d2",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:38F4EBA82607C98461373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-administradora-de-edificio-corporativo-panama-en-panama-38F4EBA82607C98461373E686DCF3405",
+      "titulo": "Administrador(a) de Edificio Corporativo – Panamá",
+      "empresa": "Importante empresa del sector Inmobiliario",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 10 horas",
+      "requisitos": [
+        "recursos humanos",
+        "mantenimiento",
+        "presupuesto"
+      ],
+      "resumen": "Descripción de la oferta Importante organización del sector inmobiliario se encuentra en la búsqueda de un(a) Administrador(a) de Edificio para liderar integralmente la operación, mantenimiento y administración de un importante inmueble corporativo ubicado en Ciudad de Panamá. Deberá garantizar la adecuada operación, conservación y funcionamiento del edificio, gestionando de manera eficiente los recursos humanos, técnicos, administrativos y financieros, así como la relación con propietarios, arrendatarios, proveedores y demás grupos de interés. Principales responsabilidades: 1) Administrar integralmente la operación y funcionamiento del edificio. 2)Coordinar y supervisar las actividades de mantenimiento preventivo y correctivo de las instalaciones. 3)Gestionar proveedores y contratistas, realizando seguimiento a contratos, servicios y niveles de cumplimiento. 4)Supervisar los servicios de seguridad, aseo, mantenimiento, infraestructura y demás servicios generales. 5)Elaborar y realizar seguimiento al presupuesto operativo y controlar los gastos de administración. 6)Gestionar cotizaciones, compras y contratación de servicios requeridos para la operación. 7)Atender y dar respuesta oportuna a requerimientos de propietarios, arrendatarios y usuarios del edificio. 8)Coordinar la atención de novedades, emergencias y situaciones que puedan afectar la operación del inmueble. 9)Garantizar el cumplimiento de normas de seguridad, mantenimiento, prevención de riesgos y demás disposicione",
+      "salario": "2,400.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "administrador-a-de-edificio-corporativo-panama-38f4eba8",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:8E7B22AC7CD6623561373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-key-account-manager-jr-mananitas-en-panama-8E7B22AC7CD6623561373E686DCF3405",
+      "titulo": "Key Account Manager Jr - Mañanitas",
+      "empresa": "Papelera Internacional S.A.",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 10 horas",
+      "requisitos": [
+        "negociación",
+        "Excel"
+      ],
+      "resumen": "Descripción de la oferta Desarrollar y ejecutar la estrategia de la cuenta clave, impulsando un crecimiento rentable y sostenible, fortaleciendo relaciones comerciales estrategicas y asegurando el cumplimiento de los objetivos comerciales y financieros de la organización. Principales funciones: - Desarrollar y ejecutar la estrategia integral de las cuentas clave (PTY) - Garantizar el cumplimiento de los objetivos comerciales y financieros de las cuentas asignadas -Liderar negociaciones estrategicas con la cuenta - Gestionar la relación estrategica con cuentas clave -Coordinar la ejecución comercial y alineación interna - Analizar el desempeño del negocio y generar crecimiento sostenible Requerimientos Educación mínima: Universidad5 años de experienciaConocimientos: Capacidad de negociación, Estrategia, Cartera de clientes, Microsoft excel, Organización, Relaciones comerciales, Ejecución ",
+      "salario": "2,000.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "Junior",
+      "slug": "key-account-manager-jr-mananitas-8e7b22ac",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:167C7C9C6772BC0261373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-docente-de-buceo-comerical-en-panama-167C7C9C6772BC0261373E686DCF3405",
+      "titulo": "Docente de buceo comerical",
+      "empresa": "INSTITUTO SUPERIOR DE INGENIERÍA",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 10 horas",
+      "requisitos": [
+        "soldadura",
+        "mecánica",
+        "AutoCAD"
+      ],
+      "resumen": "Descripción de la oferta ¡Estamos buscando Docente de Dibujo de Planos! El Instituto Superior de Ingeniería está en búsqueda de un profesional para formar parte de nuestro equipo docente en la carrera de Técnico en Soldadura Subacuática. Perfil requerido: • Ingeniería Mecánica, Naval, Civil, Arquitectura Naval, Operaciones Marítimas y Portuarias o carreras afines. • Experiencia en docencia superior o formación técnica. • Experiencia en dibujo técnico, elaboración e interpretación de planos. • Conocimientos en estructuras metálicas y soldadura. • Manejo de AutoCAD o software CAD. • Dominio de escalas, cortes, vistas y simbología técnica. • Experiencia en soldadura subacuática será altamente valorada. • Se valorará experiencia en el sector marítimo, naval, industrial u offshore. Buscamos un profesional con experiencia práctica, dominio técnico y vocación por la enseñanza, capaz de conectar los conocimientos del aula con las necesidades reales de la industria. ¿Te interesa formar parte de nuestro equipo docente? Envía tu CV a *.******@isi.edu.pa Forma parte de ISI y contribuye a la formación de los profesionales que necesita la industria. #Docente #DocenciaSuperior #DibujoTecnico #AutoCAD #Soldadura #SoldaduraSubacuatica #IngenieriaNaval #SectorMaritimo #EducacionTecnica #ISI Requerimientos Educación mínima: Postgrado4 años de experienciaConocimientos: Gestión portuaria, Buceo, Ingeniería de soldadura, Ingeniería marina costera ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-instituto-superior-de-ingenieria-75F46FAA6467B246",
+      "salario": "265.00 $ (Mensual)",
+      "contrato": "Contrato de obra o labor",
+      "seniority": "",
+      "slug": "docente-de-buceo-comerical-167c7c9c",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:333B96822EF6ADBC61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-gerente-de-marketing-en-panama-333B96822EF6ADBC61373E686DCF3405",
+      "titulo": "Gerente de marketing",
+      "empresa": "Financiera Auto Cash",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "marketing digital",
+        "redes sociales",
+        "facturación",
+        "presupuesto",
+        "Google Ads",
+        "Meta Ads",
+        "ventas",
+        "Excel"
+      ],
+      "resumen": "Descripción de la oferta Requisitos: -Estudios Universitarios en Mercadeo o carreras afines -Experiencia mínima 2 años en marketing - Conocimiento en estrategias de Growth Marketing, pauta digital (Meta Ads, Google Ads) y analítica web. - Dominio intermedio-avanzado de Microsoft Excel para la creación de matrices de desempeño, presupuestos y proyecciones de ventas.-Creatividad, proactividad y orientación a resultados -Habilidad para trabajar directamente con Gerencia -Comunicación y Liderazgo FUNCIONES: - Diseñar el plan comercial anual enfocado en el crecimiento del portafolio de clientes y el cumplimiento de las metas de facturación. - Dirigir la estrategia de marketing (tradicional y digital) enfocada en la generación de prospectos calificados (leads) para el equipo de ventas - Supervisar el presupuesto de marketing, asegurando un retorno de inversión (ROI) óptimo en campañas digitales, eventos y pautas. - Analizar las tendencias del mercado, el comportamiento del consumidor y las acciones de la competencia para identificar nuevas oportunidades de negocio. - Diseñar, analizar y presentar informes ejecutivos de rendimiento (KPIs) de marketing digital y redes sociales ante la Gerencia General, proponiendo mejoras estratégicas basadas en resultados. Requerimientos Educación mínima: Universidad2 años de experienciaConocimientos: Elaboración de reportes, Estrategia de marketing, Kpis, Analítica de redes sociales, Campañas en redes sociales, Desarrollo de estrategia de mercadeo ",
+      "salario": "1,500.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "gerente-de-marketing-333b9682",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:05688B3E8D4067D661373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-contador-general-junior-en-panama-05688B3E8D4067D661373E686DCF3405",
+      "titulo": "Contador General Junior",
+      "empresa": "Kenworth Panamá",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "cuentas por cobrar",
+        "cuentas por pagar",
+        "contabilidad",
+        "presupuesto",
+        "impuestos"
+      ],
+      "resumen": "Descripción de la oferta Registrar y revisar las operaciones contables de la empresa. Elaborar estados financieros y reportes contables periódicos. Realizar conciliaciones bancarias y análisis de cuentas contables. Preparar y presentar las declaraciones tributarias correspondientes. Supervisar el registro y control de cuentas por cobrar y cuentas por pagar. Realizar cierres contables mensuales y anuales. Revisar y validar la documentación que respalda las operaciones contables. Dar seguimiento al cumplimiento de obligaciones fiscales y contables. Analizar las variaciones de las cuentas contables y reportar inconsistencias. Coordinar y atender requerimientos de auditorías internas y externas. Mantener actualizados los registros y libros contables de la empresa. Elaborar información financiera requerida por la Gerencia. Controlar y dar seguimiento a los activos fijos y sus registros contables. Verificar la correcta aplicación de políticas y procedimientos contables. Apoyar en la elaboración y seguimiento del presupuesto financiero de la empresa. Requerimientos Educación mínima: Universidad2 años de experienciaEdad: entre 25 y 35 añosConocimientos: Análisis de cuentas, Conciliaciones bancarias, Contabilidad, Cuentas por cobrar, Cuentas por pagar, Elaboración de informes financieros, Estados financieros, Liquidación de impuestos, Operaciones, Supervisión ",
+      "salario": "750.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "Junior",
+      "slug": "contador-general-junior-05688b3e",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:70E70871EDD4809F61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-analista-de-calidad-panama-en-panama-70E70871EDD4809F61373E686DCF3405",
+      "titulo": "Analista de calidad - Panamá",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [],
+      "resumen": "Descripción de la oferta IMPORTANTE MULTINACIONAL BUSCA TECNOLOGO O PROFESIONAL EN INGENIERIAS INDUSTRIALEES, DE PRODUCCIÓN, DE CALIDAD O AFINES PARA HACER PARTE DE SU EQUIPO EN PANAMÁ. Experiencia: Tres (3) años de experiencia en actividades relacionadas con el manejo del Sistema de Gestion de Calidad. ¡Si cumples con estas características postúlate, postúlate! Requerimientos Educación mínima: Educación Técnico/Profesional1 año de experienciaConocimientos: Calidad, Control de procesos, Ingeniería, Sistemas de gestión ",
+      "salario": "2,000.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "analista-de-calidad-panama-70e70871",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:6DB279931CAEC91D61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-administrador-de-tienda-sector-telecomunicaciones-y-tecnologia-en-panama-6DB279931CAEC91D61373E686DCF3405",
+      "titulo": "Administrador de Tienda - Sector Telecomunicaciones y Tecnología",
+      "empresa": "Importante empresa del sector",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "facturación",
+        "inventario",
+        "ventas"
+      ],
+      "resumen": "Descripción de la oferta • Supervisar y coordinar las actividades diarias del equipo de ventas, asegurando el cumplimiento de los objetivos comerciales establecidos por la empresa. • Velar por la adecuada atención y asesoría a los clientes, garantizando el cumplimiento de los estándares de servicio y calidad definidos por la organización. • Dar seguimiento al desempeño del personal a su cargo, orientándolo y brindando retroalimentación continua para el logro de las metas individuales y colectivas. • Verificar el cumplimiento de los procedimientos de venta, facturación, cobro y demás procesos operativos relacionados con la gestión comercial. • Supervisar la correcta exhibición de productos, el orden, la limpieza y la imagen general de la tienda. • Coordinar y controlar la recepción, organización y administración del inventario, procurando la exactitud de los registros y la disponibilidad de los productos. • Atender y gestionar situaciones especiales, reclamos o consultas de clientes que requieran intervención de supervisión. • Asegurar el cumplimiento de las políticas internas, procedimientos operativos, normas de seguridad y lineamientos comerciales establecidos por la empresa. • Elaborar, revisar y presentar informes, reportes e indicadores relacionados con la operación, ventas, inventarios y desempeño del equipo. • Participar en los procesos de capacitación, inducción y desarrollo del personal bajo su responsabilidad. • Coordinar la programación de horarios, descansos, vaca",
+      "salario": "900.00 $ (Mensual)",
+      "contrato": "Otro tipo de contrato",
+      "seniority": "",
+      "slug": "administrador-de-tienda-sector-telecomunicaciones-y-tecnolog-6db27993",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:711C15E59E384CDA61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-project-manager-project-manager-en-panama-711C15E59E384CDA61373E686DCF3405",
+      "titulo": "Project manager - Project manager",
+      "empresa": "Disalto SA",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "toma de decisiones",
+        "negociación"
+      ],
+      "resumen": "Descripción de la oferta Liderar y coordinar equipos multidisciplinarios. Gestionar proyectos de principio a fin, desde la planificación hasta el cierre. Organizar prioridades, tiempos, recursos y entregables. Dar dirección, seguimiento y retroalimentación al equipo. Coordinar y mantener una comunicación efectiva con clientes y partes interesadas. Gestionar relaciones con clientes de alto perfil, manteniendo altos estándares de servicio y confidencialidad. Identificar riesgos, resolver problemas y tomar decisiones oportunas. Dar seguimiento al avance de los proyectos y generar reportes de gestión. Coordinar proveedores y recursos necesarios para la ejecución de los proyectos. Velar por el cumplimiento de objetivos y resultados establecidos. Manejar información sensible con absoluta discreción y criterio profesional. Requisitos Licenciatura en Administración de Empresas, Gestión de Proyectos, Comunicación o carrera afín. Más de 5 años de experiencia en gestión y coordinación de proyectos. Experiencia comprobada liderando equipos. Pensamiento estratégico, capacidad de análisis y toma de decisiones. Excelentes habilidades de comunicación verbal y escrita. Experiencia en manejo de clientes y relacionamiento con perfiles de alto nivel. Alta capacidad de organización, planificación, negociación y seguimiento. Orientación a resultados, autonomía y sentido de responsabilidad. Capacidad para resolver problemas y trabajar bajo presión. Manejo de herramientas de gestión de proyectos. Ex",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-disalto-sa-A5C1F176FE6535BD",
+      "salario": "1,500.00 $ (Mensual)",
+      "contrato": "Otro tipo de contrato",
+      "seniority": "",
+      "slug": "project-manager-project-manager-711c15e5",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:3132B013AD38B70861373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asistente-de-importaciones-en-panama-3132B013AD38B70861373E686DCF3405",
+      "titulo": "Asistente de Importaciones",
+      "empresa": "ISTC PANAMA",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "finanzas",
+        "ventas",
+        "costos",
+        "SAP"
+      ],
+      "resumen": "Descripción de la oferta Responsabilidades Brindar atención diaria a clientes por teléfono, correo electrónico y Teams. Brindar soporte a los ejecutivos comerciales mediante la cotización de fletes y costos logísticos. Revisar y validar las órdenes de compra de los clientes antes de su procesamiento. Procesar las órdenes de venta desde su ingreso hasta la entrega final de la mercancía. Atender y resolver de manera oportuna las consultas e incidencias de los clientes. Crear órdenes de compra a proveedores, dar seguimiento y asegurar el cumplimiento de las fechas de entrega comprometidas. Gestionar el proceso completo de importación a Panamá, garantizando que toda la documentación requerida sea correcta y esté completa. Ejecutar el proceso de salida de mercancía (Outbound) en SAP. Despachar los pedidos una vez que se encuentren costados y cerrados en el sistema. Gestionar y archivar los acuses de recibo y guías de remisión firmadas por los clientes. Coordinar las entregas con transportistas, clientes y áreas internas para garantizar entregas oportunas. Preparar y enviar reportes de órdenes de compra (PO), órdenes abiertas y estatus de pedidos, manteniendo informados a los clientes y al equipo interno. Gestionar el proceso de devoluciones (RMA). Dar seguimiento proactivo a todas las solicitudes de los clientes, asegurando un alto nivel de servicio y satisfacción. Coordinar con las áreas de Ventas, Almacén, Finanzas, proveedores y operadores logísticos para garantizar el cumplimi",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-istc-panama-46DA606B5E86475A",
+      "salario": "800.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "asistente-de-importaciones-3132b013",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:3CAC06303C5610AE61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-recepcionista-en-san-miguelito-3CAC06303C5610AE61373E686DCF3405",
+      "titulo": "Recepcionista",
+      "empresa": "Grupo Chong S.A.",
+      "ubicacion": "San Miguelito, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "atención al cliente",
+        "servicio al cliente",
+        "Microsoft Office",
+        "Outlook",
+        "Excel",
+        "Word"
+      ],
+      "resumen": "Descripción de la oferta Funciones principales: Recibir y atender visitantes, clientes y proveedores. Contestar y canalizar llamadas telefónicas. Gestionar correos electrónicos y correspondencia. Mantener el área de recepción ordenada. Apoyar en tareas administrativas como archivo, digitalización y control de documentos. Registrar y dar seguimiento a mensajería y paquetería. Brindar apoyo a otros departamentos cuando sea requerido. Requisitos: Bachiller completo o estudios técnicos en administración o áreas afines. Experiencia previa en atención al cliente o recepción (preferible). Manejo básico de Microsoft Office (Word, Excel, Outlook). Buena comunicación verbal y escrita. Organización, puntualidad y actitud de servicio. Presentación profesional. Requerimientos Educación mínima: Bachillerato / Educación Media1 año de experienciaEdad: entre 18 y 25 añosConocimientos: Archivo, Control de documentos, Digitalización, Organización, Recepción de llamadas, Servicio al cliente ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-grupo-chong-sa-4A31D5259D1BF12D",
+      "salario": "632.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "recepcionista-3cac0630",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:E9DFBDC406028F5F61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-asistente-administrativo-en-panama-E9DFBDC406028F5F61373E686DCF3405",
+      "titulo": "Asistente Administrativo",
+      "empresa": "Artyproms",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "facturación",
+        "Excel"
+      ],
+      "resumen": "Descripción de la oferta CLÍNICA DE SALUD Estamos contratando Asistente Administrativo Buscamos a la persona que ordene el día a día de recepción y construya los controles y políticas que hoy le faltan al área: citas, laboratorios, pacientes y su relación con el equipo médico. LO QUE HARÁS -Dar seguimiento a citas, desde el agendamiento hasta la confirmación -Controlar los laboratorios realizados hasta la entrega de resultados -Responder y dar seguimiento a las consultas de pacientes por chat -Aplicar políticas de conocimiento del cliente para su seguimiento -Crear controles que eviten la pérdida o el olvido de citas agendadas -Proponer y aplicar políticas para mejorar el funcionamiento de recepción -Dar seguimiento a la facturación de los servicios -Mantener una relación cercana con los profesionales de la salud PERFIL QUE BUSCAMOS Formación: Estudios en administración o carrera afín Experiencia: Trato directo con público (idealmente pacientes) Cualidades Organizada -Receptiva-Proactiva-Orientada al detalle-Buena comunicación- Empática con el paciente CONDICIONES DEL PUESTO UBICACIÓN Ciudad de Panamá HORARIO Lun–Vie 9:00 a.m.–6:00 p.m. Sáb 8:00 a.m.–12:00 m.d. MODALIDAD Tiempo completo SALARIO $850.00 Requerimientos Educación mínima: Universidad4 años de experienciaEdad: entre 30 y 40 añosConocimientos: Capacidad de asesorar, Gestión de equipos, Paciencia, Clínica, Microsoft excel, Recepción, Seguimiento ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-artyproms-015AAD2A5501B2EB",
+      "salario": "850.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "asistente-administrativo-e9dfbdc4",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:132D40BC2E2DCC5261373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-auxiliar-de-archivo-temporal-en-panama-132D40BC2E2DCC5261373E686DCF3405",
+      "titulo": "Auxiliar de Archivo - Temporal",
+      "empresa": "Papelera Internacional S.A.",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "Microsoft Office",
+        "contabilidad",
+        "tesorería",
+        "Excel"
+      ],
+      "resumen": "Descripción de la oferta Es responsable de brindar soporte administrativo al área de Créditos y Cobros, Contabilidad y Tesorería mediante la organización, integración, control, custodia y archivo de los documentos relacionados con la gestión del área, asegurando su adecuada conservación, trazabilidad y disponibilidad cuando sea requerida, de acuerdo con los procedimientos establecidos. Requerimos: Bachiller completo; preferiblemente en Comercio, Contabilidad, Administración o carreras afines. Deseable formación como Perito Contador o Técnico en áreas administrativas/contables. Mínimo 6 meses de experiencia en archivo, gestión documental, digitación o funciones administrativas. Experiencia en organización, clasificación, integración, control y custodia de documentos. Manejo de Microsoft Office, especialmente Excel a nivel básico-intermedio. Conocimiento en archivo físico y digital, digitalización y escaneo de documentos. Deseable experiencia o conocimientos básicos en documentación de Créditos y Cobros, Contabilidad o Tesorería. Persona organizada, responsable, proactiva y con atención al detalle. Capacidad para manejar información confidencial. Disponibilidad para laborar bajo contrato temporal por 3 meses. Ofrecemos: Oportunidad de Crecimiento Capacitaciones constantes Pertenecer a una empresa líder en Manufactura Requerimientos Educación mínima: Bachillerato / Educación Media1 año de experienciaConocimientos: Contabilidad, Control de archivo, Gestión de archivos, Gestión do",
+      "salario": "651.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "auxiliar-de-archivo-temporal-132d40bc",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:C592E8850BA7050961373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-bartender-de-restaurante-multiplaza-pacifc-en-panama-C592E8850BA7050961373E686DCF3405",
+      "titulo": "Bartender de Restaurante Multiplaza Pacifc",
+      "empresa": "AR Holdings",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "atención al cliente",
+        "servicio al cliente",
+        "trabajo en equipo",
+        "inventario"
+      ],
+      "resumen": "Descripción de la oferta En AR-Holdings estamos en búsqueda de un Bartender para integrarse a nuestro equipo de trabajo. Funciones principales -Preparar y servir bebidas alcohólicas y no alcohólicas siguiendo recetas y estándares del restaurante o bar. -Cumplir con normas de higiene, manipulación de alimentos y bebidas, así como políticas de servicio responsable de alcohol. -Brindar atención al cliente en la barra, recomendando bebidas y asegurando una experiencia agradable. -Controlar inventario de licores, insumos y cristalería, reportando faltantes o necesidades de reposición. -Mantener el orden, limpieza y organización del área de bar, utensilios y estaciones de trabajo. Requisitos: -Experiencia previa en servicio al cliente (deseable en franquicias). -Disponibilidad para horarios rotativos, fines de semana y feriados. -Excelente actitud, energía y trabajo en equipo. -Carnet Blanco y verde al dia Si durante este proceso recibes una llamada desde Costa Rica, se debe a que la parte administrativa de empresa se encuentra desde aquí Requerimientos Educación mínima: Bachillerato / Educación Media3 años de experiencia ",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "bartender-de-restaurante-multiplaza-pacifc-c592e885",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:1DABE2E4F5AE896861373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-handyman-en-panama-1DABE2E4F5AE896861373E686DCF3405",
+      "titulo": "Handyman",
+      "empresa": "Agencia Nuevo Hung Sheng",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "mantenimiento"
+      ],
+      "resumen": "Descripción de la oferta Un handyman es un profesional versátil que realiza reparaciones menores, instalaciones y tareas de mantenimiento general en hogares, oficinas o edificios. Requerimientos Educación mínima: Educación Técnico/Profesional2 años de experiencia Hace 11 horas (actualizada) Postularme Postulado Avísame con ofertas similares Denunciar empleo Gracias por ayudarnos a mejorar Computrabajo Nos tomamos muy en serio tus comentarios y lo revisaremos lo antes posible.",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-agencia-nuevo-hung-sheng--A32EC67CFC6A9891",
+      "salario": "A convenir",
+      "contrato": "Contrato por tiempo determinado",
+      "seniority": "",
+      "slug": "handyman-1dabe2e4",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:691EB6E6A9B1F2B461373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-docente-mecanica-pesado-en-panama-691EB6E6A9B1F2B461373E686DCF3405",
+      "titulo": "Docente Mecanica Pesado",
+      "empresa": "INSTITUTO SUPERIOR DE INGENIERÍA",
+      "ubicacion": "Panamá, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "mantenimiento",
+        "transporte",
+        "mecánica"
+      ],
+      "resumen": "Descripción de la oferta ¡ISI BUSCA DOCENTES! El Instituto Superior de Ingeniería (ISI) se encuentra en búsqueda de profesionales con experiencia en docencia superior para formar parte de nuestro equipo docente en la carrera de Mecánica de Equipo Pesado. Buscamos profesionales con experiencia en: • Mecánica de equipo pesado y motores diésel • Mantenimiento preventivo y correctivo • Diagnóstico y reparación de fallas • Sistemas hidráulicos, transmisión y motores • Maquinaria de construcción, transporte o industria Requisitos deseables: • Formación profesional o técnica relacionada con el área. • Experiencia comprobable en el sector. • Experiencia en docencia superior o formación técnica. • Vocación para la enseñanza y capacidad para transmitir conocimientos de manera práctica. ¿Te interesa formar parte de nuestro equipo docente? Envía tu CV a *.******@isi.edu.pa Forma parte de ISI y contribuye a la formación de los profesionales que necesita la industria. #Docentes #DocenciaSuperior #VacanteDocente #Mecanica #EquipoPesado #MaquinariaPesada #MecanicaDiesel #EducacionTecnica #ISI Requerimientos Educación mínima: Postgrado3 años de experienciaConocimientos: Ingeniería mecánica, Maquinaria pesada, Operaciones de maquinaria pesada ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-instituto-superior-de-ingenieria-75F46FAA6467B246",
+      "salario": "265.00 $ (Mensual)",
+      "contrato": "Contrato de obra o labor",
+      "seniority": "",
+      "slug": "docente-mecanica-pesado-691eb6e6",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
+    },
+    {
+      "id": "computrabajo:9AF1B226715B248D61373E686DCF3405",
+      "portal": "computrabajo",
+      "url": "https://www.computrabajo.com.pa/ofertas-de-trabajo/oferta-de-trabajo-de-agente-de-seguridad-motorizado-en-balboa-9AF1B226715B248D61373E686DCF3405",
+      "titulo": "Agente de seguridad - Motorizado",
+      "empresa": "Agencia de Seguridad Urracá",
+      "ubicacion": "Balboa, Panamá",
+      "publicada": "Hace 11 horas",
+      "requisitos": [
+        "licencia de conducir",
+        "atención al cliente"
+      ],
+      "resumen": "Descripción de la oferta Agente de seguridad jurado. Experiencia comprobable. Preferiblemente con licencia de conducir. Atención al cliente. Manejo de armas de fuego. Edad entre 25 hasta 45 años. Conocimiento en procesos de bancos. Requerimientos Educación mínima: Bachillerato / Educación Media2 años de experienciaEdad: entre 25 y 45 añosLicencias de conducir: automóviles / carros ",
+      "empresa_url": "https://pa.computrabajo.com/empresas/ofertas-de-trabajo-de-agencia-de-seguridad-urraca-263FFA1AFB4324CA",
+      "salario": "610.00 $ (Mensual)",
+      "contrato": "Contrato por tiempo indefinido",
+      "seniority": "",
+      "slug": "agente-de-seguridad-motorizado-9af1b226",
+      "missingCount": 0,
+      "actualizada": "2026-10-02T20:21:13.284Z"
     }
   ]
 }
