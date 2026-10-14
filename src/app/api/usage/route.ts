@@ -1,12 +1,13 @@
 import { NextRequest } from "next/server";
-import { FREE_LIMIT, checkUsage, cookieHeader, getUsageState } from "@/lib/usage";
-import { getCredits, hasPurchased, hasPremium, isSubscribed, resolveCreditUid } from "@/lib/creditsDb";
-import { getClerkIdentity } from "@/lib/clerk";
+import { FREE_LIMIT, checkUsage, cookieHeader } from "@/lib/usage";
+import { getCredits, hasPurchased, hasPremium, isSubscribed } from "@/lib/creditsDb";
+import { withCreditIdentity, type CreditContext } from "@/lib/creditIdentity";
 
 export async function GET(request: NextRequest) {
-  const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
-  const identity = await getClerkIdentity();
-  const creditUid = await resolveCreditUid(usage.uid, identity?.id, identity?.email);
+  return withCreditIdentity(request.cookies.get("atscv_usage")?.value, handleUsage);
+}
+
+async function handleUsage({ usage, creditUid }: CreditContext) {
   const { remaining: freeRemaining } = checkUsage(usage);
   const paidCredits = await getCredits(creditUid);
   const subscribed = await isSubscribed(creditUid);

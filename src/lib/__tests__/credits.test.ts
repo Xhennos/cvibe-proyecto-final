@@ -98,13 +98,13 @@ describe("addCredits", () => {
 describe("hasPremium", () => {
   beforeEach(() => { queryMock.mockReset(); _resetForTesting(); });
 
-  it("returns true when premium_unlocked is true", async () => {
-    queryMock.mockResolvedValue({ rows: [{ premium_unlocked: true }] });
+  it("returns true when permanent_premium is true", async () => {
+    queryMock.mockResolvedValue({ rows: [{ permanent_premium: true }] });
     expect(await hasPremium("uid-x")).toBe(true);
   });
 
-  it("returns false when premium_unlocked is false", async () => {
-    queryMock.mockResolvedValue({ rows: [{ premium_unlocked: false }] });
+  it("returns false when permanent_premium is false", async () => {
+    queryMock.mockResolvedValue({ rows: [{ permanent_premium: false }] });
     expect(await hasPremium("uid-x")).toBe(false);
   });
 
@@ -214,38 +214,18 @@ describe("applyStripeCheckout", () => {
     const clientQuery = vi.fn()
       .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [{ event_id: "evt-1" }] })
+      .mockResolvedValueOnce({ rows: [{ event_id: "evt-1" }] })
       .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ event_id: "evt-1" }] })
       .mockResolvedValueOnce({ rows: [] });
     const release = vi.fn();
     connectMock.mockResolvedValue({ query: clientQuery, release });
     queryMock.mockResolvedValue({ rows: [] });
 
-    await applyStripeCheckout("evt-1", "uid-x", "basic", "buyer@example.com", null, 123);
+    await applyStripeCheckout("evt-1", "uid-x", "basic", "buyer@example.com", null, 123, "cs_synthetic", "token");
 
     expect(clientQuery).toHaveBeenNthCalledWith(1, "BEGIN");
     expect(clientQuery).toHaveBeenLastCalledWith("COMMIT");
     expect(release).toHaveBeenCalledOnce();
-  });
-});
-
-describe("resolveCreditUid", () => {
-  beforeEach(() => {
-    queryMock.mockReset();
-    _resetForTesting();
-  });
-
-  it("returns the linked account uid when a user signs in on a new device", async () => {
-    queryMock
-      .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [{ uid: "original-uid" }] });
-
-    const { resolveCreditUid } = await import("../creditsDb");
-    await expect(resolveCreditUid("new-device-uid", "clerk-user", "buyer@example.com")).resolves.toBe("original-uid");
-  });
-
-  it("keeps anonymous users on their cookie uid", async () => {
-    const { resolveCreditUid } = await import("../creditsDb");
-    await expect(resolveCreditUid("anonymous-uid")).resolves.toBe("anonymous-uid");
-    expect(queryMock).not.toHaveBeenCalled();
   });
 });

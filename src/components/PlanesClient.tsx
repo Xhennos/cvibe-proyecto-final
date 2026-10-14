@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import styles from "./PlanesClient.module.css";
 import { FREE_LIMIT } from "@/lib/usage";
 import {
   BASIC_PRICE_CENTS,
@@ -142,97 +143,69 @@ export default function PlanesClient() {
   ];
 
   return (
-    <main className="min-h-screen bg-canvas text-content selection:bg-accent selection:text-on-accent">
+    <div className={styles.page}>
       <SiteHeader active="planes" />
-
-      <div className="border-b border-ui-border bg-surface px-4 py-2 sm:px-6 lg:px-10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-content-muted">
-          <span className="flex items-center gap-2"><span className="size-1.5 bg-accent" />Precios y acceso</span>
-          <span className="hidden sm:block">Pagos procesados por Stripe</span>
-        </div>
-      </div>
-
-      <section className="border-b border-ui-border px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-        <div className="mx-auto max-w-7xl">
-          <span className="inline-flex border border-accent bg-surface px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
-            Precios claros // sin letra pequeña
-          </span>
-          <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
-              <h1 className="max-w-4xl text-4xl font-extrabold uppercase leading-[1.02] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
-                Planes y beneficios<br />
-                <span>para tu búsqueda.</span>
-              </h1>
-            </div>
-            <p className="border-l-2 border-accent pl-3 font-mono text-xs leading-relaxed text-content-muted lg:col-span-4">
-              Elige entre un pago único o una suscripción mensual según el momento de tu búsqueda.
+      <main className={styles.shell}>
+        <h1 className="sr-only">Planes y beneficios para tu búsqueda</h1>
+        <section aria-label="Estado actual de tu plan" aria-live="polite" className={styles.status}>
+          <p className={styles.statusTitle}><span aria-hidden="true" className={styles.square} />Precios y acceso // Pagos procesados por Stripe</p>
+          <div className={styles.metrics}>
+            <p>Estado: <span className={subscribed ? styles.success : ""}>{planLabel}</span></p>
+            <span aria-hidden="true" className={styles.separator}>/</span>
+            <p>Créditos: <span>{balance}</span></p>
+            <span aria-hidden="true" className={styles.separator}>/</span>
+            <p className={styles.statusChip}>
+              {subscribed ? "PDF y carta disponibles durante la suscripción" : usage?.pdf_unlocked ? "PDF desbloqueado" : "Sin tarjeta requerida para empezar"}
             </p>
           </div>
-          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-content-muted sm:text-base">
-            Empieza con {FREE_LIMIT} optimizaciones gratis sin ingresar una tarjeta. Cuando las agotes, compra solo si necesitas más optimizaciones.
-          </p>
-        </div>
-      </section>
+        </section>
 
-      <section aria-label="Estado actual de tu plan" aria-live="polite" className="border-b border-ui-border bg-surface-raised px-4 py-4 sm:px-6 lg:px-10">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 md:flex-row md:items-center">
-          <div className="flex flex-wrap gap-3 text-sm font-semibold">
-            <div className="border border-ui-border bg-surface px-3 py-2 text-content-muted">Estado: <span className="text-accent">{planLabel}</span></div>
-            <div className="border border-ui-border bg-surface px-3 py-2 text-content-subtle">Créditos: <span className="text-accent">{balance}</span></div>
-          </div>
-          <p className="text-sm text-content-muted">
-            {subscribed ? "PDF y carta disponibles durante la suscripción" : usage?.pdf_unlocked ? "PDF desbloqueado" : "Sin tarjeta requerida para empezar"}
-          </p>
-        </div>
-      </section>
-
-      <section id="planes" className="border-b border-ui-border px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col justify-between gap-3 border-b border-ui-border pb-3 md:flex-row md:items-baseline">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-content-muted">01 // Matriz tarifaria</p>
-            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-content-subtle">Precios en USD</p>
+      <section id="planes" aria-label="Elige tu plan" className={styles.section}>
+          <div className={styles.matrixHeading}>
+            <p className={styles.technical}>01 // Matriz tarifaria</p>
+            <p className={styles.technical}>Valores expresados en USD</p>
           </div>
 
           {notPurchasable ? (
             <p className="mt-6 border border-danger bg-surface p-4 text-sm text-danger">Los pagos no están disponibles en este momento. Vuelve más tarde.</p>
           ) : subscribed ? (
             <div className="mt-8 border-2 border-accent bg-surface p-6 sm:p-8">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">Suscripción activa</p>
+              <p className={styles.technical}>Suscripción activa</p>
               <h2 className="mt-3 text-2xl font-bold uppercase tracking-tight">Ya tienes optimizaciones ilimitadas</h2>
-              <Link href="/" className="mt-6 inline-flex min-h-11 items-center bg-accent px-5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-on-accent transition-colors hover:bg-ui-border-strong focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">
+              <Link href="/" className={`${styles.secondary} mt-6`}>
                 Volver al optimizador →
               </Link>
             </div>
           ) : (
-            <div role="group" aria-label="Planes de optimización" className="mt-8 grid border border-ui-border lg:grid-cols-3">
+            <div role="group" aria-label="Planes de optimización" className={styles.cards}>
               {plans.map((plan) => {
                 const recommended = plan.product === "premium";
                 const subscription = plan.product === "subscription";
                 const loadingLabel = subscription ? "Suscribirme · Redirigiendo…" : "Comprar ahora · Redirigiendo…";
 
                 return (
-                  <article key={plan.product} className={`relative flex min-h-[460px] flex-col p-5 sm:p-6 ${recommended ? "z-10 border-2 border-accent bg-surface lg:-my-0.5" : "bg-surface lg:border-r lg:border-ui-border last:border-r-0"}`}>
-                    {recommended && <span className="absolute -top-3 left-4 bg-accent px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-on-accent">Recomendado</span>}
-                    <div className="flex items-center justify-between border-b border-ui-border pb-4">
-                      <span className={`font-mono text-[10px] font-semibold uppercase tracking-[0.13em] ${recommended ? "text-accent" : "text-content-subtle"}`}>{plan.index}</span>
-                      <span className="border border-ui-border bg-surface-raised px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-content">{subscription ? "Suscripción" : "Pago único"}</span>
+                  <article key={plan.product} className={`${styles.card} ${recommended ? styles.recommended : ""}`}>
+                    {recommended && <span className={styles.badge}>Recomendado</span>}
+                    <div className={styles.cardMeta}>
+                      <span>{plan.index}</span>
+                      <span className={styles.chip}>{subscription ? "Suscripción" : "Pago único"}</span>
                     </div>
-                    <h2 className="mt-5 text-2xl font-bold uppercase tracking-[-0.03em]">{plan.name}</h2>
-                    <div className="mt-2 flex items-baseline gap-2">
-                      <span className="font-mono text-5xl font-bold leading-none tracking-[-0.07em]">{plan.price}</span>
-                      <span className="font-mono text-xs uppercase text-content-muted">{plan.period}</span>
+                    <h2 className={styles.planTitle}>{plan.name}</h2>
+                    <p className={styles.description}>{plan.description}</p>
+                    <div className={styles.price}>
+                      <span className={styles.amount}>{plan.price}</span>
+                      <span className={styles.currency}>{plan.period}</span>
+                      <span className={styles.cadence}>{plan.cadence}</span>
                     </div>
-                    <p className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-accent">{plan.cadence}</p>
-                    <p className="mt-5 border-y border-ui-border py-4 text-sm leading-relaxed text-content-muted">{plan.description}</p>
-                    <ul className="mt-5 space-y-3 text-sm">
-                      {plan.features.map((feature) => <li key={feature} className="flex gap-2"><span className="font-mono text-accent">■</span><span>{feature}</span></li>)}
-                      {plan.unavailable && <li className="flex gap-2 text-content-subtle"><span className="font-mono">□</span><span className="line-through">{plan.unavailable}</span></li>}
+                    <ul className={styles.features}>
+                      {plan.features.map((feature) => <li key={feature}><span aria-hidden="true" className={styles.success}>■</span><span>{feature}</span></li>)}
+                      {plan.unavailable && <li className={styles.muted}><span aria-hidden="true">□</span><span><span className="sr-only">No incluida: </span><span className="line-through">{plan.unavailable}</span></span></li>}
                     </ul>
-                    <div className="mt-auto border-t border-ui-border pt-5">
-                      <button onClick={() => handlePurchase(plan.product)} disabled={checkoutLoading} aria-busy={checkoutLoading} className={`flex min-h-12 w-full items-center justify-between px-4 font-mono text-[11px] font-bold uppercase tracking-[0.1em] transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-50 ${recommended ? "bg-accent text-on-accent hover:bg-ui-border-strong" : "border border-ui-border-strong bg-surface-raised text-content hover:bg-ui-border-strong hover:text-surface"}`}>
+                    <div className={styles.cardAction}>
+                      <button type="button" onClick={() => handlePurchase(plan.product)} disabled={checkoutLoading} aria-busy={checkoutLoading} className={`btn ${recommended ? "btn--primary" : "btn--outline"} ${styles.purchase}`}>
                         <span>{checkoutLoading ? loadingLabel : plan.cta}</span><span aria-hidden="true">→</span>
                       </button>
-                      <p className="mt-3 text-center text-sm leading-relaxed text-content-muted">{plan.footnote}</p>
+                      <p className={styles.footnote}>{plan.footnote}</p>
                     </div>
                   </article>
                 );
@@ -240,45 +213,51 @@ export default function PlanesClient() {
             </div>
           )}
           {error && <p role="alert" className="mt-5 border border-danger bg-surface p-4 text-sm text-danger">{error}</p>}
-          <p className="mt-5 text-sm leading-relaxed text-content-muted">Básico y Premium son pagos únicos. La Suscripción se cobra cada mes. Stripe procesa los pagos.</p>
-        </div>
+          <p className={styles.assurance}><span aria-hidden="true" className={styles.success}>✓</span><span>Básico y Premium son pagos únicos. La Suscripción se cobra cada mes. Stripe procesa los pagos.</span></p>
       </section>
 
-      <section className="border-b border-ui-border bg-surface-raised px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="border-b border-ui-border pb-3">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">02 // Comparativa</p>
-            <h2 className="mt-2 text-2xl font-bold uppercase tracking-[-0.035em] sm:text-3xl">Lo que incluye cada plan</h2>
+      <section aria-labelledby="comparison-heading" className={styles.section}>
+          <div className={styles.sectionHeading}>
+            <p className={styles.technical}>02 // Comparativa</p>
+            <h2 id="comparison-heading" className={styles.heading}>Lo que incluye cada plan</h2>
           </div>
-          <div className="mt-6 overflow-x-auto border border-ui-border">
-            <table className="w-full min-w-[620px] text-left text-sm">
-              <thead className="bg-surface font-mono text-[10px] uppercase tracking-[0.11em] text-content-muted"><tr><th className="p-4">Acceso</th><th className="p-4 text-center">Gratis</th><th className="p-4 text-center">Básico</th><th className="bg-surface-raised p-4 text-center text-content">Premium</th><th className="p-4 text-center">Suscripción</th></tr></thead>
-              <tbody className="divide-y divide-ui-border text-content-muted">
-                <tr><td className="p-4 text-content">Optimizaciones</td><td className="p-4 text-center">{FREE_LIMIT} iniciales</td><td className="p-4 text-center">{CREDITS_PER_PURCHASE}</td><td className="bg-surface-raised p-4 text-center text-content">{CREDITS_PER_PURCHASE}</td><td className="p-4 text-center text-accent">Ilimitadas</td></tr>
-                <tr><td className="p-4 text-content">PDF</td><td className="p-4 text-center text-content-subtle">Bloqueado tras el límite</td><td className="p-4 text-center">Permanente</td><td className="bg-surface-raised p-4 text-center text-content">Permanente</td><td className="p-4 text-center">Durante la suscripción</td></tr>
-                <tr><td className="p-4 text-content">Carta de presentación con IA</td><td className="p-4 text-center text-content-subtle">—</td><td className="p-4 text-center text-content-subtle">—</td><td className="bg-surface-raised p-4 text-center text-content">Incluida</td><td className="p-4 text-center">Incluida</td></tr>
-                <tr><td className="p-4 text-content">Cobro</td><td className="p-4 text-center">Gratis</td><td className="p-4 text-center">Pago único</td><td className="bg-surface-raised p-4 text-center text-content">Pago único</td><td className="p-4 text-center">Mensual</td></tr>
+          <div role="region" aria-label="Comparativa de planes, desplazable horizontalmente" tabIndex={0} className={styles.comparison}>
+            <table>
+              <caption className="sr-only">Beneficios y modalidad de cobro de los cuatro planes</caption>
+              <thead><tr><th scope="col">Acceso</th><th scope="col">Gratis</th><th scope="col">Básico</th><th scope="col">Premium</th><th scope="col">Suscripción</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Optimizaciones</th><td className={styles.muted}>{FREE_LIMIT} iniciales</td><td>{CREDITS_PER_PURCHASE}</td><td>{CREDITS_PER_PURCHASE}</td><td className={styles.success}>Ilimitadas</td></tr>
+                <tr><th scope="row">PDF</th><td className={styles.muted}>Bloqueado tras el límite</td><td>Permanente</td><td>Permanente</td><td>Durante la suscripción</td></tr>
+                <tr><th scope="row">Carta de presentación con IA</th><td className={styles.muted}>—</td><td className={styles.muted}>—</td><td className={styles.success}>Incluida</td><td className={styles.success}>Incluida</td></tr>
+                <tr><th scope="row">Cobro</th><td className={styles.muted}>Gratis</td><td>Pago único</td><td>Pago único</td><td>Mensual</td></tr>
               </tbody>
             </table>
           </div>
-        </div>
       </section>
 
-      <section className="border-b border-ui-border px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="border-b border-ui-border pb-3"><p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">03 // Pago</p><h2 className="mt-2 text-2xl font-bold uppercase tracking-[-0.035em] sm:text-3xl">Preguntas frecuentes</h2></div>
-          <div className="mt-6 grid border border-ui-border md:grid-cols-3">
-            {PAYMENT_FAQ.map(([question, answer], index) => <details key={question} className="group border-b border-ui-border bg-surface p-5 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"><summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold leading-snug [&::-webkit-details-marker]:hidden"><span>{question}</span><span className="font-mono text-lg text-accent transition-transform group-open:rotate-45">+</span></summary><p className="mt-4 border-t border-ui-border pt-4 text-sm leading-relaxed text-content-muted">{answer}</p><p className="mt-6 font-mono text-[9px] uppercase tracking-[0.1em] text-content-subtle">FAQ // 0{index + 1}</p></details>)}
+      <section aria-labelledby="faq-heading" className={styles.section}>
+          <div className={styles.sectionHeading}><p className={styles.technical}>03 // Condiciones de contratación</p><h2 id="faq-heading" className={styles.heading}>Preguntas frecuentes</h2></div>
+          <div className={styles.faqList}>
+            {PAYMENT_FAQ.map(([question, answer], index) => (
+              <details key={question} className={styles.faq}>
+                <summary><span className={styles.faqQuestion}><span className={styles.technical}>FAQ // 0{index + 1}</span><span>{question}</span></span><span aria-hidden="true" className={styles.faqIcon}>+</span></summary>
+                <p className={styles.answer}>{answer}</p>
+              </details>
+            ))}
           </div>
-        </div>
       </section>
 
-      <section className="px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 border-2 border-ui-border bg-surface p-6 sm:p-8 lg:flex-row lg:items-center">
-          <div><p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">¿Listo para empezar?</p><h2 className="mt-2 text-2xl font-bold uppercase tracking-[-0.035em]">Adapta tu CV a una vacante</h2><p className="mt-2 max-w-2xl text-sm leading-relaxed text-content-muted">La herramienta ofrece orientación para adaptar tu CV; no garantiza resultados de contratación.</p></div>
-          <Link href="/" className="inline-flex min-h-12 items-center bg-accent px-5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-on-accent transition-colors hover:bg-ui-border-strong focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2">Probar gratis →</Link>
-        </div>
+      <section className={styles.callout}>
+          <div><p className={`${styles.technical} ${styles.accent}`}>¿Listo para empezar?</p><h2 className={styles.heading}>Adapta tu CV a una vacante</h2><p className={styles.body}>La herramienta ofrece orientación para adaptar tu CV; no garantiza resultados de contratación.</p></div>
+          <Link href="/" className={styles.secondary}>Probar gratis →</Link>
       </section>
-    </main>
+      </main>
+      <footer className={styles.footer}>
+        <div className={styles.footerInner}>
+          <p><span aria-hidden="true" className={styles.square} /><span>© {new Date().getFullYear()} CVIBE. Un CV para cada oferta.</span></p>
+          <nav aria-label="Navegación de pie de página"><Link href="/guia">Guías ATS</Link><Link href="/planes" aria-current="page">Planes</Link><Link href="/cuenta">Cuenta</Link></nav>
+        </div>
+      </footer>
+      </div>
   );
 }

@@ -28,7 +28,8 @@ export default function SaveOfferButton({
       type="button"
       onClick={handleClick}
       disabled={!hydrated || showSaved}
-      className="mt-4 inline-block self-start border border-black px-8 py-3 text-sm font-semibold uppercase tracking-widest transition-colors hover:bg-black hover:text-white disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-black dark:border-[#333] dark:hover:bg-[#f5f5f5] dark:hover:text-[#0a0a0a] dark:disabled:hover:bg-transparent dark:disabled:hover:text-[#f5f5f5]"
+      aria-live="polite"
+      className="mt-3 flex min-h-12 w-full items-center justify-center border border-ui-border bg-surface px-4 py-3 text-center text-sm font-semibold text-content transition-colors hover:border-ui-border-strong hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-default disabled:opacity-50 disabled:hover:border-ui-border disabled:hover:bg-surface"
     >
       {!hydrated ? "Cargando…" : showSaved ? "En postulaciones ✓" : "Guardar en postulaciones"}
     </button>

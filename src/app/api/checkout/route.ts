@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import type Stripe from "stripe";
-import { getUsageState, cookieHeader } from "@/lib/usage";
+import { cookieHeader } from "@/lib/usage";
 import {
   BASIC_PRICE_CENTS,
   CREDITS_PER_PURCHASE,
@@ -10,8 +10,7 @@ import {
 } from "@/lib/credits";
 import { getSiteUrl } from "@/lib/site";
 import { isBodyTooLarge } from "@/lib/request";
-import { getClerkIdentity } from "@/lib/clerk";
-import { resolveCreditUid } from "@/lib/creditsDb";
+import { withCreditIdentity, type CreditContext } from "@/lib/creditIdentity";
 
 type Product = "basic" | "premium" | "subscription";
 
@@ -19,6 +18,10 @@ export async function POST(request: NextRequest) {
   if (isBodyTooLarge(request, 16_000)) {
     return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
   }
+  return withCreditIdentity(request.cookies.get("atscv_usage")?.value, (context) => handleCheckout(request, context));
+}
+
+async function handleCheckout(request: NextRequest, { usage, creditUid }: CreditContext) {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key || !key.startsWith("sk_")) {
     return Response.json(
@@ -33,9 +36,6 @@ export async function POST(request: NextRequest) {
     subscription: process.env.STRIPE_SUBSCRIPTION_PRICE_ID,
   };
 
-  const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
-  const identity = await getClerkIdentity();
-  const creditUid = await resolveCreditUid(usage.uid, identity?.id, identity?.email);
   const siteUrl = getSiteUrl();
 
   let product: Product = "basic";
@@ -48,13 +48,10 @@ export async function POST(request: NextRequest) {
     // body vacío → default basic
   }
 
-  console.log("[checkout] product:", product, "uid:", creditUid);
-
-  const stripe = (await import("stripe")).default;
-  const client = new stripe(key);
-
   let session: Stripe.Checkout.Session;
   try {
+    const stripe = (await import("stripe")).default;
+    const client = new stripe(key);
     const commonParams = {
       client_reference_id: creditUid,
       success_url: `${siteUrl}/?purchased=1&product=${product}`,
@@ -122,11 +119,10 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    console.log("[checkout] session created:", session.id, "url:", session.url);
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    console.error("[checkout] error:", msg);
-    return Response.json({ error: "No se pudo iniciar el pago.", detail: msg }, { status: 502 });
+    console.log("[checkout]", { code: "session_created", product });
+  } catch {
+    console.error("[checkout]", { code: "checkout_failed", product });
+    return Response.json({ error: "No se pudo iniciar el pago." }, { status: 502 });
   }
 
   const response = Response.json({ url: session.url });

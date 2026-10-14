@@ -1,4 +1,5 @@
 import { createCvSourceSnapshot, normalizeCvSource } from "./cvProfile";
+import { cvTailoringPhraseText, getCvTailoringUnits, isSafeInlineDuty, matchesCvTailoringUnit } from "./cvTailoring";
 import type { AtsResponse, ChangelogEntry, CvChangeDecision, CvChangeStatus, CvDocument, CvDocumentSection, CvSourceSnapshot, CvSourceWarning, OptimizeResult, OptimizeSubmission } from "./types";
 
 export const CV_SOURCE_WARNING_MESSAGES: Record<CvSourceWarning, string> = {
@@ -12,20 +13,16 @@ export const CV_CHANGE_STATUS_MESSAGES: Record<CvChangeStatus, string> = {
   verified: "No aplicada: cambio de formato con contenido idéntico, pendiente de tu confirmación.",
   user_applied: "Aplicada por tu confirmación en la vista previa y el PDF. La conservación de los hechos no ha sido verificada automáticamente.",
   unchanged: "Sin cambios: el texto ya coincide con la fuente.",
-  unmatched: "No aplicada: no coincide con una línea completa del CV enviado.",
+  unmatched: "No aplicada: no coincide con una unidad fuente completa y segura del CV enviado.",
   ambiguous: "No aplicada: la frase aparece más de una vez; no se puede determinar a cuál corresponde.",
   conflict: "No aplicada: hay varias propuestas para la misma línea.",
   protected: "No aplicada: se conserva este dato o sección fuente sin reinterpretarlo.",
   unverified: "No aplicada: revisa si la reformulación conserva tus hechos antes de confirmarla. No se puede verificar automáticamente su significado.",
-  invalid: "No aplicada: la propuesta está vacía o contiene varias líneas. No se puede sustituir una línea fuente con ella.",
+  invalid: "No aplicada: la propuesta está vacía, contiene varias líneas o no cumple el formato requerido para sustituir una unidad fuente completa y segura. Se conserva el texto original.",
 };
 
 export function canReviewCvChange(change: CvChangeDecision): boolean {
   return change.status === "verified" || change.status === "unverified" || change.status === "user_applied";
-}
-
-function phraseText(text: string): string {
-  return normalizeCvSource(text).replace(/^[•·*\-–—] +(?=\p{L})/u, "");
 }
 
 function pdfUnavailableReason(sections: readonly CvDocumentSection[]): string | null {
@@ -39,42 +36,37 @@ function pdfUnavailableReason(sections: readonly CvDocumentSection[]): string | 
 
 export function assembleCvDocument(source: CvSourceSnapshot, proposals: readonly ChangelogEntry[], confirmedProposalIndices: readonly number[] = []): CvDocument {
   const confirmed = new Set(confirmedProposalIndices);
-  const sourceLines = source.sections.flatMap((section) => [
-    ...(section.heading ? [{ line: section.heading, section, isHeading: true }] : []),
-    ...section.lines.map((line) => ({ line, section, isHeading: false })),
-  ]);
-  const matches = proposals.map((proposal) => {
-    const original = phraseText(proposal.original_phrase);
-    return original ? sourceLines.filter(({ line }) => phraseText(line.text) === original) : [];
-  });
+  const units = getCvTailoringUnits(source);
+  const matches = proposals.map((proposal) => units.filter((unit) => matchesCvTailoringUnit(unit, proposal.original_phrase)));
   const changes: CvChangeDecision[] = proposals.map((proposal, proposalIndex) => {
     const candidates = matches[proposalIndex];
-    const candidate = candidates.length === 1 ? candidates[0] : null;
+    const candidate = candidates.length === 1 && candidates[0].unique ? candidates[0] : null;
     let status: CvChangeStatus;
     if (!candidate) {
       status = candidates.length ? "ambiguous" : "unmatched";
-    } else if (matches.filter((items) => items.length === 1 && items[0].line.id === candidate.line.id).length > 1) {
+    } else if (matches.filter((items) => items.some((unit) => unit.sourceLineId === candidate.sourceLineId)).length > 1) {
       status = "conflict";
-    } else if (candidate.isHeading || !["summary", "experience"].includes(candidate.section.kind) || (candidate.section.kind === "experience" && !/^[•·*\-–—]\s+\p{L}/u.test(candidate.line.text))) {
+    } else if (!candidate.editable) {
       status = "protected";
-    } else if (!/[\p{L}\p{N}]/u.test(proposal.optimized_phrase) || /[\n\u2028\u2029]/u.test(normalizeCvSource(proposal.optimized_phrase))) {
+    } else if (!/[\p{L}\p{N}]/u.test(proposal.optimized_phrase) || /[\n\u2028\u2029]/u.test(normalizeCvSource(proposal.optimized_phrase)) || (candidate.kind === "inline_experience" && !isSafeInlineDuty(normalizeCvSource(proposal.optimized_phrase)))) {
       status = "invalid";
-    } else if (phraseText(proposal.optimized_phrase) !== phraseText(candidate.line.text)) {
+    } else if (cvTailoringPhraseText(proposal.optimized_phrase) !== cvTailoringPhraseText(candidate.text)) {
       status = "unverified";
     } else {
-      status = normalizeCvSource(proposal.optimized_phrase) === candidate.line.text ? "unchanged" : "verified";
+      status = normalizeCvSource(proposal.optimized_phrase) === candidate.text ? "unchanged" : "verified";
     }
     if (confirmed.has(proposalIndex) && (status === "verified" || status === "unverified")) status = "user_applied";
-    return Object.freeze({ proposalIndex, sourceLineId: candidate?.line.id ?? null, status });
+    return Object.freeze({ proposalIndex, sourceLineId: candidate?.sourceLineId ?? null, status });
   });
   const applied = new Map(changes.filter((change) => change.status === "user_applied").map((change) => [change.sourceLineId, change.proposalIndex]));
   const sections = source.sections.map((section) => Object.freeze({
     ...section,
     lines: Object.freeze(section.lines.map((line) => {
       const proposalIndex = applied.get(line.id) ?? null;
+      const unit = proposalIndex === null ? null : matches[proposalIndex][0];
       return Object.freeze({
         id: line.id,
-        text: proposalIndex === null ? line.text : normalizeCvSource(proposals[proposalIndex].optimized_phrase),
+        text: proposalIndex === null || !unit ? line.text : line.text.slice(0, unit.start) + normalizeCvSource(proposals[proposalIndex].optimized_phrase) + line.text.slice(unit.end),
         sourceText: line.text,
         proposalIndex,
       });

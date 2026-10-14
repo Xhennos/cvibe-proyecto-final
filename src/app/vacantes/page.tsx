@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import VacantesClient from "@/components/VacantesClient";
 import { getAllOfertas } from "@/lib/data";
+import styles from "@/components/VacantesClient.module.css";
 
 export const metadata: Metadata = {
   title: "Buscar vacantes para tu CV",
@@ -13,41 +14,34 @@ export const metadata: Metadata = {
 export default function VacantesPage() {
   const ofertas = getAllOfertas().slice(0, 12);
   return (
-    <>
-      <VacantesClient />
-      <section className="mx-auto w-full max-w-6xl px-6 pb-24">
-        <div className="mt-20 border-t-2 border-black pt-12 dark:border-[#333]">
-          <h2 className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-            Ofertas de empleo activas en Panamá
-          </h2>
-          <ul className="mt-8 grid grid-cols-12 gap-px border border-black bg-black dark:border-neutral-800 dark:bg-neutral-800">
-            {ofertas.map((o) => (
-              <li
-                key={o.slug}
-                className="col-span-12 bg-white md:col-span-6 dark:bg-neutral-900"
-              >
-                <Link
-                  href={`/ofertas/${o.slug}`}
-                  className="block px-6 py-5 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900"
-                >
-                  <span className="block text-sm font-bold tracking-tight">
-                    {o.titulo}
-                  </span>
-                  <span className="mt-1 block text-xs text-neutral-600 dark:text-neutral-400">
-                    {o.empresa} · {o.ubicacion}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/#optimizador"
-            className="mt-8 inline-block bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
-          >
-            Optimiza tu CV →
-          </Link>
+    <VacantesClient>
+      <section className={styles.market} aria-labelledby="market-title">
+        <div className={styles.marketHeader}>
+          <p className={styles.marketEyebrow}>{"// Registro de mercado"} <span className={styles.count}>{ofertas.length} ofertas de muestra</span></p>
+          <h2 id="market-title" className={styles.heading}>Ofertas de empleo activas en Panamá</h2>
+        </div>
+        <ul className={styles.offerGrid}>
+          {ofertas.map((o, index) => (
+            <li key={o.slug} className={styles.offerItem}>
+              <Link href={`/ofertas/${o.slug}`} className={styles.offerCard}>
+                <div className={styles.offerContent}>
+                  <div className={styles.offerTop}><span>[VAC-{String(index + 1).padStart(2, "0")}]</span>{o.contrato && <span className={styles.chip}>{o.contrato}</span>}</div>
+                  <h3>{o.titulo}</h3>
+                  <p className={styles.company}>{o.empresa}</p>
+                </div>
+                <div className={styles.offerFooter}>
+                  <span className={styles.location}>{o.ubicacion}</span>
+                  <span className={styles.detail}>{index === 11 ? "Ver detalle" : [0, 1, 5, 6].includes(index) ? "Ver requisitos" : ""}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className={styles.cta}>
+          <div><p className={styles.eyebrow}><span className={styles.square} />Paso siguiente en tu candidatura</p><h2>¿Encontraste una vacante relevante? Adapta tu CV</h2><p className={styles.ctaDescription}>Destaca la experiencia y las habilidades que responden a los requisitos de la oferta antes de enviar tu postulación.</p></div>
+          <Link href="/#optimizador" className={styles.primary}>Optimiza tu CV →</Link>
         </div>
       </section>
-    </>
+    </VacantesClient>
   );
 }

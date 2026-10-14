@@ -51,122 +51,95 @@ export default async function OfertaPage({
   if (!oferta) notFound();
 
   const restantes = getAllOfertas().filter((o) => o.slug !== slug).slice(0, 8);
+  const detalles = [oferta.salario, oferta.contrato, oferta.publicada].filter(Boolean);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-6 pb-24">
+    <main className="min-h-screen bg-canvas text-content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jobPostingJsonLd(oferta)),
         }}
       />
-      <SiteHeader />
+      <SiteHeader active="vacantes" />
 
-      <header className="grid grid-cols-12 gap-6 py-16">
-        <div className="col-span-12 md:col-span-8">
-          <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-            {oferta.empresa} · {oferta.ubicacion} · {oferta.seniority}
-          </p>
-          <h1 className="mt-4 text-4xl font-bold leading-[0.95] tracking-tighter md:text-6xl text-balance">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-10 lg:pb-20">
+        <header className="border-b border-ui-border py-8 sm:py-10 lg:py-12">
+          <Link href="/vacantes" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+            ← Buscar vacantes
+          </Link>
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-content-muted">
+            <span className="font-semibold text-content">{oferta.empresa}</span>
+            {oferta.ubicacion && <span>{oferta.ubicacion}</span>}
+            {oferta.seniority && <span>{oferta.seniority}</span>}
+          </div>
+          <h1 className="mt-4 max-w-5xl break-words text-3xl font-extrabold leading-tight tracking-[-0.04em] text-balance sm:text-5xl lg:text-6xl">
             {oferta.titulo}
           </h1>
-          <p className="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
-            {[oferta.salario, oferta.contrato, oferta.publicada].filter(Boolean).join(" · ")}
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-content-muted">
+            {detalles.map((detalle) => <span key={detalle}>{detalle}</span>)}
             {oferta.url && (
-              <>
-                {" · "}
-                <a
-                  href={oferta.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#e30613] underline"
-                >
-                  Ver oferta original
-                </a>
-              </>
+              <a href={oferta.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                Ver oferta original ↗
+              </a>
             )}
-          </p>
-        </div>
-        <p className="col-span-12 text-sm leading-relaxed text-neutral-600 md:col-span-3 md:col-start-10 md:self-end dark:text-neutral-400">
-          {oferta.resumen}
-        </p>
-      </header>
-
-      <section className="grid grid-cols-12 gap-6 border-t-2 border-black pt-12 dark:border-[#333]">
-        <div className="col-span-12 md:col-span-7">
-          {oferta.empresa_url && (
-            <div className="mb-8 border border-black p-6 dark:border-[#333]">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-                Empresa
-              </p>
-              <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-xl font-bold tracking-tight">{oferta.empresa}</h2>
-                <a
-                  href={oferta.empresa_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613] underline decoration-2 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-[#e30613]"
-                >
-                  Ver perfil en Computrabajo →
-                </a>
-              </div>
-              <p className="mt-2 max-w-xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                Conoce el perfil de la empresa y sus otras ofertas activas en el portal de origen.
-              </p>
-            </div>
-          )}
-          <h2 className="text-[11px] font-semibold uppercase tracking-widest">
-            Requisitos clave
-          </h2>
-          <ul className="mt-4 grid grid-cols-12 gap-px border border-black bg-black dark:border-neutral-800 dark:bg-neutral-800">
-            {oferta.requisitos.map((r) => (
-              <li key={r} className="col-span-6 bg-white px-4 py-3 text-sm font-medium md:col-span-4 dark:bg-neutral-900">
-                {r}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <aside className="col-span-12 flex flex-col justify-between border border-black p-6 md:col-span-5 dark:border-[#333]">
-          <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-widest text-[#e30613]">
-              Tu CV compite contra un ATS
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-              Si tu currículum no incluye las palabras clave exactas de esta vacante, un
-              Applicant Tracking System lo descarta antes de que un humano lo lea. Optimiza tu
-              CV con IA: sin inventar experiencia.
-            </p>
           </div>
-          <Link
-            href={`/?oferta=${oferta.slug}`}
-            className="mt-8 inline-block self-start bg-black px-8 py-3 text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#e30613] active:translate-y-px dark:bg-[#f5f5f5] dark:text-[#0a0a0a]"
-          >
-            Optimiza tu CV para esta vacante →
-          </Link>
-          <SaveOfferButton
-            titulo={oferta.titulo}
-            empresa={oferta.empresa}
-            slug={oferta.slug}
-          />
-        </aside>
-      </section>
+        </header>
 
-      <section className="mt-16 border-t-2 border-black pt-12 dark:border-[#333]">
-        <h2 className="text-[11px] font-semibold uppercase tracking-widest">
-          Más vacantes en Panamá
-        </h2>
-        <div className="mt-4 grid grid-cols-12 gap-px border border-black bg-black dark:border-neutral-800 dark:bg-neutral-800">
-          {restantes.map((o) => (
-            <Link
-              key={o.slug}
-              href={`/ofertas/${o.slug}`}
-              className="col-span-12 bg-white px-4 py-3 text-sm font-semibold hover:bg-neutral-50 md:col-span-6 dark:bg-neutral-900 dark:hover:bg-neutral-900"
-            >
-              {o.titulo} — {o.empresa}
+        <div className="grid gap-8 py-8 lg:grid-cols-12 lg:gap-10 lg:py-10">
+          <div className="min-w-0 space-y-8 lg:col-span-8">
+            <section aria-labelledby="descripcion-oferta" className="border border-ui-border bg-surface p-5 sm:p-8">
+              <h2 id="descripcion-oferta" className="border-b border-ui-border pb-4 text-xl font-bold tracking-tight">Descripción de la oferta</h2>
+              <p className="mt-5 max-w-[72ch] whitespace-pre-line break-words text-base leading-7 text-content-muted">{oferta.resumen}</p>
+            </section>
+
+            {oferta.requisitos.length > 0 && (
+              <section aria-labelledby="requisitos-oferta" className="border border-ui-border bg-surface p-5 sm:p-8">
+                <h2 id="requisitos-oferta" className="text-xl font-bold tracking-tight">Requisitos identificados</h2>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {oferta.requisitos.map((requisito) => (
+                    <li key={requisito} className="max-w-full break-words border border-ui-border bg-surface-raised px-3 py-2 text-sm font-medium">{requisito}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {oferta.empresa_url && (
+              <section aria-labelledby="empresa-oferta" className="border border-ui-border bg-surface p-5 sm:p-8">
+                <h2 id="empresa-oferta" className="text-xl font-bold tracking-tight">Empresa</h2>
+                <p className="mt-3 break-words text-base font-semibold">{oferta.empresa}</p>
+                <a href={oferta.empresa_url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                  Ver perfil de la empresa ↗
+                </a>
+              </section>
+            )}
+          </div>
+
+          <aside className="min-w-0 self-start border border-ui-border bg-surface p-5 sm:p-6 lg:sticky lg:top-24 lg:col-span-4">
+            <p className="text-sm font-semibold text-accent">Prepara tu postulación</p>
+            <h2 className="mt-2 text-xl font-bold tracking-tight">Adapta tu CV a esta oferta</h2>
+            <p className="mt-3 text-sm leading-6 text-content-muted">Compara tu experiencia con la vacante y revisa los cambios propuestos antes de usar tu CV. No añadas experiencia que no tengas.</p>
+            <Link href={`/?oferta=${oferta.slug}`} className="mt-6 flex min-h-12 w-full items-center justify-center bg-accent px-4 py-3 text-center text-sm font-bold text-on-accent transition-colors hover:bg-content hover:text-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+              Optimizar mi CV para esta oferta →
             </Link>
-          ))}
+            <SaveOfferButton titulo={oferta.titulo} empresa={oferta.empresa} slug={oferta.slug} />
+          </aside>
         </div>
-      </section>
+
+        {restantes.length > 0 && (
+          <section aria-labelledby="mas-vacantes" className="border-t border-ui-border pt-8 sm:pt-10">
+            <h2 id="mas-vacantes" className="text-xl font-bold tracking-tight">Más vacantes en Panamá</h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {restantes.map((o) => (
+                <Link key={o.slug} href={`/ofertas/${o.slug}`} className="min-w-0 border border-ui-border bg-surface p-4 transition-colors hover:border-ui-border-strong hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5">
+                  <span className="block break-words text-base font-semibold">{o.titulo}</span>
+                  <span className="mt-2 block break-words text-sm text-content-muted">{o.empresa}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </main>
   );
 }

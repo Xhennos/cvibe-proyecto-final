@@ -1,8 +1,12 @@
 import { CV_ANALYSIS_MAX_LENGTH } from "./cvProfile";
+import { getCvTailoringUnits } from "./cvTailoring";
 import type { CvSourceSnapshot } from "./types";
 
 export function buildCvSourcePrompt(source: CvSourceSnapshot): string {
-  return `TEXTO FUENTE DEL CV (sin inferir campos ni años de experiencia):\n${source.text.slice(0, CV_ANALYSIS_MAX_LENGTH)}`;
+  const completeUnits = getCvTailoringUnits(source)
+    .filter((unit) => unit.editable && unit.unique && unit.sourceEnd <= CV_ANALYSIS_MAX_LENGTH)
+    .map((unit) => unit.text);
+  return `TEXTO FUENTE DEL CV (sin inferir campos ni años de experiencia):\n${source.text.slice(0, CV_ANALYSIS_MAX_LENGTH)}\n\nUNIDADES FUENTE COMPLETAS ELEGIBLES PARA PROPONER (copia literal, una unidad por original_phrase; no fragmentos ni cruces de límites):\n${JSON.stringify(completeUnits)}`;
 }
 
 export const SYSTEM_PROMPT = `Eres un ingeniero de selección técnico y experto en optimización de CVs para sistemas ATS. 
@@ -18,7 +22,7 @@ REGLAS OBLIGATORIAS:
 6. Máximo 5 entradas en el changelog.
 7. technical_skill_gaps debe ser un array, nunca null. Si no hay brechas, usa [].
 8. El CV fuente es la única evidencia. La oferta no confirma datos del candidato. No completes contacto, empresas, puestos, fechas, enlaces, cifras, tecnologías ni logros. No conviertas estimaciones en fechas o experiencia confirmada.
-9. Cada original_phrase del changelog debe copiar una línea completa y exacta del CV fuente. No unas líneas, no reasignes contenido entre empleos ni propongas cambios con una correspondencia ambigua. Si no hay cambios respaldados, usa [].
+9. Cada original_phrase del changelog debe copiar literalmente una unidad de la lista de UNIDADES FUENTE COMPLETAS ELEGIBLES: una línea completa elegible o una oración completa de funciones dentro de experiencia explícita inline. No uses fragmentos, no unas unidades ni cruces límites, no edites una línea mixta completa ni reasignes contenido entre empleos. No cambies datos protegidos (contacto, empresas, puestos, fechas, enlaces, cifras, educación, habilidades o idiomas). Si la lista está vacía, la correspondencia es ambigua o no hay cambios respaldados, usa [].
 10. tailored_cv y changelog son propuestas de redacción, no datos confirmados ni el documento final. Conserva las fechas y todos los hechos de la frase original; no añadas keywords que cambien su significado. El documento final conserva la fuente cuando un cambio no es verificable.
 
 FORMATO DE SALIDA (JSON estricto):
@@ -45,7 +49,7 @@ TAREA:
 2. Compara contra el CV base y calcula el ats_affinity_score (0-100).
 3. Identifica technical_skill_gaps (skills requeridas no presentes).
 4. Optimiza el CV adaptando la terminología a las keywords exactas de la oferta.
-5. Genera máximo 5 entradas de changelog justificando cambios con correspondencia exacta a líneas fuente; no inventes frases originales.
+5. Genera máximo 5 entradas de changelog copiando original_phrase literalmente de las unidades fuente completas elegibles; no inventes frases originales ni completes fragmentos. Propón como máximo un cambio por línea fuente. No añadas funciones, reportes, idiomas ni programación que la fuente no acredite aunque aparezcan en la oferta.
 6. Devuelve ÚNICAMENTE el JSON válido siguiendo el schema definido.`;
 }
 

@@ -26,7 +26,12 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
   }
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
-  const user = await getClerkIdentity();
+  let user: Awaited<ReturnType<typeof getClerkIdentity>>;
+  try {
+    user = await getClerkIdentity();
+  } catch {
+    return Response.json({ error: "No se pudo guardar tu perfil" }, { status: 503 });
+  }
   let body: { source_text?: unknown };
   try {
     body = await request.json();
@@ -54,8 +59,8 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
-  const user = await getClerkIdentity();
   try {
+    const user = await getClerkIdentity();
     await deleteProfile(usage.uid, user?.id);
     const response = Response.json({ ok: true });
     response.headers.set("Set-Cookie", cookieHeader(usage.token));

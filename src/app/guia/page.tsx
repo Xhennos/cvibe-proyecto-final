@@ -4,6 +4,8 @@ import { GUIAS } from "@/lib/guia";
 import { getSiteUrl } from "@/lib/site";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import SiteHeader from "@/components/SiteHeader";
+import GuiaLibrary from "@/components/GuiaLibrary";
+import styles from "@/components/GuiaHub.module.css";
 
 export const metadata: Metadata = {
   title: "Guías para adaptar tu CV a cada oferta y conseguir entrevistas",
@@ -28,9 +30,16 @@ export const metadata: Metadata = {
 
 export default function GuiaIndex() {
   const url = `${getSiteUrl()}/guia`;
+  const year = new Date().getFullYear();
+  const updated = GUIAS.map((guide) => guide.updated).sort().at(-1);
+  const recommendations = [
+    { label: "01 // Estructura", title: "Tablas y columnas complejas", text: "Las columnas y tablas pueden alterar el orden del texto al extraerlo. Revisa que fechas, cargos y descripciones conserven un orden legible.", icon: "M3 4h18v16H3zM9 4v16M15 4v16" },
+    { label: "02 // Habilidades", title: "Habilidades implícitas", text: "Nombra tus habilidades reales usando los términos pertinentes del aviso. Relaciónalas con tu experiencia y tus logros, sin inventar conocimientos.", icon: "m3 16 5-12 5 12M5 12h6m4 5 3 3 5-7" },
+    { label: "03 // Formato", title: "PDF con texto seleccionable", text: "Comprueba que el texto del archivo se pueda seleccionar y copiar. Los documentos escaneados necesitan una extracción apropiada antes de revisar su contenido.", icon: "M14 2H5v20h14V7zm0 0v5h5M8 12h8M8 16h8" },
+  ];
 
   return (
-    <main className="min-h-screen bg-canvas text-content">
+    <div className={styles.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -43,95 +52,99 @@ export default function GuiaIndex() {
         }}
       />
       <SiteHeader active="guia" />
-
-      <section className="border-b-2 border-ui-border-strong bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-          <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-content-muted sm:text-[11px]">
-            <span className="size-2 bg-accent" aria-hidden="true" />
-            <span>Guías ATS</span>
-          </div>
-          <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-8">
-            <div className="lg:col-span-8">
-              <h1 className="max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-[-0.045em] text-balance sm:text-5xl lg:text-7xl">
-                Un CV para cada oferta.
-              </h1>
+      <main className={styles.container}>
+        <section className={styles.hero} aria-labelledby="guides-heading">
+          <div className={styles.topline}>
+            <div className={styles.eyebrow}>
+              <span className={styles.square} aria-hidden="true" />
+              <span>Guías ATS // Recursos editoriales</span>
             </div>
-            <p className="max-w-xl text-base leading-relaxed text-content-muted lg:col-span-4 lg:pb-1">
-              Aprende a adaptar tu experiencia, usar las palabras clave de cada
-              vacante y presentar un CV claro para los sistemas ATS y las
-              personas que reclutan.
-            </p>
+            <div className={styles.catalog}>
+              <span>Lectura libre</span>
+              <span className={styles.count}>{GUIAS.length} artículos</span>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-10 lg:py-16" aria-labelledby="guides-heading">
-        <div className="flex items-center justify-between border-b border-ui-border-strong pb-3">
-          <h2 id="guides-heading" className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] sm:text-[11px]">
-            Biblioteca de guías
-          </h2>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-content-subtle">
-            Lectura libre
-          </span>
-        </div>
-
-        <div className="grid gap-4 pt-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 lg:pt-6">
-          {GUIAS.map((guia, index) => (
-            <article key={guia.slug} className={`group flex min-h-64 flex-col border border-ui-border-strong bg-surface p-4 transition-colors hover:border-accent sm:p-5 ${index === 0 ? "sm:col-span-2" : ""}`}>
-              <div className="flex items-center justify-between border-b border-ui-border pb-3 text-xs font-semibold">
-                <span className="flex items-center gap-2 text-content-muted">
-                  <span className="size-1.5 bg-accent" aria-hidden="true" />
-                  {index === 0 ? "Empieza aquí · Adaptar tu CV" : guia.slug.includes("ia") ? "Escribir con IA" : guia.slug.includes("palabras") ? "Palabras clave" : "Formato y sistemas ATS"}
-                </span>
-                <span className="text-content-subtle">{String(index + 1).padStart(2, "0")}</span>
-              </div>
-              <h3 className="mt-4 text-lg font-bold leading-tight tracking-[-0.02em] text-balance group-hover:text-accent">
-                {guia.titulo}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-content-muted">
-                {guia.descripcion}
+          <div className={styles.heroGrid}>
+            <div className={styles.intro}>
+              <h1 id="guides-heading" className={styles.heroTitle}>Un CV para cada oferta.</h1>
+              <p className={styles.heroDescription}>
+                Aprende a adaptar tu experiencia, usar las palabras clave de cada
+                vacante y presentar un CV claro para los sistemas ATS y las
+                personas que reclutan.
               </p>
-              <Link
-                href={`/guia/${guia.slug}`}
-                className="mt-5 flex min-h-11 items-center justify-between border-t border-ui-border pt-4 text-sm font-bold transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
-              >
-                Leer guía
-                <span aria-hidden="true">→</span>
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y-2 border-ui-border-strong bg-content text-canvas">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-10 lg:py-14">
-          <div className="lg:col-span-8">
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-canvas">
-              Siguiente paso
-            </p>
-            <h2 className="mt-3 text-3xl font-bold leading-tight tracking-[-0.035em] text-balance sm:text-4xl">
-              Aplica la guía a tu próxima vacante.
-            </h2>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-canvas">
+            </div>
+            <aside className={styles.method} aria-labelledby="method-heading">
+              <div className={styles.methodTop}>
+                <h2 id="method-heading">Metodología ATS</h2>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10" /></svg>
+              </div>
+              <p>Palabras clave, experiencia relevante y una estructura clara para presentar tu CV a los sistemas ATS y a las personas que reclutan.</p>
+              <div className={styles.methodFooter}>
+                <span>Guías de CV y postulaciones</span>
+                {updated ? <span>Actualizado <time dateTime={updated}>{updated.slice(0, 4)}</time></span> : null}
+              </div>
+            </aside>
+          </div>
+        </section>
+        <GuiaLibrary guides={GUIAS.map(({ slug, titulo, descripcion }) => ({ slug, titulo, descripcion }))} />
+        <section className={styles.standards} aria-labelledby="standards-heading">
+          <div className={styles.standardsTop}>
+            <div>
+              <p className={styles.sectionLabel}>Recomendaciones de formato</p>
+              <h2 id="standards-heading" className={styles.sectionTitle}>Qué conviene revisar en tu CV</h2>
+            </div>
+            <span className={styles.mono}>Revisión de estructura y formato</span>
+          </div>
+          <div className={styles.recommendations}>
+            {recommendations.map((item) => (
+              <div key={item.label} className={styles.recommendation}>
+                <div className={styles.recommendationTop}>
+                  <span>{item.label}</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={item.icon} /></svg>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className={styles.cta} aria-labelledby="cta-heading">
+          <div className={styles.ctaContent}>
+            <div className={styles.ctaLabels}>
+              <p className={styles.sectionLabel}>Siguiente paso</p>
+              <span aria-hidden="true">/</span>
+              <span>Acceso gratuito inicial</span>
+            </div>
+            <h2 id="cta-heading" className={styles.sectionTitle}>Aplica la guía a tu próxima vacante.</h2>
+            <p className={styles.ctaDescription}>
               Pega tu CV y la oferta para revisar la afinidad y los cambios
               propuestos. Tu perfil se guarda automáticamente y puedes
               eliminarlo desde tu cuenta cuando quieras.
             </p>
+            <div className={styles.ctaActions}>
+              <Link href="/#optimizador" className={styles.primary}>
+                Optimizar mi CV
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+              </Link>
+              <span>Sin tarjeta de crédito</span>
+            </div>
           </div>
-          <div className="lg:col-span-4 lg:justify-self-end">
-            <Link
-              href="/"
-              className="flex min-h-12 items-center justify-center bg-surface px-6 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-content transition-colors hover:bg-accent hover:text-on-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
-            >
-              Optimizar mi CV
-            </Link>
-          </div>
+        </section>
+        <div className={styles.legal}>
+          <span>CVibe · Guías para preparar cada postulación</span>
+          <span>Recursos editoriales // {year}</span>
         </div>
-      </section>
-
-      <footer className="mx-auto max-w-7xl px-4 py-6 font-mono text-[10px] uppercase tracking-[0.12em] text-content-subtle sm:px-6 lg:px-10">
-        CVibe · Guías para preparar cada postulación
+      </main>
+      <footer className={styles.footer}>
+        <div className={styles.footerInner}>
+          <div className={styles.footerBrand}><span className={styles.square} aria-hidden="true" /><span>© {year} CVibe · Un CV para cada oferta</span></div>
+          <nav aria-label="Navegación al pie de página">
+            <Link href="/guia" aria-current="page">Guías ATS</Link>
+            <Link href="/planes">Planes</Link>
+            <Link href="/cuenta">Cuenta</Link>
+          </nav>
+        </div>
       </footer>
-    </main>
+    </div>
   );
 }

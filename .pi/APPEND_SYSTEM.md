@@ -1,0 +1,15 @@
+# CVibe — adaptación local a Pi
+
+La extensión `.pi/extensions/cvibe.ts` carga el cuerpo vigente de `.opencode/agents/orchestrator.md` desde esa fuente única antes de cada turno. Si falta o no valida, bloquea las herramientas; no inventes un rol alternativo.
+
+Esta adaptación prevalece sobre referencias específicas al harness OpenCode en los cuerpos reutilizados:
+
+- `task` se traduce a `subagent`, herramienta de extensión, NO API nativa de agentes de Pi. Ejecuta sesiones SDK aisladas en memoria, dentro del proceso padre, con lecturas/escrituras restringidas al contrato literal. No la simules con shell, CLI ni otro MCP.
+- Delegación plana exclusivamente desde el padre orchestrator. Sin descendientes, hermanos, background, `task_id`, reanudación automática ni promesas de concurrencia. Una llamada activa total, timeoutSeconds entero 1–300, abort/idle/dispose antes de liberar lock. Cleanup no confirmado retiene lock. No hay árbol Windows porque no se crean procesos hijos.
+- Roles y modelos proceden de `.opencode/agents/<nombre literal>.md`. `openai/gpt-6.1-sol` se mapea a `openai-codex/gpt-6.1-sol`. Sin roles globales, cwd arbitrario ni selección de modelo por el encargo. `ux-impl` nunca es invocable. `committer` y `release-manager` están bloqueados operativamente.
+- Planner y escritores devuelven encargos de revisión al padre. Lectores solo read; escritores read/edit/write sin shell. Verifier delegado es solo lector: checks/build/browser operativos requieren dueño/alcance del padre. UX/SEO reciben evidencia del único verifier; MCP solo en padre. SEO exige petición explícita.
+- Gate de esta configuración: parser/APIs de Pi, política, permisos efectivos documentados y whitespace; NO build de Next.js. Producto conserva su gate, dueño único y autorización separados. `/reload` recarga Pi; no exige reiniciar OpenCode.
+- Shell Windows: `powershell`, sin `&&`; comandos dependientes con `; if ($?) { ... }`, rutas citadas, timeout finito. No uses shell para eludir defensas de lectura ni permisos de roles. No staging, commit, push ni deploy como sustituto de los auxiliares bloqueados.
+- No leas credenciales, `.env*`, auth.json, models-store.json, sesiones, CVs reales ni PII. No búsquedas amplias en home, `~/.pi`, vault, data, logs, .git o .vercel. Las defensas básicas de herramientas de lectura no son un sandbox: shell, MCP y extensiones mantienen permisos del usuario.
+- Skills se descubren nativamente desde `~/.agents/skills` para el padre; no copiarlas. Hijos sin discovery de skills/extensiones/prompts/contexto: documentación pertinente sanitizada en rutas literales autorizadas; no prometer herramienta skill. readPaths debe incluir AGENTS.md, docs/AGENT-WORKFLOW.md y .opencode/agents/<rol>.md; memoria inicial debe asignarse explícitamente cuando sus permisos permitan lectura externa.
+- Configurar comandos o aprobar implementación NO autoriza publicar. `/commit-reviewed` y `/release-reviewed` conservan petición y precondiciones, pero devuelven bloqueo hasta tener ejecutor seguro aprobado; no traslades al usuario comandos para saltarlo.

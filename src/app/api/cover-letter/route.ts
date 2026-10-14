@@ -1,11 +1,11 @@
 import { NextRequest } from "next/server";
 import { callGemini } from "@/lib/gemini";
 import { COVER_LETTER_SYSTEM_PROMPT, buildCoverLetterUserPrompt } from "@/lib/prompt";
-import { getUsageState, cookieHeader } from "@/lib/usage";
-import { hasPremium, isSubscribed, resolveCreditUid } from "@/lib/creditsDb";
+import { cookieHeader } from "@/lib/usage";
+import { hasPremium, isSubscribed } from "@/lib/creditsDb";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { isBodyTooLarge } from "@/lib/request";
-import { getClerkIdentity } from "@/lib/clerk";
+import { withCreditIdentity, type CreditContext } from "@/lib/creditIdentity";
 
 const MAX_LEN = 15_000;
 
@@ -23,9 +23,10 @@ export async function POST(request: NextRequest) {
   if (isBodyTooLarge(request, 1_000_000)) {
     return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
   }
-  const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
-  const identity = await getClerkIdentity();
-  const creditUid = await resolveCreditUid(usage.uid, identity?.id, identity?.email);
+  return withCreditIdentity(request.cookies.get("atscv_usage")?.value, (context) => handleCoverLetter(request, context));
+}
+
+async function handleCoverLetter(request: NextRequest, { usage, creditUid }: CreditContext) {
   const { allowed, retryAfterSec } = checkRateLimit(`cover-letter:${creditUid}`, 10);
   if (!allowed) {
     return Response.json(

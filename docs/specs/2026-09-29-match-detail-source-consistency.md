@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented
+Verified (30-sep-2026) — catálogo publicado sincronizado con la muestra de coincidencias; repetir tras futuras ingestas automáticas.
 
 ## User Outcome
 
@@ -34,7 +34,11 @@ Cada oferta devuelta por la búsqueda de coincidencias abre su detalle público.
 - Ejecución controlada del script de embed contra una base de prueba o consultas simuladas, sin secretos ni producción.
 - `npm run check`.
 - Tras deploy, probar una coincidencia y abrir cada detalle devuelto, además del slug reportado `ing-de-desarrollo-de-software-con-experiencia-2c721722` que hoy devuelve 404 por desincronización histórica.
+- [x] Producción 30-sep-2026: antes de publicar, `POST /api/match` 200 con diez ofertas; nueve fichas 200 y `analista-de-datos-ventas-569f53f2` 404 ante sitemap antiguo de 527. Catálogo GitHub generado el 30-sep: 178 ofertas; workflow Scrape `36700566182` completó Embed (178 filas, tres expiradas eliminadas).
+- [x] Publicado desde worktree limpio del commit `3be4324` en deployment `dpl_H56EVtDWHC6wjmmMufey1posBVk4` (`ats-cv-optimizer-isrv-i837erhzh-xhennos-projects.vercel.app`), Ready. `cvibe.online` y `www.cvibe.online` reasignados explícitamente. Check en ese commit: 245 tests y build de 214 páginas (178 fichas), 0 errores de lint.
+- [x] Después de publicar: sitemap público 200 con 178 ofertas; `/ofertas/analista-de-datos-ventas-569f53f2` 200; `POST /api/match` 200 con diez slugs y cada uno aparece en sitemap y abre ficha 200. `www.cvibe.online/` responde 200. El slug histórico `ing-de-desarrollo-de-software-con-experiencia-2c721722` no figura en el catálogo vigente: su ficha 404 es correcta; no apareció en la muestra de match antes del deploy. Esta prueba es una muestra de diez ofertas, no una garantía de coherencia frente a scrapes futuros.
+- [ ] Seguimiento de infraestructura separado: comprobar que cada nuevo scrape que actualiza Neon también publica una versión estática del mismo catálogo; en esta ocasión el sitemap quedó antiguo hasta el deploy manual. No cambia el contrato HTTP ni invalida la verificación del snapshot actual.
 
 ## Decision Record
 
-No requiere ADR: alinea dos réplicas existentes de la misma fuente sin cambiar producto, contrato ni proveedor. Pendiente de publicar y ejecutar el workflow Scrape para retirar los registros históricos de Neon y verificar el slug reportado en producción.
+No requiere ADR: alinea dos réplicas existentes de la misma fuente sin cambiar producto, contrato ni proveedor. El workflow Scrape/Embed y el despliegue del catálogo están verificados para el snapshot del 30-sep; automatizar su coordinación requiere una decisión y alcance separados.

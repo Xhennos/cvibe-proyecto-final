@@ -51,6 +51,12 @@ La persona recibe un CV ATS en un formato claro que conserva el contenido confir
 - Validación física de carga y descarga de PDF en teléfono.
 - Actualizar `03-API.md` si el modelo documental se expone como un campo nuevo de respuesta; crear ADR antes de adoptar el modelo transversal.
 
+### Evidencia de producción — 07-oct-2026
+
+- Un envío con CV/vacante ficticios devolvió200en8,423s y preview completa; no añadió idiomas, títulos, empleadores ni tecnologías ajenos.
+- Única propuesta rechazada por no corresponder a una línea completa; preview idéntica a la fuente. Confirma salvaguarda negativa, no adaptación positiva ni aplicabilidad general.
+- En la prueba de producción el PDF no se descargó. Mejora posterior `2026-10-07-applicable-cv-tailoring.md` aprobada e Implemented: fixture inline, confirmación/retirada y PDFs reales locales verificados con gate307pruebas/214páginas, incluido extremo de palabras/URLs sin pérdida. Descarga web/interacción/teléfono pendientes; no marcar Verified ni afirmar publicación.
+
 ## Decision Record
 
 ADR-058. El contrato HTTP de `/api/optimize` se mantuvo estable; la instantánea y el documento ensamblado viven en el cliente. Pendiente de validación visual y física antes de marcar esta spec como Verified.

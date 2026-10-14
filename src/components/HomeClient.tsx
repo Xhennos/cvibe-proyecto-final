@@ -10,6 +10,7 @@ import AtsScore from "@/components/AtsScore";
 import ChangelogTable from "@/components/ChangelogTable";
 import SkillGaps from "@/components/SkillGaps";
 import CvPreview from "@/components/CvPreview";
+import CvTailoringStatus from "@/components/CvTailoringStatus";
 import PdfButton from "@/components/PdfButton";
 import CoverLetterButton from "@/components/CoverLetterButton";
 import CvInput from "@/components/CvInput";
@@ -418,13 +419,12 @@ export default function HomeClient({
 
       {/* Results — Optimize */}
       {mode === "optimize" && result && (
-        <div ref={resultRef} tabIndex={-1} className="scroll-mt-24 space-y-20 px-4 pb-20 sm:px-6 lg:px-8">
-          <span className="sr-only" role="status" aria-live="polite">Tu CV optimizado está listo</span>
+        <div ref={resultRef} tabIndex={-1} aria-labelledby="cv-tailoring-status" className="scroll-mt-24 space-y-20 px-4 pb-20 sm:px-6 lg:px-8">
           <AtsScore score={result.ats_affinity_score} />
           <div className="border border-ui-border-strong bg-surface px-6 py-6">
             <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-accent">Resultado listo</p>
+              <div className="min-w-0">
+                <CvTailoringStatus document={result.document} />
                 <p className="mt-2 text-sm text-content-muted">Preview y PDF usan el CV enviado en esta optimización, en un formato ATS nuevo. No reproducen el diseño del archivo original.</p>
                 <p className="mt-2 text-sm text-content-muted">Las propuestas solo se incorporan cuando pulsas «Confirmar y aplicar», declarando que conservan tus hechos. Puedes retirarlas para recuperar el texto fuente. Esa confirmación es tuya, no una verificación automática de la IA.</p>
                 {normalizeCvSource(cvText) !== result.submission.source.text && <p role="status" className="mt-2 text-sm font-semibold">Has editado el CV. Este resultado y su PDF conservan la versión enviada; vuelve a optimizar para usar tus cambios.</p>}

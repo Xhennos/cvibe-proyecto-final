@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { assembleCvDocument, canReviewCvChange, completeOptimizeSubmission, createOptimizeSubmission, cvDocumentText, reviewCvProposal } from "../cvDocument";
 import { createCvSourceSnapshot, normalizeCvSource } from "../cvProfile";
-import { buildCvSourcePrompt } from "../prompt";
+import { buildCvSourcePrompt, buildUserPrompt, SYSTEM_PROMPT } from "../prompt";
 import type { ChangelogEntry, CvDocument } from "../types";
 import { fidelityFixtures, proposedResponse, singleColumnCv } from "./fixtures/cvFidelity";
+import { getCvTailoringUnits } from "../cvTailoring";
+import { administrativeJob, inlineAdministrativeCv, originalAdministrativeDuties } from "./fixtures/cvTailoring";
 
 function proposal(original_phrase: string, optimized_phrase: string): ChangelogEntry {
   return { original_phrase, optimized_phrase, reason: "Propuesta sintética" };
@@ -54,6 +56,42 @@ describe("documento fuente sin pérdida", () => {
     expect(buildCvSourcePrompt(source)).toContain(source.text);
     expect(buildCvSourcePrompt(source)).not.toContain("Años de experiencia estimados");
     expect(buildCvSourcePrompt(source)).not.toContain("Skills detectadas");
+  });
+
+  it("prompt y ensamblador comparten unidades literales, sin habilitar la línea mixta completa", () => {
+    const source = createCvSourceSnapshot(inlineAdministrativeCv);
+    const units = getCvTailoringUnits(source).filter((unit) => unit.editable && unit.unique);
+    expect(units.map((unit) => unit.text)).toEqual([originalAdministrativeDuties]);
+    expect(units[0]).toMatchObject({ kind: "inline_experience", sourceLineId: "line-0" });
+    expect(source.sections[0].lines[0].text.slice(units[0].start, units[0].end)).toBe(originalAdministrativeDuties);
+    const prompt = buildCvSourcePrompt(source);
+    expect(prompt).toContain(source.text);
+    expect(JSON.parse(prompt.split("\n").at(-1)!)).toEqual([originalAdministrativeDuties]);
+    expect(SYSTEM_PROMPT).toContain("Jamás inventes tecnologías, lenguajes o experiencia");
+    expect(SYSTEM_PROMPT).toContain("El CV fuente es la única evidencia");
+    expect(SYSTEM_PROMPT).toContain("tailored_cv y changelog son propuestas");
+    expect(SYSTEM_PROMPT).toContain("No uses fragmentos");
+    expect(buildUserPrompt(prompt, administrativeJob)).toContain("No añadas funciones, reportes, idiomas ni programación");
+  });
+
+  it("no anuncia unidades ambiguas ni unidades incompletas fuera del límite de análisis", () => {
+    const duplicate = createCvSourceSnapshot("PERFIL\nDesarrollo web.\nDesarrollo web.");
+    expect(JSON.parse(buildCvSourcePrompt(duplicate).split("\n").at(-1)!)).toEqual([]);
+    const boundary = createCvSourceSnapshot("X".repeat(14_800) + "\n" + inlineAdministrativeCv);
+    const unit = getCvTailoringUnits(boundary).find((item) => item.kind === "inline_experience")!;
+    expect(unit.sourceEnd).toBeGreaterThan(15_000);
+    expect(unit.sourceEnd - unit.text.length).toBeLessThan(15_000);
+    expect(JSON.parse(buildCvSourcePrompt(boundary).split("\n").at(-1)!)).toEqual([]);
+    expect(cvDocumentText(assembleCvDocument(boundary, []))).toBe(boundary.text);
+  });
+
+  it("mantiene la vía de líneas completas elegibles en el prompt", () => {
+    const prompt = buildCvSourcePrompt(createCvSourceSnapshot(singleColumnCv));
+    const units: string[] = JSON.parse(prompt.split("\n").at(-1)!);
+    expect(units).toContain("Desarrollo de interfaces con React y TypeScript.");
+    expect(units).toContain("- Mantuve 3 módulos con React para 40.000 usuarios.");
+    expect(units).not.toContain("Ene 2020 - Dic 2022");
+    expect(units).not.toContain("React, TypeScript, SQL básico");
   });
 });
 

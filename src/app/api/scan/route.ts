@@ -2,12 +2,12 @@ import { NextRequest } from "next/server";
 import { scanCv } from "@/lib/gemini";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { ScanRequest } from "@/lib/types";
-import { checkUsage, cookieHeader, getUsageState, incrementToken } from "@/lib/usage";
-import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed, refundCredit, resolveCreditUid } from "@/lib/creditsDb";
+import { checkUsage, cookieHeader, incrementToken } from "@/lib/usage";
+import { consumeCredit, getCredits, hasPurchased, hasPremium, isSubscribed, refundCredit } from "@/lib/creditsDb";
 import { buildCvProfile } from "@/lib/cvProfile";
 import { normalizeText } from "@/lib/text";
 import { isBodyTooLarge } from "@/lib/request";
-import { getClerkIdentity } from "@/lib/clerk";
+import { withCreditIdentity, type CreditContext } from "@/lib/creditIdentity";
 
 function getIp(req: NextRequest): string {
   return (
@@ -21,9 +21,10 @@ export async function POST(request: NextRequest) {
   if (isBodyTooLarge(request, 1_000_000)) {
     return Response.json({ error: "El cuerpo de la solicitud es demasiado grande." }, { status: 413 });
   }
-  const usage = getUsageState(request.cookies.get("atscv_usage")?.value);
-  const identity = await getClerkIdentity();
-  const creditUid = await resolveCreditUid(usage.uid, identity?.id, identity?.email);
+  return withCreditIdentity(request.cookies.get("atscv_usage")?.value, (context) => handleScan(request, context));
+}
+
+async function handleScan(request: NextRequest, { usage, creditUid }: CreditContext) {
   const usageCheck = checkUsage(usage);
 
   const subscribed = await isSubscribed(creditUid);

@@ -14,7 +14,7 @@ vi.mock("@/lib/usage", () => ({
   cookieHeader: vi.fn().mockReturnValue("atscv_usage=synthetic-next"),
 }));
 vi.mock("@/lib/creditsDb", () => ({
-  resolveCreditUid: vi.fn().mockResolvedValue("synthetic"),
+  resolveCreditIdentity: vi.fn().mockResolvedValue({ creditUid: "synthetic", usageUid: "synthetic" }),
   isSubscribed: vi.fn().mockResolvedValue(false),
   hasPurchased: vi.fn().mockResolvedValue(false),
   hasPremium: vi.fn().mockResolvedValue(false),
