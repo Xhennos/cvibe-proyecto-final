@@ -236,7 +236,12 @@ export async function resolveCreditUid(uid: string, userId?: string, email?: str
   return (await resolveCreditIdentity(uid, userId, email)).creditUid;
 }
 
+export function isDemoMode(): boolean {
+  return process.env.DEMO_MODE === "true" && !process.env.DATABASE_URL;
+}
+
 export async function resolveCreditIdentity(uid: string, userId?: string, email?: string, retry = true): Promise<{ creditUid: string; usageUid: string }> {
+  if (isDemoMode() && !userId) return { creditUid: uid, usageUid: uid };
   if (!(await ensureTable())) throw new Error("Identidad no disponible");
   const client = await getPool().connect();
   let clientReleasedForRetry = false;
