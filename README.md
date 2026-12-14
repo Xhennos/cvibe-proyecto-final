@@ -1,5 +1,9 @@
 # ATS CV Optimizer
 
+> **Proyecto Final — Tópicos Especiales II (UTP, 1GS-242):** IA generativa + multiagentes para acelerar el ciclo de desarrollo.
+> Entregables (specs, arquitectura, modelo de datos, AI Development Log, equipo de agentes): [`docs/proyecto-final/`](docs/proyecto-final/README.md) · Historial: [`CHANGELOG.md`](CHANGELOG.md).
+> Modo demo: solo requiere `GEMINI_API_KEY` y `USAGE_COOKIE_SECRET` en `.env.local`.
+
 A zero-budget micro-SaaS that **optimizes** existing CVs (it never generates them from scratch) to pass ATS (Applicant Tracking System) filters for a specific job posting. It uses AI to inject the exact keywords from the job description, shows every change in a visual "before/after" changelog, computes an objective ATS affinity score, and exports a downloadable PDF — all client-side.
 
 ## Features
